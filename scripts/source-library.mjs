@@ -3,6 +3,13 @@ import {resolve} from 'node:path';
 const root=resolve(import.meta.dirname,'..'),out=resolve(root,'docs/architecture');
 export const sourceIndex=JSON.parse(readFileSync(resolve(root,'content/sources.json'),'utf8'));
 const records=new Map(sourceIndex.map(x=>[x.id,JSON.parse(readFileSync(resolve(root,`content/sources/${x.id}.json`),'utf8'))]));
+function publicText(value) {
+  return (value || '')
+    .replace(/"([a-z]:\\\\[^"\r\n]*)"/gi, '"〔本机路径已脱敏〕"')
+    .replace(/(?<![a-z])[a-z]:[\\/][^\s"'<>，。；]*/gi, '〔本机路径已脱敏〕')
+    .replace(/^(.*〔本机路径已脱敏〕.*?)[ \t]+(?=\r?$)/gm, '$1');
+}
+for(const record of records.values())for(const page of record.pages)page.text=publicText(page.text);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const sourceLinks=new Map();
 for(const s of sourceIndex)for(const r of s.refs)sourceLinks.set(`${r.edition}/${r.chapter}/${decodeURI(r.href)}`,{s,r});

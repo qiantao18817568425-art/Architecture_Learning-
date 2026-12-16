@@ -39,7 +39,12 @@ function render(c){
   code(token){return token.lang==='mermaid'?diagram(token.text,{id:`${c.edition}-${c.id}-figure-${++diagramNumber}`,title:`${c.title} · 图 ${diagramNumber}`,chapter:(c.edition==='original'?'original-':'')+c.id,source:c.filename}):`<pre><code>${esc(token.text)}</code></pre>`;},
   html(token){return /^\s*(?:<a\s+(?:id|name)=["'][^"']+["']\s*>(?:\s*<\/a>)?|<\/a>|<br\s*\/?>)\s*$/.test(token.text)?token.text:'';}
  }});
- const html=md.parse(c.markdown);
+ let html=md.parse(c.markdown);
+ if(c.id==='14'&&c.edition!=='original'){
+   const marker="<h2 id=\"业务流程-flow-38\">业务流程 FLOW-38</h2>";
+   if(html.split(marker).length!==2)throw Error('FLOW-38 锚点不唯一');
+   html=html.replace(marker,()=>marker+"<nav class=\"related\" aria-label=\"三条路径核对\">\n<strong>控制、数据与电源</strong>\n<a href=\"https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/#chain:control-data-power\">返回银河三类路径</a>\n<p>教学材料，实车验证待执行。</p>\n<a href=\"../lessons/day-38.html\">Day 38 休眠屏障</a> ·\n<a href=\"../lessons/day-58.html\">Day 58 六流图</a> ·\n<a href=\"../lessons/day-59.html\">Day 59 §4 独立黑屏案例 E1—E10</a>\n<p>双链练习</p>\n<a href=\"../lessons/week-18-saturday.html\">周六 §3 E1—E9</a> →\n<a href=\"../lessons/week-18-sunday.html\">周日 §3 新增 E10—E13</a>\n</nav>");
+ }
  // Heading-based search excerpts: include full section text, without source paths or code fences.
  const sections=c.markdown.split(/(?=^#{1,6}\s)/m);let h=0;
  for(const section of sections){

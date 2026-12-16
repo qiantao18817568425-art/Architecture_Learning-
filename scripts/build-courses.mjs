@@ -9,6 +9,19 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 export const articles = html => html.replace(/\r/g, '').match(/<article>[\s\S]*?<\/article>/g) || [];
 
+function redactCourse(text) {
+  return text
+    .replace(/F:\\架构学习/g, '座舱架构学习')
+    .replace(
+      /\[(Day 26 Markdown|本地 recentArchive\.ts)\]\(\/?F:\/[^)]*\)/g,
+      '$1（目录已脱敏）'
+    )
+    .replace(
+      /F:\/[^\s\x60*。<]+\/T12T诊断技能家族-优化版\/?/g,
+      'T12T 诊断技能家族优化版（目录已脱敏）'
+    );
+}
+
 export function buildCourses() {
   const progress = JSON.parse(readFileSync(resolve(root, 'content/learning-progress.json'), 'utf8'));
   let archive = readFileSync(resolve(root, 'content/course-archive.html'), 'utf8').replace(/\r/g, '');
@@ -31,7 +44,11 @@ export function buildCourses() {
     seen.add(lesson.id);
     if (!/^content\/lessons\/[a-z0-9-]+\.md$/.test(lesson.source)) throw new Error('Invalid lesson source');
     const markdown = readFileSync(resolve(root, lesson.source), 'utf8');
-    const body = parser.parse(markdown);
+    const publicMarkdown=redactCourse(markdown);
+    if(/(?<![a-z])[a-z]:[\\/]/i.test(publicMarkdown)){
+      throw Error('公开课程仍有本机路径 '+lesson.id);
+    }
+    const body = parser.parse(publicMarkdown);
     const state = lesson.status === 'scheduled' ? `预备材料 · 计划 ${lesson.scheduledFor}` : '待作答';
     return {lesson, body, block: `<details class="lesson" id="${lesson.id}" data-date="${esc(lesson.date)}"><summary><span class="lesson-title">${esc(lesson.title)}</span><span class="lesson-meta">全文 · ${esc(state)}</span></summary><div class="lesson-body"><p class="archive-note">${esc(lesson.date)} · <a href="lessons/${lesson.id}.html">独立阅读本课</a> · 材料发布不代表已经掌握。</p><article>${body}</article></div></details>`};
   });
