@@ -11,6 +11,14 @@
 | **3、座舱知识银河** | [打开 3D 关系图](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/) | 搜索主题、点击节点切换中心，并跳转到架构正文或课程。 |
 | **4、答卷提交与批改** | [打开答卷中心](https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html) | 每课上传文字或附件、查看答卷、补交和批改记录。 |
 
+## 三张架构原图
+
+点击图片查看原尺寸，也可[进入架构实践对照原图与重绘图](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html#originals)。
+
+| 系统通讯架构 | 系统整体架构 | 安卓架构 |
+| --- | --- | --- |
+| [![系统通讯架构](docs/architecture/assets/03.jpg)](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/03.jpg) | [![系统整体架构](docs/architecture/assets/02.jpg)](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/02.jpg) | [![安卓架构](docs/architecture/assets/01.jpg)](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/01.jpg) |
+
 仓库已转为公开，GitHub Pages 已启用，发布目录为 `main` 分支的 `docs`。两个网站现已公开发布，手机、其他电脑及任何读者均可直接阅读，无需 GitHub 登录或接受协作者邀请。
 
 **发布状态（2026-09-21）：GitHub Pages 构建与部署成功，两个首页及抽查的章节、样式和脚本文件已通过未登录访问检查。**

@@ -74,3 +74,28 @@ test('knowledge home exposes the latest course integration entry',()=>{
  assert.ok(home.includes('23.html#ab-恢复方案的硬门槛与关闭'));
 });
 
+
+test('three architecture originals are visible before redraws, indexed and linked at full resolution',async()=>{
+ const {createHash}=await import('node:crypto');
+ const assets=JSON.parse(read('content/diagram-redraws.json')), search=JSON.parse(read('docs/architecture/search.json'));
+ assert.ok(read('docs/index.html').includes('architecture/index.html#originals'));
+ for(const [id,label] of [['communications','系统通讯架构'],['deployment','系统整体架构'],['android-layers','安卓架构']]){
+  const entry=assets.find(d=>d.id===id);
+  for(const file of ['index','diagrams']){
+   const gallery=read('docs/architecture/'+file+'.html').split('id="originals"')[1]?.split('</section>')[0];
+   assert.ok(gallery?.includes('href="'+entry.assets[0]+'"') && gallery.includes('src="'+entry.assets[0]+'"') && gallery.includes('href="01.html#'+id+'-chinese"'),file+' '+label);
+  }
+  assert.ok(search.some(hit=>hit.url==='01.html#'+id+'-chinese' && hit.title.includes(label)));
+  assert.ok(read('README.md').includes('docs/architecture/'+entry.assets[0]));
+  for(const [i,edition] of ['chinese','original'].entries()){
+   const src=entry.assets[i],page=read('docs/architecture/'+(i?'original-':'')+'01.html');
+   const figure=page.split('id="'+id+'-'+edition+'"')[1].split('</figure>')[0];
+   const beforeRedraw=figure.split('<details')[0];
+   assert.ok(beforeRedraw.includes('src="'+src+'"') && beforeRedraw.includes('href="'+src+'"') && beforeRedraw.includes(label),edition+' '+label);
+   assert.equal(figure.split('src="'+src+'"').length-1,1);
+   assert.ok(figure.includes('class="mermaid"'));
+   const data=readFileSync(new URL('../docs/architecture/'+src,import.meta.url));
+   assert.equal(createHash('sha256').update(data).digest('hex'),entry.sourceImageSha256);
+  }
+ }
+});
