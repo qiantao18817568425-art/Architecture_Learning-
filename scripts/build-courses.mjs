@@ -31,9 +31,16 @@ export function buildCourses() {
     seen.add(lesson.id);
     if (!/^content\/lessons\/[a-z0-9-]+\.md$/.test(lesson.source)) throw new Error('Invalid lesson source');
     const markdown = readFileSync(resolve(root, lesson.source), 'utf8');
-    const body = parser.parse(markdown);
+    // Markdown links are siblings on GitHub, but the two HTML views have different base paths.
+    const renderLesson = prefix => parser.parse(markdown, {walkTokens(token) {
+      if (token.type !== 'link') return;
+      token.href = token.href.replace(/^(?:\.\.\/lessons\/|\.\/)?(day-\d+|week-[a-z0-9-]+)\.(?:md|html)(?=[?#]|$)/,
+        (_, id) => prefix + id + '.html');
+    }});
+    const body = renderLesson('');
+    const archiveBody = renderLesson('lessons/');
     const state = lesson.status === 'scheduled' ? `预备材料 · 计划 ${lesson.scheduledFor}` : '待作答';
-    return {lesson, body, block: `<details class="lesson" id="${lesson.id}" data-date="${esc(lesson.date)}"><summary><span class="lesson-title">${esc(lesson.title)}</span><span class="lesson-meta">全文 · ${esc(state)}</span></summary><div class="lesson-body"><p class="archive-note">${esc(lesson.date)} · <a href="lessons/${lesson.id}.html">独立阅读本课</a> · 材料发布不代表已经掌握。</p><article>${body}</article></div></details>`};
+    return {lesson, body, block: `<details class="lesson" id="${lesson.id}" data-date="${esc(lesson.date)}"><summary><span class="lesson-title">${esc(lesson.title)}</span><span class="lesson-meta">全文 · ${esc(state)}</span></summary><div class="lesson-body"><p class="archive-note">${esc(lesson.date)} · <a href="lessons/${lesson.id}.html">独立阅读本课</a> · 材料发布不代表已经掌握。</p><article>${archiveBody}</article></div></details>`};
   });
   const marker = /\s*<\/section>\s*<footer>/;
   if (!marker.test(archive)) throw new Error('Archive closing section missing');

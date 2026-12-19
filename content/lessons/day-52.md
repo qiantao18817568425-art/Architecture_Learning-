@@ -11,7 +11,7 @@
 - [NASA Systems Engineering Handbook：System Design Processes](https://www.nasa.gov/reference/4-0-system-design-processes/)：逻辑分解形成分层功能架构，再把功能分配到系统元素，并持续评估接口与约束。
 - [NASA Systems Engineering Handbook：Interface Management](https://www.nasa.gov/reference/6-3-interface-management/)：接口应被识别、记录、协商、批准、基线化并纳入变更控制，不能只在代码联调时口头约定。
 - [NASA Systems Engineering Handbook：Appendix](https://www.nasa.gov/reference/system-engineering-handbook-appendix/)：Interface Requirements Document 的典型内容覆盖功能、物理、数据、环境、安全、验证和责任边界。
-- [Automotive SPICE PRM 4.5：ENG.3](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：系统架构设计应定义系统元素、内外部接口和动态行为，把需求分配到元素，并保持双向追踪与一致性。
+- Automotive SPICE PRM 4.5：ENG.3（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：系统架构设计应定义系统元素、内外部接口和动态行为，把需求分配到元素，并保持双向追踪与一致性。
 - [AUTOSAR Adaptive Platform：Execution Management R24-11](https://www.autosar.org/fileadmin/standards/R24-11/AP/AUTOSAR_AP_SWS_ExecutionManagement.pdf)：Execution Management 负责 Function Group State 与进程生命周期协调；业务状态仍需由业务 Owner 明确定义，不能把“进程已运行”当成功能完成。
 
 当前没有指定车型、SoC/build、现车拓扑、IDL/DBC、目标时延、功能安全等级与实机基线。以下 AVM、VM generation、超时和接口名均为教学构造；项目参数保持 TBD，不能写成现车事实。
@@ -172,7 +172,7 @@ stateDiagram-v2
 6. 写 6 条可执行测试，至少覆盖 VM/服务复位、未知最终状态、幂等重试、旧代资源和相邻业务回归。
 7. 写一段 200—300 字架构评审意见：指出最危险的责任空洞、接口歧义和关闭条件。
 
-提交入口：[Day 52 答卷 Issue](https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=learning-answer.yml&title=%5B%E7%AD%94%E5%8D%B7%5D%20Day%2052&unit=day-52)。可在正文上传图片、PDF 或其他附件；补交评论以“[补交]”开头。原始答卷、附件链接与批改记录将同步归档。
+提交入口：[Day 52 答卷 Issue](https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&title=%5B%E7%AD%94%E5%8D%B7%5D%5Bday-52%5D+Day+52+-+%E6%96%B9%E6%A1%88%E8%AE%BE%E8%AE%A1+II%EF%BC%9A%E6%A8%A1%E5%9D%97%E5%88%86%E5%B1%82%E3%80%81%E6%8E%A5%E5%8F%A3%E5%90%88%E5%90%8C%E4%B8%8E%E7%8A%B6%E6%80%81%2F%E5%BC%82%E5%B8%B8%E6%81%A2%E5%A4%8D&lesson=day-52&course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23day-52)。可在正文上传图片、PDF 或其他附件；补交评论以“[补交]”开头。原始答卷、附件链接与批改记录将同步归档。
 
 ## 8. 21 项 T12T 技能覆盖说明
 

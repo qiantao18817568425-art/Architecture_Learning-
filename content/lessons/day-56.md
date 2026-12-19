@@ -10,7 +10,7 @@
 - [NASA Technical Risk Management](https://www.nasa.gov/reference/6-4-technical-risk-management/)：持续识别风险来源、可能性和后果，制定缓解、监控并在决策中显式处理不确定性。
 - [NASA Product Verification](https://www.nasa.gov/reference/5-3-product-verification/)：产品、需求、环境、工具和程序版本都要记录；变更导致不符合项修正后需要重新验证。
 - [NASA Technical Assessment](https://www.nasa.gov/reference/6-7-technical-assessment/)：评审、度量、发现项和行动项为技术决策提供状态证据。
-- [Automotive SPICE PRM 4.5](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：变更、问题、配置、架构和验证结果需要建立一致性和追踪。
+- Automotive SPICE PRM 4.5（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：变更、问题、配置、架构和验证结果需要建立一致性和追踪。
 
 ## 2. 一小时安排
 

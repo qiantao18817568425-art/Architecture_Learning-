@@ -19,7 +19,7 @@
 - [AOSP BufferQueue and Gralloc](https://source.android.com/docs/core/graphics/arch-bq-gralloc) 与 [Synchronization framework](https://source.android.com/docs/core/graphics/sync)：核对 producer/consumer、buffer 与 fence 的生命周期和完成边界。
 - [Linux dma-buf](https://docs.kernel.org/driver-api/dma-buf.html)、[Interconnect framework](https://docs.kernel.org/driver-api/interconnect.html) 与 [PSI](https://docs.kernel.org/accounting/psi.html)：核对共享资源、avg/peak 请求与资源压力证据。
 - [Perfetto FrameTimeline](https://perfetto.dev/docs/data-sources/frametimeline) 与 [GPU tracing](https://perfetto.dev/docs/data-sources/gpu)：核对帧 deadline、jank 分类、GPU 阶段和平台可用 counter。
-- [NASA System Design Processes](https://www.nasa.gov/reference/4-0-system-design-processes/)、[Interface Management](https://www.nasa.gov/reference/6-3-interface-management/) 与 [Automotive SPICE ENG.3](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：核对需求分解、接口基线、动态行为、追踪和验证准则。
+- [NASA System Design Processes](https://www.nasa.gov/reference/4-0-system-design-processes/)、[Interface Management](https://www.nasa.gov/reference/6-3-interface-management/) 与 Automotive SPICE ENG.3（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：核对需求分解、接口基线、动态行为、追踪和验证准则。
 
 这些资料说明通用机制，不证明当前车型采用同一实现。现车车型、SoC/build、Guest/Host/Hypervisor/MCU/TBox 与物理连接、allocator/IOMMU/GPU/DDR/显示配置、IDL/DBC、业务 deadline、资源基线、恢复预算和实机 trace 均待项目确认；题中记录是教学构造。
 

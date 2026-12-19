@@ -13,7 +13,7 @@
 - [OpenTelemetry Logs](https://opentelemetry.io/docs/concepts/signals/logs/)：结构化日志需要稳定 schema；仅“JSON 格式”并不自动等于字段稳定、可验证。
 - [NASA Product Verification](https://www.nasa.gov/reference/5-3-product-verification/)：验证应回到批准的需求基线，明确方法、环境、版本、程序、原始结果、偏差和纠正措施。
 - [NASA Systems Engineering Handbook Appendix](https://www.nasa.gov/reference/system-engineering-handbook-appendix/)：V&V 计划需要把需求、方法、责任、环境、判据和结果建立可追踪关系。
-- [Automotive SPICE PRM 4.5](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：系统架构、验证、问题解决和变更管理需要保持一致性、追踪和可复核的工作产品。
+- Automotive SPICE PRM 4.5（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：系统架构、验证、问题解决和变更管理需要保持一致性、追踪和可复核的工作产品。
 
 这些来源提供通用方法，不说明本车已经部署 OpenTelemetry，也不规定具体埋点、周期、容量或隐私策略。T12T/T29/T16A 的 Android Guest、Yocto Host、Hypervisor、MCU、TBox 与物理外设边界必须由现车资料确认。
 

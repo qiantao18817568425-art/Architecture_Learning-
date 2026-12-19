@@ -12541,12 +12541,12 @@ SHA-256：7b7b02f39460b4f243b27cbd290aa43699dcd5df468c908cb9936fc6bb8e66d0
 
 范围：原材料可查阅；未逐页作项目结论验证
 
-[站内原文与原件](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0050.html)
+[站内原文与原件](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0050.html) · [现行座舱架构学习档案](https://qiantao18817568425-art.github.io/Architecture_Learning-/)
 
 ## 全文 1
 
 {
-  "url": "https://qiantao18817568425-art.github.io/Codex/",
+  `"url": "https://qiantao18817568425-art.github.io/Codex/",`
   "repository": "qiantao18817568425-art/Codex",
   "ref": "a4fe4eaa70ff44aeb9e27068c71514f050f0ba06",
   "commit_date_utc": "2026-09-18T23:50:42Z",

@@ -9,7 +9,7 @@
 - [NASA Technical Assessment](https://www.nasa.gov/reference/6-7-technical-assessment/)：技术评估使用已建立的度量、趋势、偏差和评审结果支撑决策，评审报告应保留发现、建议和行动项。
 - [NASA Product Verification](https://www.nasa.gov/reference/5-3-product-verification/)：验证进入前应有批准的需求基线、程序、环境、配置和判据；偏差需要记录、分析、纠正和复验。
 - [NASA Systems Engineering Fundamentals](https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/)：系统工程需要管理边界、需求分配、接口、方案权衡、风险与 V&V。
-- [Automotive SPICE PRM 4.5](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：架构、需求、验证、问题和变更工作产品需要一致、可追踪并接受评审。
+- Automotive SPICE PRM 4.5（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：架构、需求、验证、问题和变更工作产品需要一致、可追踪并接受评审。
 
 官方方法不替代本项目的评审流程、批准权、严重度定义或安全机制；这些均由项目治理文件确认。
 

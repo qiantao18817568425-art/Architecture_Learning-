@@ -167,3 +167,28 @@ test('Week18 Sunday integrates evidence, recovery and test closure without a new
   assert.ok(html.includes('查看答卷与批改'));
   assert.ok(html.includes('Day 57'));
 });
+
+test('peer lesson links work in GitHub Markdown, the archive and standalone pages',()=>{
+  const archive=read('docs/index.html');
+  const progress=JSON.parse(read('content/learning-progress.json'));
+  const ids=new Set(progress.lessons.map(l=>l.id));
+  let checked=0;
+  for(const lesson of progress.lessons){
+    const block=archive.split('id="'+lesson.id+'"')[1].split('</article>')[0].split('<article>')[1];
+    const standalone=articles(read('docs/lessons/'+lesson.id+'.html'))[0];
+    const markdown=read(lesson.source);
+    assert.doesNotMatch(markdown,/\]\((?:\.\.\/lessons\/|\.\/)?(?:day-\d+|week-[\w-]+)\.html\b/);
+    for(const [,id] of markdown.matchAll(/\]\((?:\.\/)?(day-\d+|week-[\w-]+)\.md[)#?]/g)){
+      assert.ok(ids.has(id),id);
+      assert.ok(block.includes('href="lessons/'+id+'.html'),lesson.id+' archive → '+id);
+      assert.ok(standalone.includes('href="'+id+'.html'),lesson.id+' standalone → '+id);
+      checked++;
+    }
+  }
+  assert.ok(checked>=21);
+  assert.doesNotMatch(archive,/template=learning-answer\.yml/);
+  assert.ok(archive.includes('src="architecture/vendor/mermaid-10.9.5.min.js"'));
+  for(const [,code] of archive.matchAll(/<pre class="mermaid">([\s\S]+?)<\/pre>/g)){
+    assert.doesNotMatch(code,/&amp;gt;|participant AND as |STORE\[\/data\/anr|Note over [^\n]*: [^\n]*; (?:UI|Completed|preserve)\b/);
+  }
+});

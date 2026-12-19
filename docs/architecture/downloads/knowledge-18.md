@@ -1919,28 +1919,28 @@ When exception happens, SCP will print exception log automatically. Developers c
 ▪ The system register: mepc will show the incorrect target address. 
 – FAULT LOAD, FAULT STORE: Access a protected address 
 ▪ The system register mepc will show the wrong PC and mtval will show the incorrect address to be accessed. 
-[70.168](0) exception: CAUSE_FAULT_LOAD 
-[70.168](0)  exception pc: 0x00018b2c  
-[70.168](0)  fault load address: 0xffff1110 
-[70.168](0) Regs dump 
-[70.168](0) x0: 0xca0801e4 ra: 0x00018b24 
-[70.168](0) sp: 0x00036ec0 gp: 0x00000000 
+\[70.168](0) exception: CAUSE_FAULT_LOAD 
+\[70.168](0)  exception pc: 0x00018b2c  
+\[70.168](0)  fault load address: 0xffff1110 
+\[70.168](0) Regs dump 
+\[70.168](0) x0: 0xca0801e4 ra: 0x00018b24 
+\[70.168](0) sp: 0x00036ec0 gp: 0x00000000 
 … 
-[70.168](0) t3: 0x00000000 t4: 0x00000011 
-[70.168](0) t5: 0x00000000 t6: 0x00000000 
-[70.168](0) pc: 0x00001454 mstatus: 0x05015800 
-[70.168](0) mepc: 0x00018b2c 
-[70.168](0) mcause: 0x00000005 
-[70.168](0) mtval: 0xffff1110 
-[70.168](0) T Buffer (10) 
-[70.168](0) 00 0x0000fdca:0x0002252c 
-[70.168](0) 01 0x0002252c:0x0000fdce 
+\[70.168](0) t3: 0x00000000 t4: 0x00000011 
+\[70.168](0) t5: 0x00000000 t6: 0x00000000 
+\[70.168](0) pc: 0x00001454 mstatus: 0x05015800 
+\[70.168](0) mepc: 0x00018b2c 
+\[70.168](0) mcause: 0x00000005 
+\[70.168](0) mtval: 0xffff1110 
+\[70.168](0) T Buffer (10) 
+\[70.168](0) 00 0x0000fdca:0x0002252c 
+\[70.168](0) 01 0x0002252c:0x0000fdce 
 … 
-[70.169](0) 28 0x000108c0:0x0002368e 
-[70.169](0) 29 0x00023698:0x000108c4 
-[70.169](0) 30 0x000108ca:0x00024518 
-[70.169](0) 31 0x00024524:0x00018b24 
-[70.169](0) Code: 7545 85aa 0513 1105 <4108> 8593 1145 c188 9205 
+\[70.169](0) 28 0x000108c0:0x0002368e 
+\[70.169](0) 29 0x00023698:0x000108c4 
+\[70.169](0) 30 0x000108ca:0x00024518 
+\[70.169](0) 31 0x00024524:0x00018b24 
+\[70.169](0) Code: 7545 85aa 0513 1105 <4108> 8593 1145 c188 9205 
  
 • MISALIGNED FETCH, MISALIGNED LOAD, and MISALIGNED STORE: Usually happen when the integer pointer (4 byte 
 aligned) accesses a 1 or 2 bytes aligned address. 
@@ -1966,26 +1966,26 @@ User Manual
 Confidential B 
 • ILLEGAL_INSTRUCTION: The error caused by the inability to decode the instruction.  
 • For example:  
-[2.643](0) exception: CAUSE_ILLEGAL_INSTRUCTION 
-[2.643](0) Regs dump 
-[2.644](0) x0: 0xa5a5a5a5 ra: 0xa5a5a5a5 
-[2.644](0) sp: 0xa5a5a5a5 gp: 0xa5a5a5a5 
+\[2.643](0) exception: CAUSE_ILLEGAL_INSTRUCTION 
+\[2.643](0) Regs dump 
+\[2.644](0) x0: 0xa5a5a5a5 ra: 0xa5a5a5a5 
+\[2.644](0) sp: 0xa5a5a5a5 gp: 0xa5a5a5a5 
 … 
-[2.651](0) t3: 0x00000000 t4: 0x00000000 
-[2.652](0) t5: 0x00000000 t6: 0x00000000 
-[2.652](0) pc: 0x00001454 mstatus: 0x05015880 
-[2.653](0) mepc: 0x00201720 
-[2.654](0) mcause: 0x00000005 
-[2.654](0) mtval: 0x2ff13748 
-[2.655](0) T Buffer (10) 
-[2.656](0) 00 0x0000371a:0x00008fd6 
-[2.656](0) 01 0x00008fdc:0x0000371e 
+\[2.651](0) t3: 0x00000000 t4: 0x00000000 
+\[2.652](0) t5: 0x00000000 t6: 0x00000000 
+\[2.652](0) pc: 0x00001454 mstatus: 0x05015880 
+\[2.653](0) mepc: 0x00201720 
+\[2.654](0) mcause: 0x00000005 
+\[2.654](0) mtval: 0x2ff13748 
+\[2.655](0) T Buffer (10) 
+\[2.656](0) 00 0x0000371a:0x00008fd6 
+\[2.656](0) 01 0x00008fdc:0x0000371e 
 … 
-[2.661](0) 28 0x0000f2a4:0x00002eec 
-[2.662](0) 29 0x00002eec:0x00006d52 
-[2.662](0) 30 0x00006d5c:0x00002ef0 
-[2.663](0) 31 0x0000f2a4:0x00003728 
-[2.664](0) Code: d194 5133 4521 873f <3748> 2ff1 a5a5 a5a5 a5a5 
+\[2.661](0) 28 0x0000f2a4:0x00002eec 
+\[2.662](0) 29 0x00002eec:0x00006d52 
+\[2.662](0) 30 0x00006d5c:0x00002ef0 
+\[2.663](0) 31 0x0000f2a4:0x00003728 
+\[2.664](0) Code: d194 5133 4521 873f <3748> 2ff1 a5a5 a5a5 a5a5 
  
   
  
@@ -2009,14 +2009,14 @@ Trace buffer log can help us to analyze the function call record that CPU have b
 call address and destination address. There are 32 entries, and could be gotten form the bottom of the exception log.  
 For example:  
 The address can be translated with tools like lldb or addr2line 
-[2.655](0) T Buffer (10) 
-[2.656](0) 00 0x0000371a:0x00008fd6 
-[2.656](0) 01 0x00008fdc:0x0000371e 
+\[2.655](0) T Buffer (10) 
+\[2.656](0) 00 0x0000371a:0x00008fd6 
+\[2.656](0) 01 0x00008fdc:0x0000371e 
 … 
-[2.661](0) 28 0x0000f2a4:0x00002eec 
-[2.662](0) 29 0x00002eec:0x00006d52 
-[2.662](0) 30 0x00006d5c:0x00002ef0 
-[2.663](0) 31 0x0000f2a4:0x00003728 
+\[2.661](0) 28 0x0000f2a4:0x00002eec 
+\[2.662](0) 29 0x00002eec:0x00006d52 
+\[2.662](0) 30 0x00006d5c:0x00002ef0 
+\[2.663](0) 31 0x0000f2a4:0x00003728 
  
 After executing SCP_COREDUMP file via coredump_cmd.sh, a readable text file will be generated, analysis.txt. The 
 file list the combo of function call address, function name and file path of source file.  
@@ -2794,8 +2794,8 @@ for malloc to fail when introducing new features without expanding the pool size
  
 Note: 
 When malloc failure happens, a message will be showed. 
-[2.232](0) malloc fail  
-[2.232](0) [ASSERT] task: CHRE  
+\[2.232](0) malloc fail  
+\[2.232](0) [ASSERT] task: CHRE  
 This message indicates which task experienced a malloc failure, followed by a core dump log. 
  
 • How to Fix 
@@ -2820,7 +2820,7 @@ void scpctl_init(void)
 } 
  
 3. Check the remaining heap size and compute the required heap size  
-[210.009](0) Heap:free/total:40946/108544 
+\[210.009](0) Heap:free/total:40946/108544 
  
 4. Correct the heap size, the remaining heap size is 40946, 40946/1024 = 39.98, the minimum heap size is 41, and 
 setting it to 43 or 44 is safer. Please remember to revert the changes in 
@@ -5235,7 +5235,7 @@ camerahalserver 要先跑起来，Android 的 camera APP 才能打开。当需�
  Log 
 // open/config 阶段 
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_CAMERAPROVIDER] [open] open cameraId:0 userId:0 
-camerahalserver:  0x7fa1cc2-0x [2370][TINY_ROOTNODE] [0](  52)[RootNode] ator 
+camerahalserver:  0x7fa1cc2-0x [2370][TINY_ROOTNODE] \[0](  52)[RootNode] ator 
 camerahalserver:  0x7fa1cc2-0x [2370][RpcCamera] [RpcCamera] Cam::0, userId 0, logEn 0, 
 ctor 0x7f44aa5240 
 camerahalserver:  0x7fa1cc2-0x [2336][TINY_NATIVECAMERABASE] [operator()] Power On Sensor 
@@ -5308,11 +5308,11 @@ camerahalserver:  0x7fa1cc2-0x [2370][TINY_PROCCREATER] [dump_pipe] P1PROC[0]->M
 camerahalserver:  0x7fa1cc2-0x [3034][TINY_PIPELINE] ppl::0, active, root 0x7f4400b010 + 
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_PIPELINE] ppl::0, init + 
 camerahalserver:  0x7fa1cc2-0x [2346][ImageSource] create ImageSource, type:0 
-camerahalserver:  0x7fa1cc2-0x [2346][ImageSource] [ImgSrc_256]( 164)[onInit][Cam::0] 
+camerahalserver:  0x7fa1cc2-0x [2346][ImageSource] \[ImgSrc_256]( 164)[onInit][Cam::0] 
 isYuvSensor 0, mBatchNum 1, mInitReq(0_0) 
 camerahalserver:  0x7fa1cc2-0x [2347][McnrPipeline] create callback 
 camerahalserver:  0x7fa1cc2-0x [2347][McnrPipeline] 
-[McnrNode_1]( 494)[configPipelineModel][Cam::0] VideoReprocPipe::registerResultCallback() 
+\[McnrNode_1]( 494)[configPipelineModel][Cam::0] VideoReprocPipe::registerResultCallback() 
 Start 
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_PIPELINE] init - 
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_NATIVECAMERABASE] [0][configStreams] 
@@ -5320,7 +5320,7 @@ camerahalserver:  0x7fa1cc2-0x [2370][TINY_NATIVECAMERABASE] [0][configStreams]
 camerahalserver:  0x7fa1cc2-0x [2370][RpcCamera] [configure] Cam::0, userId 0 - 
 camerahalserver:  0x7fa1cc2-0x [3034][TINY_NATIVECAMERA] [operator()] 
 [user::0][SWITCH_PIPE]current pipeline active done(1)! poweron(1) 
-camerahalserver:  0x7fa1cc2-0x [3034][TINY_ROOTNODE] [0]( 205)[addOutputNodeAsync] 
+camerahalserver:  0x7fa1cc2-0x [3034][TINY_ROOTNODE] \[0]( 205)[addOutputNodeAsync] 
 [user::0][0][SWITCH_PIPE] + 
 camerahalserver:  0x7fa1cc2-0x [3034][TINY_PIPELINE] ppl::0, active, root 0x7f4400b010 - 
 camerahalserver:  0x7fa1cc2-0x [3034][TINY_NATIVECAMERA] [operator()] 
@@ -5333,25 +5333,25 @@ camerahalserver:  0x7fa1cc2-0x [2370][TINY_NATIVECAMERABASE] [0][pushRequest] [u
 + 
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_NATIVECAMERABASE] [0][pushRequest] [user:0 R:0] 
 - 
-camerahalserver:  0x7fa1cc2-0x [3032][TINY_ROOTNODE] [0](  69)[enqReqLoop] + 
+camerahalserver:  0x7fa1cc2-0x [3032][TINY_ROOTNODE] \[0](  69)[enqReqLoop] + 
 camerahalserver:  0x7fa1cc2-0x [3032][TinyMW/TinyPolicy] 
 [TinyMW/TinyPolicy::onEvaluateRequest] AppRequest: 0 in Device + 
 camerahalserver:  0x7fa1cc2-0x [3032][TinyMW/TinyPolicy] 
 [TinyMW/TinyPolicy::onEvaluateRequest] ins frame_begin ,ReqNO:0, frameNO:0 
  
-camerahalserver:  0x7fa1cc2-0x [3032][TINY_ROOTNODE] [0](  85)[enqReqLoop] [NODEDBG_FRAME 
+camerahalserver:  0x7fa1cc2-0x [3032][TINY_ROOTNODE] \[0](  85)[enqReqLoop] [NODEDBG_FRAME 
 R:0,F:0] 
-camerahalserver:  0x7fa1cc2-0x [3032][TINY_ROOTNODE] [0](  87)[enqReqLoop] user:0 
+camerahalserver:  0x7fa1cc2-0x [3032][TINY_ROOTNODE] \[0](  87)[enqReqLoop] user:0 
 frameId:0 
 // request input P1 
-camerahalserver:  0x7fa1cc2-0x [3032][TINY_IMAGENODE] [P1Node_0]( 103)[input][Cam::0] 
+camerahalserver:  0x7fa1cc2-0x [3032][TINY_IMAGENODE] \[P1Node_0]( 103)[input][Cam::0] 
 [NODEDBG_FRAME R:0,F:0] input 
-camerahalserver:  0x7fa1cc2-0x [3032][TINY_IMAGENODE] [ImgSrc_256]( 103)[input][Cam::0] 
+camerahalserver:  0x7fa1cc2-0x [3032][TINY_IMAGENODE] \[ImgSrc_256]( 103)[input][Cam::0] 
 [NODEDBG_FRAME R:0,F:0] input 
-camerahalserver:  0x7fa1cc2-0x [3032][ImageSource] [ImgSrc_256]( 583)[onInput][Cam::0] R0: 
+camerahalserver:  0x7fa1cc2-0x [3032][ImageSource] \[ImgSrc_256]( 583)[onInput][Cam::0] R0: 
 F0 + 
 camerahalserver:  0x7fa1cc2-0x [3068][ImageSource] 
-[ImgSrc_256]( 953)[processJobber][Cam::0] deque ready job R0: F0 T:110192794000 take 0 
+\[ImgSrc_256]( 953)[processJobber][Cam::0] deque ready job R0: F0 T:110192794000 take 0 
 // p1 完成 
 MediaTek Confidential
  For hlzhang@ pvetec.com Use Only
@@ -5369,28 +5369,28 @@ MT8676 Hypervisor
 Camera MV Introduction 
 Confidential B 
 camerahalserver:  0x7fa1cc2-0x [3068][TINY_IMAGENODE] 
-[P1Node_0]( 393)[applyRelease][Cam::0] R0:F0 
+\[P1Node_0]( 393)[applyRelease][Cam::0] R0:F0 
 camerahalserver:  0x7fa1cc2-0x [3068][TINY_IMAGENODE] 
-[P1Node_0]( 252)[applyResult][Cam::0] [NODEDBG_FRAME R:0,F:0] out, result(0), 
+\[P1Node_0]( 252)[applyResult][Cam::0] [NODEDBG_FRAME R:0,F:0] out, result(0), 
 #processing(3) 
 // request input p2 raw sensor Mcnr 
-camerahalserver:  0x7fa1cc2-0x [3026][TINY_IMAGENODE] [McnrNode_1]( 103)[input][Cam::0] 
+camerahalserver:  0x7fa1cc2-0x [3026][TINY_IMAGENODE] \[McnrNode_1]( 103)[input][Cam::0] 
 [NODEDBG_FRAME R:0,F:0] input 
-camerahalserver:  0x7fa1cc2-0x [2338][VRP-P2ANODE] [runP2](vrp0) requestNo 0 + 
-camerahalserver:  0x7fa1cc2-0x [3053][VRP-P2ANODE] [onImgStreamCallbackAsync](vrp0) 
+camerahalserver:  0x7fa1cc2-0x [2338][VRP-P2ANODE] \[runP2](vrp0) requestNo 0 + 
+camerahalserver:  0x7fa1cc2-0x [3053][VRP-P2ANODE] \[onImgStreamCallbackAsync](vrp0) 
 requestNo 0, phase 1 driver callback, hw time: 5, pack: 1, last pack: 1 
-camerahalserver:  0x7fa1cc2-0x [3054][VRP-P2ANODE] [onImgStreamCallbackAsync](vrp0) 
+camerahalserver:  0x7fa1cc2-0x [3054][VRP-P2ANODE] \[onImgStreamCallbackAsync](vrp0) 
 requestNo 0, phase 2 driver callback, hw time: 1, pack: 1, last pack: 1 
-camerahalserver:  0x7fa1cc2-0x [3055][VRP-P2ANODE] [onImgStreamCallbackAsync](vrp0) 
+camerahalserver:  0x7fa1cc2-0x [3055][VRP-P2ANODE] \[onImgStreamCallbackAsync](vrp0) 
 requestNo 0, phase 3 driver callback, hw time: 4, pack: 1, last pack: 1 
-camerahalserver:  0x7fa1cc2-0x [3055][VRP-P2ANODE] [onPathFinished](vrp0) requestNo 0, 
+camerahalserver:  0x7fa1cc2-0x [3055][VRP-P2ANODE] \[onPathFinished](vrp0) requestNo 0, 
 execution time: 0(sw:0/hw:0), 1(sw:2/hw:5), 2(sw:0/hw:1), 3(sw:5/hw:4), 
 camerahalserver:  0x7fa1cc2-0x [2344][McnrPipeline] vrp output callback requestId 0 
 // raw sensor p2 mcnr 完成 
 camerahalserver:  0x7fa1cc2-0x [2344][TINY_IMAGENODE] 
-[McnrNode_1]( 393)[applyRelease][Cam::0] R0:F0 
+\[McnrNode_1]( 393)[applyRelease][Cam::0] R0:F0 
 camerahalserver:  0x7fa1cc2-0x [2344][TINY_IMAGENODE] 
-[McnrNode_1]( 252)[applyResult][Cam::0] [NODEDBG_FRAME R:0,F:0] out, result(0), 
+\[McnrNode_1]( 252)[applyResult][Cam::0] [NODEDBG_FRAME R:0,F:0] out, result(0), 
 #processing(0) 
  
 // yuv sensor pipe 对应P1Proc->warpProc 
@@ -5400,19 +5400,19 @@ callback:0x7f44019660 for user:0
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_IMAGEPROC] [addMultiCallback] [warpProc] add 
 callback:0x7f44019660 for user:0 
 camerahalserver:  0x7fa1cc2-0x [2370][TINY_PROCCREATER] [dump_pipe] P1PROC[2]->WPEPROC[3] 
-camerahalserver:  0x7fa1cc2-0x [2346][ImageSource] [ImgSrc_257]( 164)[onInit][Cam::1] 
+camerahalserver:  0x7fa1cc2-0x [2346][ImageSource] \[ImgSrc_257]( 164)[onInit][Cam::1] 
 isYuvSensor 1, mBatchNum 1, mInitReq(4_4) 
-camerahalserver:  0x7fa1cc2-0x [18586][ImageSource] [ImgSrc_257]( 583)[onInput][Cam::1] 
+camerahalserver:  0x7fa1cc2-0x [18586][ImageSource] \[ImgSrc_257]( 583)[onInput][Cam::1] 
 R0: F0 + 
 camerahalserver:  0x7fa1cc2-0x [18597][ImageSource] 
-[ImgSrc_257]( 953)[processJobber][Cam::1] deque ready job R0: F0 T:11058773657000 take 0 
+\[ImgSrc_257]( 953)[processJobber][Cam::1] deque ready job R0: F0 T:11058773657000 take 0 
 camerahalserver:  0x7fa1cc2-0x [18597][TINY_IMAGENODE] 
-[P1Node_2]( 393)[applyRelease][Cam::1] R0:F0 
+\[P1Node_2]( 393)[applyRelease][Cam::1] R0:F0 
 camerahalserver:  0x7fa1cc2-0x [18597][TINY_IMAGENODE] 
-[P1Node_2]( 252)[applyResult][Cam::1] [NODEDBG_FRAME R:0,F:0] out, result(0), 
+\[P1Node_2]( 252)[applyResult][Cam::1] [NODEDBG_FRAME R:0,F:0] out, result(0), 
 #processing(4) 
 // request input p2 yuv sensor WPE 
-camerahalserver:  0x7fa1cc2-0x [3030][TINY_IMAGENODE] [WarpPQNode_3]( 103)[input][Cam::1] 
+camerahalserver:  0x7fa1cc2-0x [3030][TINY_IMAGENODE] \[WarpPQNode_3]( 103)[input][Cam::1] 
 [NODEDBG_FRAME R:0,F:0] input 
 camerahalserver:  0x7fa1cc2-0x [18593][MtkCam/CoreDeviceWPE] 
 MtkCam/CoreDeviceWPE(18593)[WPEImgStreamCallback] [0] WPEImgStreamCallback, reqNo=0: + 
@@ -5420,7 +5420,7 @@ camerahalserver:  0x7fa1cc2-0x [18593][MtkCam/CoreDeviceWPE]
 MtkCam/CoreDeviceWPE(18593)[WPEImgStreamCallback] performCallback, R0 
 // yuv sensor p2 WPE 完成 
 camerahalserver:  0x7fa1cc2-0x [18593][TINY_IMAGENODE] 
-[WarpPQNode_3]( 393)[applyRelease][Cam::1] R0:F0 
+\[WarpPQNode_3]( 393)[applyRelease][Cam::1] R0:F0 
 MediaTek Confidential
  For hlzhang@ pvetec.com Use Only
 MediaTek Confidential
@@ -5437,7 +5437,7 @@ MT8676 Hypervisor
 Camera MV Introduction 
 Confidential B 
 camerahalserver:  0x7fa1cc2-0x [18593][TINY_IMAGENODE] 
-[WarpPQNode_3]( 252)[applyResult][Cam::1] [NODEDBG_FRAME R:0,F:0] out, result(0), 
+\[WarpPQNode_3]( 252)[applyResult][Cam::1] [NODEDBG_FRAME R:0,F:0] out, result(0), 
 #processing(0) 
 camerahalserver:  0x7fa1cc2-0x [18593][MtkCam/CoreDeviceWPE] 
 MtkCam/CoreDeviceWPE(18593)[WPEImgStreamCallback] WPEImgStreamCallback – 
@@ -5453,14 +5453,14 @@ Log 分析
 cam0 和 cam16 对应 avm 的相机, cam16 是 mcam apk 开的，cam0 是 camAP 开的。 
 mcam 打开 cam16 的录制退到后台，camAP 开 cam0，拍照后出现拍照帧的 callback 不完全，没有 lastpatial result。 
 03-25 02:53:38.527341  6814  6912 D WarpPQNode: 
-[WarpPQNode_23]( 258)[updateCropRotationInfo][Cam::0] sid:0xffffff, appId:0xffffff, 
+\[WarpPQNode_23]( 258)[updateCropRotationInfo][Cam::0] sid:0xffffff, appId:0xffffff, 
 rot[0], crop[0, 0, 0, 0] 
 03-25 02:53:38.527342  6814  7490 D mtkcam-cb-recmd: [0][prepareRemoveRequests] checking 
 62 
 03-25 02:53:38.527368  6814  7289 D mtkcam-cb-recmd: [16][notifyShutters] number=277 
 status=0 
 03-25 02:53:38.527368  6814  6912 D WarpPQNode: 
-[WarpPQNode_23]( 411)[convertToReqParams][Cam::0] no need to set cropRegion 
+\[WarpPQNode_23]( 411)[convertToReqParams][Cam::0] no need to set cropRegion 
 03-25 02:53:38.527369  6814  6915 D HalIspTemplate: [getImgSysMetaTuning] [idx(0)] 
 [user(0)] NG (no caminfo) 
 03-25 02:53:38.527374  6814  7490 D mtkcam-cb-recmd: [0][isRemovable] pShutter->status=17 
@@ -5471,7 +5471,7 @@ number=277 status=1
 number=278 status=0 
 03-25 02:53:38.527402  6814  7490 D mtkcam-cb-recmd: [0][dumpAllAvailable] available 
 shutter [62] 
-03-25 02:53:38.527397  6814  6916 D TINY_IMAGENODE: [WarpPQNode_25]( 111)[input][Cam::0] 
+03-25 02:53:38.527397  6814  6916 D TINY_IMAGENODE: \[WarpPQNode_25]( 111)[input][Cam::0] 
 [NODEDBG_FRAME R:277,F:277] input 
 03-25 02:53:38.527413  6814  7289 D mtkcam-cb-recmd: [16][prepareRemoveRequests] checking 
 277 
@@ -5503,10 +5503,10 @@ shutter [277]
 03-25 02:53:38.527465  6814  7289 D mtkcam-cb-recmd: [16][handleAOSPRules] 
 availableShutters:277 
 03-25 02:53:38.527466  6814  6912 D WarpPQNode: 
-[WarpPQNode_23]( 258)[updateCropRotationInfo][Cam::0] sid:0xffffff, appId:0xffffff, 
+\[WarpPQNode_23]( 258)[updateCropRotationInfo][Cam::0] sid:0xffffff, appId:0xffffff, 
 rot[0], crop[0, 0, 0, 0] 
 03-25 02:53:38.527462  6814  6916 D WarpPQNode: 
-[WarpPQNode_25]( 258)[updateCropRotationInfo][Cam::0] sid:0x0, appId:0x0, rot[0], crop[0, 
+\[WarpPQNode_25]( 258)[updateCropRotationInfo][Cam::0] sid:0x0, appId:0x0, rot[0], crop[0, 
 0, 7680, 1280] 
 03-25 02:53:38.527472  6814  7490 D mtkcam-cb-aidl: [0][convertNotifyMsgs] 
 NotifyMsg{shutter: ShutterMsg{frameNumber: 62, timestamp: 688142546000, readoutTimestamp: 

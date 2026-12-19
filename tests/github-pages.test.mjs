@@ -12,6 +12,8 @@ test("generates a self-contained GitHub Pages archive with expandable full conte
   assert.match(html, /Day 17 - OS 内通信/);
   assert.match(html, /Week 4 - 周末总结反思与综合题/);
   assert.match(html, /<details class="lesson"/);
-  assert.match(html, /cdn\.jsdelivr\.net\/npm\/mermaid@10/);
+  const localMermaid = html.match(/<script src="(architecture\/vendor\/mermaid-10\.[\d.]+\.min\.js)"><\/script>/);
+  assert.ok(localMermaid, 'Mermaid 10 should load from the same Pages site');
+  assert.ok(existsSync(new URL(localMermaid[1], output)));
   assert.match(html, /https:\/\/www\.bilibili\.com/);
 });

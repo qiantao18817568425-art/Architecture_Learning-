@@ -9,7 +9,7 @@
 - [AAOS Power Management](https://source.android.com/docs/automotive/power/power) 与 [Power Policy](https://source.android.com/docs/automotive/power/power_policy)：核对 VHAL/CPMS 电源状态协调和显示策略的通用机制；不能据此认定本车由哪一个域控制屏电。
 - [Linux 设备电源管理](https://docs.kernel.org/driver-api/pm/devices.html)：核对 suspend/resume 设备回调及 late/noirq 阶段。实际驱动顺序、失败处理以本版内核与代码为准。
 - [AOSP 图形架构](https://source.android.com/docs/core/graphics/architecture)、[BufferQueue/Gralloc](https://source.android.com/docs/core/graphics/arch-bq-gralloc)、[Sync Fence](https://source.android.com/docs/core/graphics/sync)、[HWC](https://source.android.com/docs/core/graphics/implement-hwc)：核对生产、消费、合成及同步边界。Android 图层链不能直接证明 Yocto、SerDes、面板和背光状态。
-- 课程链：[Day 38](../lessons/day-38.html) 的 STR 状态、[Day 40](../lessons/day-40.html) 的显示首帧、[Day 41](../lessons/day-41.html) 的 VM 故障域、[Day 54](../lessons/day-54.html) 的可观测性、[Day 58](../lessons/day-58.html) 的方案合同。它们是前置方法，不是这次的实车证据。
+- 课程链：[Day 38](day-38.md) 的 STR 状态、[Day 40](day-40.md) 的显示首帧、[Day 41](day-41.md) 的 VM 故障域、[Day 54](day-54.md) 的可观测性、[Day 58](day-58.md) 的方案合同。它们是前置方法，不是这次的实车证据。
 
 ## 2. 一小时路线与回顾
 

@@ -10,7 +10,7 @@
 - [AOSP VHAL 接口](https://source.android.com/docs/automotive/vhal/vhal-interface)：核对属性 get/set、异步响应与订阅状态的通用语义。VHAL 回调不是车端执行器已动作的自动证明。
 - [AAOS 电源管理](https://source.android.com/docs/automotive/power/power)：核对电源请求、状态协调及关机/恢复边界；不能据此推定本车的 MCU、Host 或 TBox 权威。
 - [NASA Interface Management](https://www.nasa.gov/reference/6-3-interface-management/) 与 [Product Verification](https://www.nasa.gov/reference/5-3-product-verification/)：核对接口基线、双向追踪与客观验证证据。项目验收阈值、责任角色待确认。
-- [Day 57](day-57.html) 的评审决议、[Day 58](day-58.html) 的六流方案和 [Day 59](day-59.html) 的最早断点是本课前置；本课把方案选择、恢复状态机、试验门槛与关闭责任合成一份可审查设计。
+- [Day 57](day-57.md) 的评审决议、[Day 58](day-58.md) 的六流方案和 [Day 59](day-59.md) 的最早断点是本课前置；本课把方案选择、恢复状态机、试验门槛与关闭责任合成一份可审查设计。
 
 ## 2. 一小时路线与回顾
 

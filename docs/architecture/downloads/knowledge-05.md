@@ -294,7 +294,7 @@
 
 正文将可信度标记放在相关结论附近，而不是只在章节末统一声明。直接证据使用
 “证据标记 + manifest-id”，其中 `manifest-id` 必须可在
-[`evidence/manifest.json`](../evidence/manifest.json) 中解析。一个段落涉及多项材料时，
+[`evidence/manifest.json`](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0370.json) 中解析。一个段落涉及多项材料时，
 可并列多个证据 ID；标准机制推断若没有 MT8676 专属证据，不伪造证据 ID。
 
 ## 0.5 明确限制

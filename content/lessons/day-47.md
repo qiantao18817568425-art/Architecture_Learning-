@@ -102,7 +102,7 @@ sequenceDiagram
     I-->>O: Staged result + evidence
     O->>B: Activate target generation
     B-->>O: Activation ACK
-    Note over O,B: reboot; preserve authoritative transaction state
+    Note over O,B: reboot, preserve authoritative transaction state
     B->>H: Boot target generation
     H-->>O: boot/health/business results
     alt all gates pass

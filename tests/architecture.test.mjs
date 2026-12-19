@@ -99,3 +99,18 @@ test('three architecture originals are visible before redraws, indexed and linke
   }
  }
 });
+
+test('camera source, revision archive and both OTA chapters have usable destinations',()=>{
+ const material='docs/architecture/materials/';
+ const image=file=>readFileSync(new URL('../'+material+file,import.meta.url));
+ assert.deepEqual(image('camera-physical-topology-confirmed.jpg'),image('SRC0049.jpg'));
+ assert.ok(read('docs/architecture/source-SRC0005.html').includes('src="materials/SRC0049.jpg"'));
+ for(const prefix of ['','original-']){
+  const page=read('docs/architecture/'+prefix+'14.html');
+  assert.ok(page.includes('Architecture_Learning-/index.html#day-33'));
+  assert.doesNotMatch(page,/github\.io\/Codex\//);
+ }
+ const revision=read(material+'SRC0369.md');
+ assert.equal((revision.match(/architecture\/original-\d+\.html/g)||[]).length,8);
+ for(const source of ['0040','0349'])assert.ok(read('docs/architecture/source-SRC0362.html').includes('source-SRC'+source+'.html'));
+});

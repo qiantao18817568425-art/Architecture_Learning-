@@ -1845,18 +1845,18 @@ camerahalserver:  [3457][TINY_NATIVECAMERA] [0][pushRequest] [user:0 R:0] +
 camerahalserver:  [3457][TINY_NATIVECAMERA] [0][pushRequest] [user:0 R:0] - 
 camerahalserver:  [3994][TinyMW/TinyPolicy] [TinyMW/TinyPolicy::onEvaluateRequest] 
 AppRequest: 0 in Device + 
-camerahalserver:  [3994][TINY_ROOTNODE] [0](  86)[enqReqLoop] user:0 frameId:0 
-camerahalserver:  [3994][TINY_IMAGENODE] [P1Node_0]( 101)[input][Cam::0] [NODEDBG_FRAME 
+camerahalserver:  [3994][TINY_ROOTNODE] \[0](  86)[enqReqLoop] user:0 frameId:0 
+camerahalserver:  [3994][TINY_IMAGENODE] \[P1Node_0]( 101)[input][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] input 
-camerahalserver:  [3994][TINY_IMAGENODE] [ImgSrc_256]( 101)[input][Cam::0] [NODEDBG_FRAME 
+camerahalserver:  [3994][TINY_IMAGENODE] \[ImgSrc_256]( 101)[input][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] input 
 camerahalserver:  [4101][TINY_IMAGEPROC] [notify] [0][P1Proc][0x7f600395b0]notify shutter 
 user:0 shutter:195729495000 
-camerahalserver:  [4101][TINY_IMAGENODE] [P1Node_0]( 370)[applyRelease][Cam::0] R0:F0 
-camerahalserver:  [3988][TINY_IMAGENODE] [McnrNode_1]( 101)[input][Cam::0] [NODEDBG_FRAME 
+camerahalserver:  [4101][TINY_IMAGENODE] \[P1Node_0]( 370)[applyRelease][Cam::0] R0:F0 
+camerahalserver:  [3988][TINY_IMAGENODE] \[McnrNode_1]( 101)[input][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] input 
-camerahalserver:  [4020][TINY_IMAGENODE] [McnrNode_1]( 370)[applyRelease][Cam::0] R0:F0 
-camerahalserver:  [4020][TINY_IMAGENODE] [McnrNode_1]( 241)[applyResult][Cam::0] 
+camerahalserver:  [4020][TINY_IMAGENODE] \[McnrNode_1]( 370)[applyRelease][Cam::0] R0:F0 
+camerahalserver:  [4020][TINY_IMAGENODE] \[McnrNode_1]( 241)[applyResult][Cam::0] 
 [NODEDBG_FRAME R:0,F:0] out, result(0), #processing(0) 
 camerahalserver:  [4020][CustLayer] [processCaptureResult] processCaptureResult camId:0 
 userId 0, frameId:0 

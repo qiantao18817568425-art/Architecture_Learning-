@@ -21,7 +21,7 @@ Day 47—48 于 2026-10-23 按用户明确要求补充登记并首次发布；�
 - [AUTOSAR Diagnostic Event Manager R22-11](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticEventManager.pdf)：事件资格化、DTC 状态、事件内存、Snapshot/Extended Data 与清除边界。
 - [AUTOSAR Diagnostic Communication Manager R22-11](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf)：诊断会话、安全、正负响应、P2/P2* 与 Dem/应用职责。
 - [AUTOSAR Diagnostic over IP R22-11](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_SWS_DiagnosticOverIP.pdf)：Routing Activation、诊断消息及 DoIP 正负 ACK 的范围。
-- [AUTOSAR Adaptive Platform UCM R22-11](https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_SWS_UpdateAndConfigurationManagement.pdf) 与 [Vehicle UCM](https://www.autosar.org/standards/adaptive-platform/vehicle-update-and-configuration-management)：软件包处理、激活、回滚和整车协调职责。
+- [AUTOSAR Adaptive Platform UCM R22-11](https://www.autosar.org/fileadmin/standards/R22-11/AP/AUTOSAR_SWS_UpdateAndConfigurationManagement.pdf) 与 [Vehicle UCM](https://www.autosar.org/fileadmin/standards/R25-11/AP/AUTOSAR_AP_SWS_VehicleUpdateAndConfigurationManagement.pdf)：软件包处理、激活、回滚和整车协调职责。
 - [AOSP OTA updates](https://source.android.com/docs/core/ota)、[A/B system updates](https://source.android.com/docs/core/ota/ab)、[bootloader OTA requirements](https://source.android.com/docs/core/architecture/bootloader/updating) 与 [Android Verified Boot](https://source.android.com/docs/security/features/verifiedboot)：Slot 写入、首启、提交、回退和验证启动边界。
 
 当前仍缺车型、SoC、硬件阶段、Android/Yocto/Hypervisor/MCU/TBox 版本、诊断字典、DoIP 路由、分区或双银行方案、UCM/V-UCM 实现、版本兼容矩阵、车辆状态门禁、rollback index、数据迁移规则、时间锚点和实机日志。下文全部为教学构造，接口、状态、数值和策略都须按当前项目确认。

@@ -3,7 +3,7 @@
 
 ## 2026-09-20 校订：索引扩展与来源追溯
 
-本章保留 MT8676 原三图模块 ID 和旧证据 ID。新增主题通过 [README](README.md) 进入；新增来源统一见 [22 章](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)，逐条保留路径、哈希、页数、重复关系和实际使用页。
+本章保留 MT8676 原三图模块 ID 和旧证据 ID。新增主题通过 [README](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) 进入；新增来源统一见 [22 章](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)，逐条保留路径、哈希、页数、重复关系和实际使用页。
 
 | 新章节 | 内容 |
 |---|---|
@@ -1443,7 +1443,7 @@
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1495,7 +1495,7 @@ MT8668 System LLA V1.1 描述 Yocto SOS、Yocto UOS、Android 和 Thyp SDK，且
 | PVT TBox 概述前/后端用词易混 | 概述对物理驱动与 FE/BE 的写法不统一 | 以实际物理拥有者、Guest FE、Host BE 分开描述；不全文照搬术语 |
 | Camera PQDIP 实例分配不一致 | 项目总结图一处画 2+4 路，计算正文按每实例 3 路 | 本版仅使用明确标注的 3+3 计算场景，实际调度待配置确认 |
 
-来源：[S076 · P5B系列车规级模组产品规格书_v2.0_20260629.pdf · PDF第2-5页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0047.html#page-2) [S023 · MT8668_Hypervisor_General_Introduction_CN_V1.1.pdf · PDF第6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0017.html#page-6) [S259 · Hypervisor Tbox(L+L+A)架构.pdf · PDF第1-2页](<../8676/PVT技术分享文档/Hypervisor Tbox(L+L+A)架构.pdf#page=1>)；Camera 项目总结见 [S296 · MT8668_Camera架构与DDR计算_最终可追溯版.md](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0004.html) [S297 · MT8668最终Camera架构与DDR解读.md](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0005.html)。
+来源：[S076 · P5B系列车规级模组产品规格书_v2.0_20260629.pdf · PDF第2-5页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0047.html#page-2) [S023 · MT8668_Hypervisor_General_Introduction_CN_V1.1.pdf · PDF第6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0017.html#page-6) [S259 · Hypervisor Tbox(L+L+A)架构.pdf · PDF第1-2页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0048.html#page-1)；Camera 项目总结见 [S296 · MT8668_Camera架构与DDR计算_最终可追溯版.md](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0004.html) [S297 · MT8668最终Camera架构与DDR解读.md](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0005.html)。
 
 ## 17.5 建议的迁移评审清单
 
@@ -1515,7 +1515,7 @@ MT8668 OTA LLA 文档第 8—10 页限定集中升级由 SOS 执行，三个 OS 
 
 ---
 
-[返回主题导航](README.md) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1645,7 +1645,7 @@ flowchart TB
 
 ---
 
-[返回主题导航](README.md) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1758,7 +1758,7 @@ UYVY/YUYV packed YUV422 的本次场景按 2 byte/pixel，无 padding。实际�
 
 ---
 
-[返回主题导航](README.md) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ## 19.9 最新 Day 33：标定有效性与恢复
@@ -1833,7 +1833,7 @@ flowchart LR
 
 建议的跨域事件结构为：`domain、bootId、clockId、timestamp、unit、sequence、mappingVersion、uncertainty、capturePoint`。映射需保留一组同时观察的本地/参考时刻及有效期；超出误差或有效期时应标记不可比。字段名是本版建议，尚无 IDL/代码证实已经实现。
 
-尤其不能把培训日志中的“UTC+8”用作任意两个日志的通用对齐公式。只有确定其中一个时间戳是 UTC、另一个是 UTC+8 显示且基准一致时才做时区转换；时间源偏差、启动相对时间和 VCP tick 需要额外映射。[U047 · 软件开发培训-音视频解码常见问题及分析.pdf · PDF第8页](<../培训材料/PVT技术分享文档/软件开发培训-音视频解码常见问题及分析.pdf#page=8>)
+尤其不能把培训日志中的“UTC+8”用作任意两个日志的通用对齐公式。只有确定其中一个时间戳是 UTC、另一个是 UTC+8 显示且基准一致时才做时区转换；时间源偏差、启动相对时间和 VCP tick 需要额外映射。[U047 · 软件开发培训-音视频解码常见问题及分析.pdf · PDF第8页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0023.html#page-8)
 
 ## 20.5 生命周期与恢复合同
 
@@ -1858,7 +1858,7 @@ Host/Guest 电源门控来自 [S265 · MT8676_Hypervisor_Suspend_Resume_Common_F
 
 ---
 
-[返回主题导航](README.md) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1871,7 +1871,7 @@ Host/Guest 电源门控来自 [S265 · MT8676_Hypervisor_Suspend_Resume_Common_F
 
 直接读取线上 HTML 成功（HTTP 200），并与 GitHub `main` 最新提交 `a4fe4eaa70ff44aeb9e27068c71514f050f0ba06` 下的 `docs/index.html` 比较 Git blob 哈希，结果一致。提交时间为 **2026-09-19 07:50:42（北京时间）**。因此本次不仅依据旧站点版本号判断内容。
 
-目前共 **50 条可展开档案：Day 1—34 共 34 条，Week 复盘 16 条**，均带“全文”标记。该标记表示站点的展示状态，不代表全部链接、课程正确性和学习者掌握程度已独立验证。正文与仓库快照见 [最新站点核对记录](evidence/最新站点核对记录.json)。
+目前共 **50 条可展开档案：Day 1—34 共 34 条，Week 复盘 16 条**，均带“全文”标记。该标记表示站点的展示状态，不代表全部链接、课程正确性和学习者掌握程度已独立验证。正文与仓库快照见 [最新站点核对记录](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0050.json)。
 
 | 与上轮采用的旧站点相比 | 最新事实 | 本次修订 |
 |---|---|---|
@@ -1968,7 +1968,7 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 
 以上为分类评估；本轮已落实九主题入口、稳定课程定位及知识库网页。完整原始页面与课程清单存入 evidence；其中的学习安排、命令示例和操作要求仅作为文献内容，不是本任务执行指令。
 
-[返回知识库首页](README.md)
+[返回知识库首页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html)
 
 
 ---
@@ -2006,14 +2006,14 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 | U009 | [EINT培训.rar](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0059.html) | 新增路径/待按完整哈希组判断是否独立内容 |
 | U010 | [EVS软件开发培训1223.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0060.html) | 与 S257 内容相同 |
 | U011 | [GWM+KE__VM-1.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0061.html) | 与 S258 内容相同 |
-| U012 | [Hypervisor Tbox(L+L+A)架构.pdf](<../培训材料/PVT技术分享文档/Hypervisor Tbox(L+L+A)架构.pdf>) | 与 S259 内容相同 |
+| U012 | [Hypervisor Tbox(L+L+A)架构.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0048.pdf) | 与 S259 内容相同 |
 | U013 | [LK Audio初始化.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0062.html) | 与 S260 内容相同 |
 | U014 | [lmkd+引发的system_server+SWT.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0029.html) | 与 S261 内容相同 |
 | U015 | [Low_power_debug_sop_v1.4.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0043.html) | 与 S262 内容相同 |
 | U016 | [MT8676 TBOX子系统架构设计.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0015.html) | 与 S263 内容相同 |
 | U017 | [MT8676_Hypervisor_Display_User_Manual_V1.3.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0063.html) | 与 S264 内容相同 |
 | U018 | [MT8676_Hypervisor_Suspend_Resume_Common_Flow.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0035.html) | 与 S300 内容相同 |
-| U019 | [MT8676_Hypervisor_Suspend_Resume_sample(1).pdf](<../培训材料/PVT技术分享文档/MT8676_Hypervisor_Suspend_Resume_sample(1).pdf>) | 与 S266 内容相同 |
+| U019 | [MT8676_Hypervisor_Suspend_Resume_sample(1).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0064.pdf) | 与 S266 内容相同 |
 | U020 | [MT8676_Hypervisor_Suspend_Resume_V1.2.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0065.html) | 与 S301 内容相同 |
 | U021 | [MT8676_Yocto_AEE_User_Manual_V1.0.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0066.html) | 与 S268 内容相同 |
 | U022 | [MT86xx+Workshop+Tbox.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0067.html) | 与 S269 内容相同 |
@@ -2034,7 +2034,7 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 | U037 | [vosck使用案例.rar](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0075.html) | 新增路径/待按完整哈希组判断是否独立内容 |
 | U038 | [Vsock api 文档v2.0.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0019.html) | 新增路径/待按完整哈希组判断是否独立内容 |
 | U039 | [weston介绍和应用.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0021.html) | 新增路径/待按完整哈希组判断是否独立内容 |
-| U040 | [Yocto SELinux Introduction(8676).pdf](<../培训材料/PVT技术分享文档/Yocto SELinux Introduction(8676).pdf>) | 新增路径/待按完整哈希组判断是否独立内容 |
+| U040 | [Yocto SELinux Introduction(8676).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0032.pdf) | 新增路径/待按完整哈希组判断是否独立内容 |
 | U041 | [低速总线虚拟化配置.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0007.html) | 与 S283 内容相同 |
 | U042 | [全虚拟化和半虚拟化GPU差异.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0008.html) | 新增路径/待按完整哈希组判断是否独立内容 |
 | U043 | [刷机后无网络.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0076.html) | 与 S284 内容相同 |
@@ -2332,14 +2332,14 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 | S256 | [eCall_Overview_V1.2.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0058.html) | 22 / text_extracted | 清点/提取；同哈希 U008 |
 | S257 | [EVS软件开发培训1223.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0060.html) | 11 / text_extracted | 清点/提取；同哈希 U010 |
 | S258 | [GWM+KE__VM-1.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0061.html) | 9 / text_extracted | 清点/提取；同哈希 U011 |
-| S259 | [Hypervisor Tbox(L+L+A)架构.pdf](<../8676/PVT技术分享文档/Hypervisor Tbox(L+L+A)架构.pdf>) | 3 / text_extracted | 17章 p1-2；同哈希 U012 |
+| S259 | [Hypervisor Tbox(L+L+A)架构.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0048.pdf) | 3 / text_extracted | 17章 p1-2；同哈希 U012 |
 | S260 | [LK Audio初始化.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0062.html) | 3 / text_extracted | 清点/提取；同哈希 U013 |
 | S261 | [lmkd+引发的system_server+SWT.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0029.html) | 5 / text_extracted | 06章 p2-5；15章 p2-5；23章 p2-5；同哈希 U014 |
 | S262 | [Low_power_debug_sop_v1.4.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0043.html) | 16 / text_extracted | 23章 p3-4；同哈希 U015 |
 | S263 | [MT8676 TBOX子系统架构设计.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0015.html) | 6 / text_extracted | 09章 p1-5；12章 p1-5；同哈希 U016 |
 | S264 | [MT8676_Hypervisor_Display_User_Manual_V1.3.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0063.html) | 24 / text_extracted | 清点/提取；同哈希 U017 |
 | S265 | [MT8676_Hypervisor_Suspend_Resume_Common_Flow.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0035.html) | 16 / text_extracted | 08章 p4-6；14章 p4-6；17章 p4-6；20章 p4-6；23章 p4-6；同哈希 S300,U018 |
-| S266 | [MT8676_Hypervisor_Suspend_Resume_sample(1).pdf](<../8676/PVT技术分享文档/MT8676_Hypervisor_Suspend_Resume_sample(1).pdf>) | 16 / text_extracted | 清点/提取；同哈希 U019 |
+| S266 | [MT8676_Hypervisor_Suspend_Resume_sample(1).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0064.pdf) | 16 / text_extracted | 清点/提取；同哈希 U019 |
 | S267 | [MT8676_Hypervisor_Suspend_Resume_V1.2.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0065.html) | 12 / text_extracted | 清点/提取；同哈希 S301,U020 |
 | S268 | [MT8676_Yocto_AEE_User_Manual_V1.0.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0066.html) | 9 / text_extracted | 清点/提取；同哈希 U021 |
 | S269 | [MT86xx+Workshop+Tbox.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0067.html) | 7 / text_extracted | 清点/提取；同哈希 U022 |
@@ -2411,7 +2411,7 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 
 | ID | 文件 | 页数/状态 | 本次引用/同内容副本 |
 |---|---|---|---|
-| S303 | [SWA资料介绍(6_14).pdf](<../SWA资料介绍(6_14).pdf>) | 5 / text_extracted | 清点/提取 |
+| S303 | [SWA资料介绍(6_14).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0359.pdf) | 5 / text_extracted | 清点/提取 |
 
 ### 培训材料
 
@@ -2435,14 +2435,14 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 | U009 | [EINT培训.rar](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0059.html) | — / inventory_only | 清点/提取 |
 | U010 | [EVS软件开发培训1223.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0060.html) | 11 / text_extracted | 清点/提取；同哈希 S257 |
 | U011 | [GWM+KE__VM-1.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0061.html) | 9 / text_extracted | 清点/提取；同哈希 S258 |
-| U012 | [Hypervisor Tbox(L+L+A)架构.pdf](<../培训材料/PVT技术分享文档/Hypervisor Tbox(L+L+A)架构.pdf>) | 3 / text_extracted | 清点/提取；同哈希 S259 |
+| U012 | [Hypervisor Tbox(L+L+A)架构.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0048.pdf) | 3 / text_extracted | 清点/提取；同哈希 S259 |
 | U013 | [LK Audio初始化.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0062.html) | 3 / text_extracted | 清点/提取；同哈希 S260 |
 | U014 | [lmkd+引发的system_server+SWT.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0029.html) | 5 / text_extracted | 清点/提取；同哈希 S261 |
 | U015 | [Low_power_debug_sop_v1.4.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0043.html) | 16 / text_extracted | 清点/提取；同哈希 S262 |
 | U016 | [MT8676 TBOX子系统架构设计.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0015.html) | 6 / text_extracted | 清点/提取；同哈希 S263 |
 | U017 | [MT8676_Hypervisor_Display_User_Manual_V1.3.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0063.html) | 24 / text_extracted | 清点/提取；同哈希 S264 |
 | U018 | [MT8676_Hypervisor_Suspend_Resume_Common_Flow.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0035.html) | 16 / text_extracted | 清点/提取；同哈希 S265,S300 |
-| U019 | [MT8676_Hypervisor_Suspend_Resume_sample(1).pdf](<../培训材料/PVT技术分享文档/MT8676_Hypervisor_Suspend_Resume_sample(1).pdf>) | 16 / text_extracted | 清点/提取；同哈希 S266 |
+| U019 | [MT8676_Hypervisor_Suspend_Resume_sample(1).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0064.pdf) | 16 / text_extracted | 清点/提取；同哈希 S266 |
 | U020 | [MT8676_Hypervisor_Suspend_Resume_V1.2.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0065.html) | 12 / text_extracted | 清点/提取；同哈希 S267,S301 |
 | U021 | [MT8676_Yocto_AEE_User_Manual_V1.0.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0066.html) | 9 / text_extracted | 清点/提取；同哈希 S268 |
 | U022 | [MT86xx+Workshop+Tbox.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0067.html) | 7 / text_extracted | 清点/提取；同哈希 S269 |
@@ -2463,7 +2463,7 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 | U037 | [vosck使用案例.rar](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0075.html) | — / inventory_only | 清点/提取 |
 | U038 | [Vsock api 文档v2.0.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0019.html) | 13 / text_extracted | 05章 p9-13；13章 p4-13；20章 p11-13；20章 p4-13；20章 p9-10 |
 | U039 | [weston介绍和应用.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0021.html) | 19 / text_extracted | 04章 p9-14；07章 p9-18；11章 p9-14；23章 p15-18；23章 p4-14 |
-| U040 | [Yocto SELinux Introduction(8676).pdf](<../培训材料/PVT技术分享文档/Yocto SELinux Introduction(8676).pdf>) | 12 / text_extracted | 清点/提取；同哈希 E002 |
+| U040 | [Yocto SELinux Introduction(8676).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0032.pdf) | 12 / text_extracted | 清点/提取；同哈希 E002 |
 | U041 | [低速总线虚拟化配置.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0007.html) | 12 / text_extracted | 清点/提取；同哈希 S283 |
 | U042 | [全虚拟化和半虚拟化GPU差异.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0008.html) | 4 / text_extracted | 02章 p4；23章 p1-4 |
 | U043 | [刷机后无网络.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0076.html) | 12 / text_extracted | 清点/提取；同哈希 S284 |
@@ -2495,7 +2495,7 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 | ID | 文件 | 页数/状态 | 本次引用/同内容副本 |
 |---|---|---|---|
 | E001 | [expdb.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0364.html) | 3 / text_extracted | 23章 p1-3 |
-| E002 | [Yocto SELinux Introduction(8676).pdf](<assets/培训解包/Yocto SELinux Introduction(8676).pdf>) | 12 / text_extracted | 07章 p4-9；23章 p4-9；同哈希 U040 |
+| E002 | [Yocto SELinux Introduction(8676).pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0032.pdf) | 12 / text_extracted | 07章 p4-9；23章 p4-9；同哈希 U040 |
 | E003 | [使用page_owner定位内存泄露.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0030.html) | 12 / text_extracted | 06章 p3-8；23章 p3-8 |
 | E004 | [多系统稳定性分析讲解.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0365.html) | 20 / text_extracted | 清点/提取 |
 | E005 | [EINT_IDH_Share.pdf](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0028.html) | 30 / text_extracted | 08章 p3-8；23章 p3-8 |
@@ -2509,7 +2509,7 @@ Week 10 周五总结映射到 D/E/G/I，复盘的是 Day 32—34，不代表 Day
 |---|---|---|---|
 | MBOS-20260920 | [盟博OS架构-用户提供-20260920.png](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0022.html) | — / image_visually_reviewed | 图已目视核对 |
 
-[返回主题导航](README.md)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html)
 
 
 ---
@@ -2585,7 +2585,7 @@ expdb 培训通过 scatter 核对分区地址和大小，再读回分析；原�
 
 **内存。** page_owner 需要相应内核配置和启动参数，定位页分配栈/生命周期，适用于内核页层面线索。它不自动解释所有用户态泄漏、dma-buf 归属或长期缓存，且会增加开销。先分类再选工具。[E003 · 使用page_owner定位内存泄露.pdf · PDF第3-8页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0030.html#page-3)
 
-**SELinux。** Yocto 培训覆盖 meta-selinux、策略模块、标签和域切换。先检查进程域、文件标签、avc denial、实际需要的操作，再形成最小策略；不把关闭 enforcing 或直接照抄 audit2allow 输出当修复。其版本与构建配置说明不能无条件移植到另一 BSP。[E002 · Yocto SELinux Introduction(8676).pdf · PDF第4-9页](<assets/培训解包/Yocto SELinux Introduction(8676).pdf#page=4>)
+**SELinux。** Yocto 培训覆盖 meta-selinux、策略模块、标签和域切换。先检查进程域、文件标签、avc denial、实际需要的操作，再形成最小策略；不把关闭 enforcing 或直接照抄 audit2allow 输出当修复。其版本与构建配置说明不能无条件移植到另一 BSP。[E002 · Yocto SELinux Introduction(8676).pdf · PDF第4-9页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0032.html#page-4)
 
 **TEE。** 新安全启动压缩包中的 OP-TEE 手册描述 L+L+A 与对应 OP-TEE VM 的请求/返回域映射，Hypervisor 在创建 VM 时调用 `OPTEE_SMC_VM_CREATED`。因此安全架构应同时记录 REE VM、TEE 实例、安全内存、CA/TA 与 tee-supplicant 边界。OP-TEE 虚拟化隔离与启动镜像验签是不同主题，不能互相充当完成证据；手册中 8668 的 4.7.0 路径与其他版本也须按分支核对。[E008 · MTK86系列平台基于虚拟化op-tee使用手册.pdf · PDF第3-6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0033.html#page-3) 安全包另有旧 `.doc` 详细设计，本次仅登记，未成功解析全文，不据此宣称完成全部 Secure Boot 细节校订。
 
@@ -2608,7 +2608,7 @@ expdb 培训通过 scatter 核对分区地址和大小，再读回分析；原�
 
 ---
 
-[返回主题导航](README.md) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [来源与覆盖说明](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ## 23.9 最新 Week 10：Camera 与 Audio 的共同验证边界

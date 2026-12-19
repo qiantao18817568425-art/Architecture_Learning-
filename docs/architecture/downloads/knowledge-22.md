@@ -5756,7 +5756,7 @@ xt-gdb
 (Optional) ADSP Boot up exception
 Check the stack address:  (0x4ffb0d70 is just example here)
 Log or  Uart  :
-Key word : "[8.342](A)  Stack Dump address : 0x4ffb0d70"
+Key word : "\[8.342](A)  Stack Dump address : 0x4ffb0d70"
 Xt-gdb
 ( xt-gdb ) print  pExceptionContext
 $1 = ( ExceptionContext  *) 0x4ffb0d70 <exceptionContext_109>
@@ -6008,14 +6008,14 @@ pxNextFreeBlock
 p_head
 p_tail
 Check head & tail value 
-[132.141](A) [E][ALOCK] 0x6a088700: lock(( mAurisysLibManagerLock ), 1000),  audio_task_audplayback.c ,  CreateAurisysLibManager (),  691L  FAIL!!  retval : 4294966221, try to lock when [131.141]
-[132.143](A) [E][ALOCK] 0x6a088700: 
+\[132.141](A) [E][ALOCK] 0x6a088700: lock(( mAurisysLibManagerLock ), 1000),  audio_task_audplayback.c ,  CreateAurisysLibManager (),  691L  FAIL!!  retval : 4294966221, try to lock when [131.141]
+\[132.143](A) [E][ALOCK] 0x6a088700: 
 ========================= dump(+) =========================
-[132.144](A) [E][ALOCK] 0x6a088700: time [131.141], lock(( mAurisysLibManagerLock )),  audio_task_audplayback.c ,  CreateAurisysLibManager (),  688L    
-[132.145](A) [E][ALOCK] 0x6a088700: 
+\[132.144](A) [E][ALOCK] 0x6a088700: time [131.141], lock(( mAurisysLibManagerLock )),  audio_task_audplayback.c ,  CreateAurisysLibManager (),  688L    
+\[132.145](A) [E][ALOCK] 0x6a088700: 
 ========================= dump(-) =========================
-[132.146](A) AUD_WARNING(lock timeout!!): "drivers/common/audio/tasks/ audplayback / audio_task_audplayback.c ", 691L
-[132.147](A) [ASSERT] task:aud_pla,file:drivers /common/audio/tasks/ audplayback /audio_task_audplayback.c,line:691
+\[132.146](A) AUD_WARNING(lock timeout!!): "drivers/common/audio/tasks/ audplayback / audio_task_audplayback.c ", 691L
+\[132.147](A) [ASSERT] task:aud_pla,file:drivers /common/audio/tasks/ audplayback /audio_task_audplayback.c,line:691
 
 First place to acquire lock
 

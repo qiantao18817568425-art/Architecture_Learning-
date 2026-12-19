@@ -3207,12 +3207,12 @@ streamId:2001900ffffff
 // pushRequest 
 2024-10-14 04:18:41.914048    2520 D camerahalserver:  0x7faa172-0x [3573][TINY_NATIVECAMERA] [pushRequest] Cam::0, User 0, [NODEDBG_FRAME R:0,F:-1] 
 2024-10-14 04:18:41.914123    2520 D camerahalserver:  0x7faa172-0x [3573][TINY_NATIVECAMERA] [pushRequest] Cam::0, User 0, pushReq:0 – 
-2024-10-14 04:18:41.919035    2520 I camerahalserver:  0x7faa172-0x [3910][ImageSource] [ImgSrc_256]( 613)[onInput][Cam::0] initReqCnt(2/ 4 / 4) 
+2024-10-14 04:18:41.919035    2520 I camerahalserver:  0x7faa172-0x [3910][ImageSource] \[ImgSrc_256]( 613)[onInput][Cam::0] initReqCnt(2/ 4 / 4) 
 // P1 process done 
-2024-10-14 04:18:42.011746    2520 D camerahalserver:  0x7faa172-0x [3919][TINY_IMAGENODE] [P1Node_0]( 285)[requestDispatch][Cam::0] [NODEDBG_FRAME 
+2024-10-14 04:18:42.011746    2520 D camerahalserver:  0x7faa172-0x [3919][TINY_IMAGENODE] \[P1Node_0]( 285)[requestDispatch][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] out, result(0), #processing(3) 
 // p2 process done 
-2024-10-14 04:18:42.029380    2520 D camerahalserver:  0x7faa172-0x [3927][TINY_IMAGENODE] [WarpPQNode_3]( 285)[requestDispatch][Cam::0] [NODEDBG_FRAME 
+2024-10-14 04:18:42.029380    2520 D camerahalserver:  0x7faa172-0x [3927][TINY_IMAGENODE] \[WarpPQNode_3]( 285)[requestDispatch][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] out, result(0), #processing(0) 
 // flush 
 2024-10-14 04:18:45.485391    2520 I camerahalserver:  0x7faa172-0x [3573][RpcCamera] [flush] Cam::0, userId 0, flush 
@@ -3262,17 +3262,17 @@ vid: 5 isHidden:1 sensor:SENSOR_DRVNAME_MAX96712A_MIPI_YUV
 查看 Camera 帧率是否正常，需要打开 log： 
 adb shell mtkcam_setprop vendor.debug.tinycam.isp 32 
 2024-10-01 06:20:37.754781    2523 I camerahalserver: [4411][TINY_IMAGENODE] 
-[P1Node_0]( 643)[estimateFps][Cam::0] fps : 28.92 / sec 
+\[P1Node_0]( 643)[estimateFps][Cam::0] fps : 28.92 / sec 
 2024-10-01 06:20:37.762614    2523 I camerahalserver: [4419][TINY_IMAGENODE] 
-[WarpPQNode_3]( 643)[estimateFps][Cam::0] fps : 29.05 / sec 
+\[WarpPQNode_3]( 643)[estimateFps][Cam::0] fps : 29.05 / sec 
 2024-10-01 06:20:38.783951    2523 I camerahalserver: [4411][TINY_IMAGENODE] 
-[P1Node_0]( 643)[estimateFps][Cam::0] fps : 29.99 / sec 
+\[P1Node_0]( 643)[estimateFps][Cam::0] fps : 29.99 / sec 
 2024-10-01 06:20:38.795557    2523 I camerahalserver: [4419][TINY_IMAGENODE] 
-[WarpPQNode_3]( 643)[estimateFps][Cam::0] fps : 29.86 / sec 
+\[WarpPQNode_3]( 643)[estimateFps][Cam::0] fps : 29.86 / sec 
 2024-10-01 06:20:39.817174    2523 I camerahalserver:  [4411][TINY_IMAGENODE] 
-[P1Node_0]( 643)[estimateFps][Cam::0] fps : 29.99 / sec 
+\[P1Node_0]( 643)[estimateFps][Cam::0] fps : 29.99 / sec 
 2024-10-01 06:20:39.825135    2523 I camerahalserver:  [4419][TINY_IMAGENODE] 
-[WarpPQNode_3]( 643)[estimateFps][Cam::0] fps : 29.98 / sec 
+\[WarpPQNode_3]( 643)[estimateFps][Cam::0] fps : 29.98 / sec 
  
 MediaTek Confidential
  For ytliu@ pvetec.com Use Only
@@ -5042,7 +5042,7 @@ SHA-256：a22d7ea836e595e6b43f52196c14af0d3fb6f59fcb818806bc18b4a0b6194199
 
 ## 2. 已确认的物理拓扑
 
-![已确认的 SerDes 物理拓扑](camera-physical-topology-confirmed.jpg)
+![已确认的 SerDes 物理拓扑](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0049.jpg)
 
 ```mermaid
 flowchart LR
@@ -5791,18 +5791,18 @@ camerahalserver:  [3457][TINY_NATIVECAMERA] [0][pushRequest] [user:0 R:0] +
 camerahalserver:  [3457][TINY_NATIVECAMERA] [0][pushRequest] [user:0 R:0] - 
 camerahalserver:  [3994][TinyMW/TinyPolicy] [TinyMW/TinyPolicy::onEvaluateRequest] 
 AppRequest: 0 in Device + 
-camerahalserver:  [3994][TINY_ROOTNODE] [0](  86)[enqReqLoop] user:0 frameId:0 
-camerahalserver:  [3994][TINY_IMAGENODE] [P1Node_0]( 101)[input][Cam::0] [NODEDBG_FRAME 
+camerahalserver:  [3994][TINY_ROOTNODE] \[0](  86)[enqReqLoop] user:0 frameId:0 
+camerahalserver:  [3994][TINY_IMAGENODE] \[P1Node_0]( 101)[input][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] input 
-camerahalserver:  [3994][TINY_IMAGENODE] [ImgSrc_256]( 101)[input][Cam::0] [NODEDBG_FRAME 
+camerahalserver:  [3994][TINY_IMAGENODE] \[ImgSrc_256]( 101)[input][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] input 
 camerahalserver:  [4101][TINY_IMAGEPROC] [notify] [0][P1Proc][0x7f600395b0]notify shutter 
 user:0 shutter:195729495000 
-camerahalserver:  [4101][TINY_IMAGENODE] [P1Node_0]( 370)[applyRelease][Cam::0] R0:F0 
-camerahalserver:  [3988][TINY_IMAGENODE] [McnrNode_1]( 101)[input][Cam::0] [NODEDBG_FRAME 
+camerahalserver:  [4101][TINY_IMAGENODE] \[P1Node_0]( 370)[applyRelease][Cam::0] R0:F0 
+camerahalserver:  [3988][TINY_IMAGENODE] \[McnrNode_1]( 101)[input][Cam::0] [NODEDBG_FRAME 
 R:0,F:0] input 
-camerahalserver:  [4020][TINY_IMAGENODE] [McnrNode_1]( 370)[applyRelease][Cam::0] R0:F0 
-camerahalserver:  [4020][TINY_IMAGENODE] [McnrNode_1]( 241)[applyResult][Cam::0] 
+camerahalserver:  [4020][TINY_IMAGENODE] \[McnrNode_1]( 370)[applyRelease][Cam::0] R0:F0 
+camerahalserver:  [4020][TINY_IMAGENODE] \[McnrNode_1]( 241)[applyResult][Cam::0] 
 [NODEDBG_FRAME R:0,F:0] out, result(0), #processing(0) 
 camerahalserver:  [4020][CustLayer] [processCaptureResult] processCaptureResult camId:0 
 userId 0, frameId:0 

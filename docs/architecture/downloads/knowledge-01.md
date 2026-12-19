@@ -4,7 +4,7 @@
 
 ## 2026-09-20 修订导读
 
-本版把学习范围扩展为 **MT8676 基线、MT8668 平台差异、盟博 OS 项目补图、PVT 实践与站点学习方法**。先读 [主题导航](README.md)，再按问题进入章节。00—16 的原始资料主体继续保留，每章新增本次证据支持的校订；17—23 是新增专项章节。原有私有 API、源码和三图结论仍受其 MT8676 版本约束，不能因扩展范围而自动升级为双平台事实。
+本版把学习范围扩展为 **MT8676 基线、MT8668 平台差异、盟博 OS 项目补图、PVT 实践与站点学习方法**。先读 [主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html)，再按问题进入章节。00—16 的原始资料主体继续保留，每章新增本次证据支持的校订；17—23 是新增专项章节。原有私有 API、源码和三图结论仍受其 MT8676 版本约束，不能因扩展范围而自动升级为双平台事实。
 
 本次重点更新：Camera Host/Guest 与 DDR 模型；8676/8668 的 Display/Audio/SDK 差异；MBOS 组件退役与端点；三 OS 时间同步和 VSOCK/VSOCKX；Weston/GPU/Mtrace/编解码排查；STR、日志持久化、SELinux/TEE/EINT。最新 PVT 技术分享目录也已重新扫描并单列增量。
 
@@ -301,7 +301,7 @@
 
 正文将可信度标记放在相关结论附近，而不是只在章节末统一声明。直接证据使用
 “证据标记 + manifest-id”，其中 `manifest-id` 必须可在
-[`evidence/manifest.json`](evidence/旧版证据索引.json) 中解析。一个段落涉及多项材料时，
+[`evidence/manifest.json`](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/materials/SRC0001.json) 中解析。一个段落涉及多项材料时，
 可并列多个证据 ID；标准机制推断若没有 MT8676 专属证据，不伪造证据 ID。
 
 ## 0.5 明确限制
@@ -355,7 +355,7 @@
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1472,7 +1472,7 @@ CCCI（Cross Core Communication Interface，跨核通信接口）在 MediaTek �
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1814,7 +1814,7 @@ IOMMU/中断追踪以及带 Generation 的业务日志。[可信度：待 MT8676
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -2575,4 +2575,4 @@ Client Handle、事件注册、异步扫描和服务事件回调；Timer 示例�
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)

@@ -12,7 +12,7 @@
 - [NASA Systems Engineering Handbook：Design Solution Definition](https://www.nasa.gov/reference/4-4-design-solution-definition/)：备选方案应在决策前通过 trade study 比较性能、可实现性、成本、进度和风险；结论与支撑分析进入配置管理基线。
 - [NASA Systems Engineering Handbook：Technical Risk Management](https://www.nasa.gov/reference/6-4-technical-risk-management/)：风险由导致性能下降的场景、发生可能性和后果构成，并包含不确定性；需要持续识别、缓解、监控和触发处置。
 - [NASA Systems Engineering Handbook：Appendix](https://www.nasa.gov/reference/system-engineering-handbook-appendix/)：trade study report 应保存系统目标/约束、评价方法、数据来源、备选、结果、不确定性、敏感性、选择规则和建议。
-- [Automotive SPICE PRM 4.5：ENG.3](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：系统架构设计需要定义元素、接口和动态行为，分配需求，评价备选架构，并保持双向追踪和一致性。
+- Automotive SPICE PRM 4.5：ENG.3（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：系统架构设计需要定义元素、接口和动态行为，分配需求，评价备选架构，并保持双向追踪和一致性。
 
 这些来源给出通用方法，不规定本车型应选择集中式还是分布式恢复。当前车型、SoC/build、Guest/Host/Hypervisor/MCU/TBox 拓扑、接口语义、资源预算、ASIL/安全目标、恢复 deadline、成本和组织决策权均待项目确认。
 

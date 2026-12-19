@@ -6056,4 +6056,4 @@ LogMgr 的职责不止打印日志，还要解释生命周期中谁采集、何�
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)

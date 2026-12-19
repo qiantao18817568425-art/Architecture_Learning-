@@ -535,7 +535,7 @@
 <ol><li>搜索词：智能座舱 电源管理 上下电 休眠唤醒 PMIC</li></ol>
 <ul><li>用途：先建立座舱电源管理的整体语境。</li></ul>
 <ol><li>参考文章：汽车电气系统中 KL30、KL15、KL50、KL31、KL87</li></ol>
-<ul><li>链接：<a href="https://www.eet-china.com/mp/a345035.html" target="_blank" rel="noreferrer">https://www.eet-china.com/mp/a345035.html</a></li><li>重点看：KL30、KL15、KL50 的含义，以及它们为什么会成为 ECU 电源状态判断的基础信号。</li></ul>
+<ul><li>链接：<a href="https://en.wikipedia.org/wiki/DIN_72552" target="_blank" rel="noreferrer">原站访问异常，另查 DIN 72552 端子编号对照（非标准原文）</a></li><li>重点看：KL30、KL15、KL50 的含义，以及它们为什么会成为 ECU 电源状态判断的基础信号。</li></ul>
 <ol><li>参考文章：整车低压电源模式介绍</li></ol>
 <ul><li>链接：<a href="https://www.polelink.com/index.php?a=show&amp;amp;c=index&amp;amp;catid=93&amp;amp;id=281&amp;amp;m=content" target="_blank" rel="noreferrer">https://www.polelink.com/index.php?a=show&amp;amp;c=index&amp;amp;catid=93&amp;amp;id=281&amp;amp;m=content</a></li><li>重点看：OFF、ACC、ON、START 等电源模式和 KL30/KL15 的关系。</li></ul>
 <ol><li>参考文章：汽车电源管理 PMIC，你了解多少？</li></ol>
@@ -562,18 +562,18 @@
 <h3>6. 上下电流程图</h3>
 
 <pre class="mermaid">flowchart TD
-    A[用户动作\n解锁/开门/按启动键/远程唤醒] --&amp;gt; B[唤醒源进入 MCU 或电源管理逻辑]
-    B --&amp;gt; C{是否满足座舱唤醒条件}
-    C -- 否 --&amp;gt; C1[保持低功耗值守\n记录唤醒原因]
-    C -- 是 --&amp;gt; D[MCU 使能 PMIC]
-    D --&amp;gt; E[PMIC 按时序拉起电源轨\nSoC/内存/存储/显示/摄像头]
-    E --&amp;gt; F{电压与时序是否正常}
-    F -- 否 --&amp;gt; F1[记录 PMIC 故障/复位原因\n重试或降级]
-    F -- 是 --&amp;gt; G[SoC Bootloader/安全启动]
-    G --&amp;gt; H[Hypervisor 或 OS 启动\nQNX/Linux/Android]
-    H --&amp;gt; I[关键服务优先启动\n车辆信号/显示/诊断]
-    I --&amp;gt; J[关键 HMI 首帧\n仪表/倒车影像/基础中控]
-    J --&amp;gt; K[非关键应用继续加载\n媒体/账号/商店/复杂动效]</pre>
+    A[用户动作\n解锁/开门/按启动键/远程唤醒] --&gt; B[唤醒源进入 MCU 或电源管理逻辑]
+    B --&gt; C{是否满足座舱唤醒条件}
+    C -- 否 --&gt; C1[保持低功耗值守\n记录唤醒原因]
+    C -- 是 --&gt; D[MCU 使能 PMIC]
+    D --&gt; E[PMIC 按时序拉起电源轨\nSoC/内存/存储/显示/摄像头]
+    E --&gt; F{电压与时序是否正常}
+    F -- 否 --&gt; F1[记录 PMIC 故障/复位原因\n重试或降级]
+    F -- 是 --&gt; G[SoC Bootloader/安全启动]
+    G --&gt; H[Hypervisor 或 OS 启动\nQNX/Linux/Android]
+    H --&gt; I[关键服务优先启动\n车辆信号/显示/诊断]
+    I --&gt; J[关键 HMI 首帧\n仪表/倒车影像/基础中控]
+    J --&gt; K[非关键应用继续加载\n媒体/账号/商店/复杂动效]</pre>
 <h3>7. 架构师如何拆解这个问题</h3>
 <ul><li>体验需求：把“上车要快、不要黑屏、倒车影像要及时”拆成首帧时间、关键服务可用时间、R 档到影像时间、异常恢复时间。</li><li>硬件维度：确认 KL30/KL15、MCU、PMIC、SoC、存储、显示桥、摄像头、背光、音频功放的供电依赖。</li><li>OS/中间件维度：定义 Bootloader、Hypervisor、QNX/Linux/Android、车辆信号服务、显示服务、诊断服务的启动顺序。</li><li>通信维度：确认门锁、启动、档位、车速等信号从 BCM/网关到座舱域的路径和时延。</li><li>数据流维度：画出用户动作到 HMI 首帧的链路，不要只画模块框。</li><li>安全/诊断维度：记录唤醒源、PMIC 故障、电压异常、复位原因、OS 启动阶段、HMI 首帧时间。</li><li>测试验证维度：覆盖冷启动、热启动、反复上下电、低温、高温、低电压、KL15 抖动、快速挂 R、异常断电。</li></ul>
 <h3>8. 今日重点术语表</h3>
@@ -641,15 +641,15 @@
 <h3>6. 休眠唤醒状态机图</h3>
 
 <pre class="mermaid">stateDiagram-v2
-    [*] --&amp;gt; Running: 车辆上电/座舱工作
-    Running --&amp;gt; SleepPending: 锁车/熄火/离车条件满足
-    SleepPending --&amp;gt; Sleep: 应用保存完成\n外设关闭\n网络降功耗\nSoC suspend 或下电
-    SleepPending --&amp;gt; FaultRecovery: 超时未完成/服务拒绝休眠
-    Sleep --&amp;gt; Wakeup: 开门/解锁/远程命令/网络唤醒/定时任务
-    Wakeup --&amp;gt; Running: PMIC/SoC/OS/关键服务恢复成功
-    Wakeup --&amp;gt; FaultRecovery: 唤醒超时/关键服务失败/显示未恢复
-    FaultRecovery --&amp;gt; Running: 降级恢复或重启成功
-    FaultRecovery --&amp;gt; Sleep: 弱唤醒误触发/无需完整拉起</pre>
+    [*] --&gt; Running: 车辆上电/座舱工作
+    Running --&gt; SleepPending: 锁车/熄火/离车条件满足
+    SleepPending --&gt; Sleep: 应用保存完成\n外设关闭\n网络降功耗\nSoC suspend 或下电
+    SleepPending --&gt; FaultRecovery: 超时未完成/服务拒绝休眠
+    Sleep --&gt; Wakeup: 开门/解锁/远程命令/网络唤醒/定时任务
+    Wakeup --&gt; Running: PMIC/SoC/OS/关键服务恢复成功
+    Wakeup --&gt; FaultRecovery: 唤醒超时/关键服务失败/显示未恢复
+    FaultRecovery --&gt; Running: 降级恢复或重启成功
+    FaultRecovery --&gt; Sleep: 弱唤醒误触发/无需完整拉起</pre>
 <h3>7. 架构师如何拆解这个问题</h3>
 <ul><li>体验需求：锁车不亏电、开门能快醒、远程控车可靠、黑屏能恢复、高温不卡关键功能。</li><li>硬件维度：12V 电池、MCU、PMIC、SoC、以太网 PHY、CAN 收发器、屏幕、音频功放、摄像头供电。</li><li>OS/中间件维度：suspend/resume、wakelock、系统服务心跳、状态管理、显示恢复、日志落盘。</li><li>通信维度：CAN/LIN/以太网唤醒源、T-Box 远程唤醒、钥匙/门锁/充电状态事件。</li><li>数据流维度：从锁车事件到休眠完成，从唤醒源到 HMI 首帧，从异常复位到诊断上报。</li><li>安全/诊断维度：复位原因、欠压记录、看门狗、DTC、唤醒源计数、PMIC 状态寄存器。</li><li>测试验证维度：静态电流曲线、休眠进入时间、唤醒恢复时间、异常重启次数、热降级效果、长稳测试。</li></ul>
 <h3>8. 今日重点术语表</h3>
@@ -693,9 +693,9 @@
 <ol><li>LIN 入门文章：CSS Electronics - LIN Bus Explained</li></ol>
 <ul><li>链接：<a href="https://www.csselectronics.com/pages/lin-bus-protocol-intro-basics" target="_blank" rel="noreferrer">https://www.csselectronics.com/pages/lin-bus-protocol-intro-basics</a></li><li>为什么值得看：讲清 LIN 是 CAN 的低成本补充，适合理解车门、车窗、座椅、氛围灯等低速从节点。</li><li>重点看：LIN master/slave、低速低成本、典型用例、和 CAN 的差异。</li></ul>
 <ol><li>Automotive Ethernet 基础文章：Keysight - Automotive Ethernet: The In-Vehicle Networking of the Future</li></ol>
-<ul><li>链接：<a href="https://www.keysight.com/blogs/en/tech/educ/2024/automotive-ethernet" target="_blank" rel="noreferrer">https://www.keysight.com/blogs/en/tech/educ/2024/automotive-ethernet</a></li><li>为什么值得看：从车内网络演进讲 Automotive Ethernet，适合理解为什么座舱、ADAS、OTA、诊断会转向以太网。</li><li>重点看：以太网在车内高带宽、IP 化、交换网络中的位置。</li></ul>
+<ul><li>链接：<a href="https://www.vector.com/en/product/preevision/communication-design/" target="_blank" rel="noreferrer">原文访问受限，参阅 Vector 车载网络通信设计</a></li><li>为什么值得看：从车内网络演进讲 Automotive Ethernet，适合理解为什么座舱、ADAS、OTA、诊断会转向以太网。</li><li>重点看：以太网在车内高带宽、IP 化、交换网络中的位置。</li></ul>
 <ol><li>Vector Automotive Ethernet 资料入口</li></ol>
-<ul><li>链接：<a href="https://www.vector.com/int/en/products/solutions/networks/automotive-ethernet/" target="_blank" rel="noreferrer">https://www.vector.com/int/en/products/solutions/networks/automotive-ethernet/</a></li><li>为什么值得看：Vector 是车载网络工具链常见供应商，资料能帮你理解以太网和 AUTOSAR/测试工具的关系。</li><li>重点看：以太网/IP 通信、DoIP、TSN、服务化通信、测试工具链。</li></ul>
+<ul><li>链接：<a href="https://www.vector.com/en/industries/automotive/application-areas/networks/" target="_blank" rel="noreferrer">https://www.vector.com/en/industries/automotive/application-areas/networks/</a></li><li>为什么值得看：Vector 是车载网络工具链常见供应商，资料能帮你理解以太网和 AUTOSAR/测试工具的关系。</li><li>重点看：以太网/IP 通信、DoIP、TSN、服务化通信、测试工具链。</li></ul>
 <ol><li>网络技术对比文章：Excelfore - Automotive Ethernet vs CAN vs LIN vs FlexRay</li></ol>
 <ul><li>链接：<a href="https://excelfore.com/blog/automotive-ethernet-vs-can-vs-lin-vs-flexray" target="_blank" rel="noreferrer">https://excelfore.com/blog/automotive-ethernet-vs-can-vs-lin-vs-flexray</a></li><li>为什么值得看：对比视角比较适合架构师做选型，不要只背每种总线定义。</li><li>重点看：CAN/LIN 继续承担低成本控制，以太网成为高带宽骨干这一分工。</li></ul>
 <h4>视频资源</h4>
@@ -725,18 +725,18 @@
 <h3>6. 座舱网络链路图</h3>
 
 <pre class="mermaid">flowchart TB
-    SW[方向盘按键/门窗/座椅/氛围灯] --&amp;gt; LIN[LIN局部网络\n低速低成本从节点]
-    LIN --&amp;gt; BCM[车身控制器/门控模块]
-    HVAC[空调ECU/车身信号] --&amp;gt; CAN[CAN/CAN FD\n车速/档位/空调/门状态]
-    BCM --&amp;gt; CAN
-    CAN --&amp;gt; GW[中央网关/车身域控制器]
-    GW --&amp;gt; ETH[车载以太网\nIP/VLAN/QoS/DoIP/SOME-IP基础]
-    ETH --&amp;gt; CDC[座舱域控制器]
-    CDC --&amp;gt; MW[座舱中间件\n信号解析/服务封装/状态缓存]
-    MW --&amp;gt; HMI[HMI/仪表/中控/HUD/语音]
-    CAM[摄像头/诊断/OTA/服务通信] --&amp;gt; ETH
-    HMI --&amp;gt; MW
-    MW --&amp;gt; GW</pre>
+    SW[方向盘按键/门窗/座椅/氛围灯] --&gt; LIN[LIN局部网络\n低速低成本从节点]
+    LIN --&gt; BCM[车身控制器/门控模块]
+    HVAC[空调ECU/车身信号] --&gt; CAN[CAN/CAN FD\n车速/档位/空调/门状态]
+    BCM --&gt; CAN
+    CAN --&gt; GW[中央网关/车身域控制器]
+    GW --&gt; ETH[车载以太网\nIP/VLAN/QoS/DoIP/SOME-IP基础]
+    ETH --&gt; CDC[座舱域控制器]
+    CDC --&gt; MW[座舱中间件\n信号解析/服务封装/状态缓存]
+    MW --&gt; HMI[HMI/仪表/中控/HUD/语音]
+    CAM[摄像头/诊断/OTA/服务通信] --&gt; ETH
+    HMI --&gt; MW
+    MW --&gt; GW</pre>
 <h3>7. 架构师如何拆解这个问题</h3>
 <ul><li>体验需求：按键响应、空调状态准确、倒车影像及时、诊断/OTA 稳定、多屏状态一致。</li><li>硬件维度：LIN 从节点、CAN 收发器、以太网 PHY、交换机、网关、座舱域控、线束拓扑。</li><li>OS/中间件维度：信号解析、DBC 管理、服务封装、缓存、订阅通知、超时重试。</li><li>通信维度：CAN ID、LIN 调度表、以太网 VLAN/QoS、网关转发、DoIP/SOME-IP 基础。</li><li>数据流维度：从物理按钮/传感器到车身控制器，再到网关、座舱中间件、HMI 显示。</li><li>安全/诊断维度：报文丢失、总线负载过高、版本不一致、网关转发错误、抓包与 DTC。</li><li>测试验证维度：总线负载、报文周期、网关延迟、HMI 状态刷新、异常断线、版本兼容。</li></ul>
 <h3>8. 常见故障与排查思路</h3>
@@ -913,10 +913,10 @@
 <p>接口版本与序列化兼容：继续学习字段增删、枚举扩展、TLV 和主次版本策略。</p>
 <p>跨服务编排一致性：掌握并行调用、局部失败、补偿动作、超时预算和最终一致性设计。</p>
 <p>参考资料</p>
-<p>电子工程专辑：《一文聊聊智能汽车中 SOA 架构设计方法》 <a href="https://www.eet-china.com/mp/a293964.html" target="_blank" rel="noreferrer">https://www.eet-china.com/mp/a293964.html</a></p>
+<p>电子工程专辑：《一文聊聊智能汽车中 SOA 架构设计方法》 <a href="https://www.autosar.org/fileadmin/standards/R25-11/AP/AUTOSAR_AP_EXP_SWArchitecture.pdf" target="_blank" rel="noreferrer">原站访问异常，参阅 AUTOSAR Adaptive 软件架构说明</a></p>
 <p>AUTOSAR：《SOME/IP Protocol Specification》 <a href="https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf" target="_blank" rel="noreferrer">https://www.autosar.org/fileadmin/standards/R21-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf</a></p>
 <p>Vector：Automotive Ethernet and SOA Design <a href="https://www.vector.com/us/en/products/products-a-z/software/preevision/automotive-ethernet-design/" target="_blank" rel="noreferrer">https://www.vector.com/us/en/products/products-a-z/software/preevision/automotive-ethernet-design/</a></p>
-<p>绿盟科技：《汽车以太网协议之 SOME/IP（上）》 <a href="https://blog.nsfocus.net/some-ip-1/" target="_blank" rel="noreferrer">https://blog.nsfocus.net/some-ip-1/</a></p>
+<p>绿盟科技：《汽车以太网协议之 SOME/IP（上）》 <a href="https://some-ip.com/index.shtml" target="_blank" rel="noreferrer">原链接已失效，参阅 SOME/IP 协议介绍</a></p>
 <p>维度 | 信号通信 | 服务通信 抽象对象 | 车速、档位、开关等数据 | 调温度、开车窗、切场景等能力 交互方式 | 周期发送或变化发送 | Method、Event、Field 耦合程度 | 常依赖报文和位定义 | 主要依赖服务契约 配置方式 | 通常基于静态通信矩阵 | 可支持服务发现和动态实例 状态语义 | 数据已收到 | 可区分受理、执行、失败和最终状态 适用场景 | 硬实时、高频、短报文、资源受限 | 跨进程、跨 ECU、复用和编排 演进成本 | 信号变化可能影响多个节点 | 可通过接口版本控制兼容性 系统开销 | 较低 | 需要中间件、序列化和服务治理</p>
 <p>层级 | 关键组件 | 主要责任 场景与应用层 | HMI、语音 App、迎宾/休息/露营/儿童模式 | 用户意图与场景编排 领域服务层 | ClimateService、SeatService、AmbientLightService、MediaService、UserProfileService | Method 调用与服务组合 基础服务层 | VehicleState、Power、权限安全、诊断、日志与 Trace | 策略校验与公共能力 SOA 中间件层 | Client Proxy、Service Discovery、序列化、路由、超时、Server Skeleton | 屏蔽通信和部署细节 通信与信号适配层 | SOME/IP、DDS、Binder、以太网、VLAN、网关、CAN/CAN FD/LIN | Signal-to-Service Translation 执行层 | 车身 ECU、区域控制器、空调/座椅/灯光执行器 | 实际执行与状态反馈</p>
 <p>角色 | 责任 Service Provider | 实现并提供服务 Service Consumer | 调用或订阅服务 Service Interface | 定义 Method、Event、Field、数据类型和错误 Service Instance | 某个接口在实际节点上的运行实例 Proxy | 客户端代理，屏蔽通信细节 Skeleton | 服务端骨架，接收请求并调用真实实现 Service Discovery | 帮助客户端找到可用实例</p>
@@ -1218,7 +1218,7 @@ Accepted / Executing ───────────→ Failed</code></pre>
   C--&gt;&gt;G: authoritative state
   G--&gt;&gt;A: state + epoch + sequence
   A--&gt;&gt;H: Field/Event update
-  Note over H,E: accepted is not Completed; UI trusts returned actual state</pre>
+  Note over H,E: accepted is not Completed, UI trusts returned actual state</pre>
 <div class="table-wrap"><table><thead><tr><th>接口</th><th>Owner 与成功语义</th><th>超时/恢复</th></tr></thead><tbody><tr><td><code>SetHeating(level)</code> Method</td><td>AP 服务 Owner。Response 可表示 accepted 或 rejected，不表示物理动作完成。</td><td>超时后按 <code>requestId</code> 查询状态；控制请求必须定义幂等语义。</td></tr><tr><td><code>SeatHeatingState</code> Field/Event</td><td>CP/Seat ECU 的实际状态是权威来源；AP 负责转发与缓存治理。</td><td>Provider、Bridge 或 Consumer 重启后，旧缓存 invalid，重新发现/订阅并拉取快照。</td></tr><tr><td>Gateway mapping</td><td>网关 Owner 保留 <code>traceId</code>、接口版本与映射版本。</td><td>映射不兼容必须显式拒绝，不可静默改写枚举或单位。</td></tr></tbody></table></div>
 <h4>5. 生命周期：Running、Discoverable、Business Ready</h4>
 <p>进程正在运行，不代表服务可发现；服务可发现，也不代表业务依赖、CP 网关、网络和 ECU 已准备完成。每个阶段都要可观察、可诊断、可恢复。</p>
@@ -2433,7 +2433,7 @@ requestId、sequence、bootEpoch、版本、完整性校验
 <ol><li><a href="https://docs.oasis-open.org/virtio/virtio/v1.2/virtio-v1.2.html" target="_blank" rel="noreferrer">OASIS VirtIO 1.2 规范</a>：阅读第 2 章 Basic Facilities，重点是设备状态、特性协商、通知、复位和 Virtqueue；用于建立接口契约。</li></ol>
 <ol><li><a href="https://docs.kernel.org/6.15/driver-api/virtio/virtio.html" target="_blank" rel="noreferrer">Linux 内核：Virtio on Linux</a>：重点看 virtqueue、描述符、共享内存和 <code>vring_interrupt()</code>；用于理解前端驱动收到虚拟中断后的处理。</li></ol>
 <ol><li><a href="https://docs.kernel.org/6.15/driver-api/virtio/writing_virtio_drivers.html" target="_blank" rel="noreferrer">Linux 内核：Writing Virtio Drivers</a>：重点看缓冲区提交、<code>virtqueue_kick()</code>、回调、设备/队列复位；用于理解工程侧 ACK、Completed 与异常恢复。</li></ol>
-<ol><li><a href="https://blogs.oracle.com/linux/introduction-to-virtio" target="_blank" rel="noreferrer">Oracle Linux：Introduction to VirtIO</a>：作为补充，观察 VirtIO、KVM、vhost 与 VM Exit 的关系。</li></ol>
+<ol><li>Oracle Linux：Introduction to VirtIO · <a href="https://docs.kernel.org/driver-api/virtio/virtio.html" target="_blank" rel="noreferrer">原文访问受限，参阅 Linux 内核 VirtIO 说明</a>：作为补充，观察 VirtIO、KVM、vhost 与 VM Exit 的关系。</li></ol>
 <p>视频建议优先看有协议、队列、代码或 trace 的技术分享：</p>
 <ul><li><a href="https://blog.vmsplice.net/2024/10/video-and-slides-available-for-iothread.html" target="_blank" rel="noreferrer">KVM Forum：IOThread Virtqueue Mapping 视频与演示资料</a>：关注 virtqueue 并发与性能取舍。</li><li>若上述视频访问受限，在 YouTube 或 B 站搜索：<code>KVM Forum virtio virtqueue</code>、<code>virtio virtual interrupt KVM</code>。跳过仅演示“如何创建虚拟机”、没有队列、状态机、trace 或故障分析的浅层宣传内容。</li></ul>
 <h3>21:00–22:00 学习安排</h3>
@@ -2548,7 +2548,7 @@ requestId、sequence、bootEpoch、版本、完整性校验
     participant TB as T-Box
     participant ETH as Ethernet gPTP/NTP
     participant SOC as SoC Linux Time Service
-    participant AND as Android/HMI
+    participant ANDROID as Android/HMI
     participant LOG as Diagnostic Logger/Cloud
 
     RTC-&gt;&gt;MCU: Cold-start RTC value + validity
@@ -2557,11 +2557,11 @@ requestId、sequence、bootEpoch、版本、完整性校验
     TB--&gt;&gt;MCU: Authenticated network-time + source quality
     MCU-&gt;&gt;ETH: Publish selected Time Base / sync status
     ETH-&gt;&gt;SOC: gPTP/NTP samples + hardware timestamps
-    SOC-&gt;&gt;AND: TimeChanged + quality state
+    SOC-&gt;&gt;ANDROID: TimeChanged + quality state
     MCU-&gt;&gt;LOG: TimeBase ID, offset, sync state
     SOC-&gt;&gt;LOG: UTC + monotonic timestamp + source
     LOG--&gt;&gt;TB: Correlated diagnostic event
-    Note over MCU,SOC: ACK=sample accepted; Completed=clock disciplined and quality valid</pre>
+    Note over MCU,SOC: ACK=sample accepted, Completed=clock disciplined and quality valid</pre>
 <p>启动时 RTC→MCU/SoC 可并行；GNSS、T-Box、网络样本也可并行采集。<strong>选择权威源、切换 Time Base、发布 SYNCED 状态必须串行</strong>，否则 MCU 与 SoC 会各自选源而状态分裂。成功判据不是“收到时间包”，而是时钟偏差、抖动、持续样本数、源可信度均满足项目阈值，并由 Owner 发布 <code>SYNCED</code>。</p>
 <p>超时点包括 GNSS 首次有效时间、T-Box 网络注册、gPTP 主时钟选举和 NTP 样本窗口。超时后进入 <code>HOLDOVER</code>：保留最近可信时间、降低质量等级、记录原因；不得伪造 <code>SYNCED</code>。恢复时重新取得多个样本并平滑校正；若需要大幅校时，绝对时间可步进，单调时间不得回退。</p>
 <h4>4. 关键通信契约</h4>
@@ -4813,7 +4813,7 @@ adb shell dumpsys android.hardware.automotive.vehicle.IVehicle/default --help</c
     EXEC[车辆执行器]
     INIT[init/service manager]
     CRASH[debuggerd/crash_dump]
-    STORE[/data/anr、tombstone、DropBox]
+    STORE["/data/anr、tombstone、DropBox"]
     HOST[Host/VMM]
     HWWDT[Hardware WDT]
 
@@ -5481,7 +5481,7 @@ stage, result, reason, attempt, monotonicTime, clockDomain</code></pre>
 <p>本课成果进入最终方案第 5、7–10、12、14、19–20、23、25–28、30 章，核心归档为第 14 章《Camera 和环视链路》。所有自定义服务名、消息、状态、诊断标识均为教学契约，不冒充已有项目接口；案例是可复现的工程机制示例，没有提供实车日志，不宣称实际项目根因已确认。</p>
 <h3>1. 今日资料</h3>
 <p>2026-09-07 已联网核对下列官方页面或文档可检索、可打开；视频核验到官方介绍页，未声称完整试看。阅读具体芯片手册时须匹配料号、版本和运行模式，不把某厂商定义套给另一厂商。</p>
-<div class="table-wrap"><table><thead><tr><th>资料</th><th>重点阅读</th><th>解决的问题</th></tr></thead><tbody><tr><td><a href="https://docs.kernel.org/driver-api/media/camera-sensor.html" target="_blank" rel="noreferrer">Linux：Writing camera sensor drivers</a></td><td>Handling clocks、Power management</td><td>驱动怎样管理电源、时钟与复位资源；网站 latest 不代表项目内核版本</td></tr><tr><td><a href="https://www.analog.com/media/en/technical-documentation/user-guides/gmsl2-general-user-guide.pdf" target="_blank" rel="noreferrer">ADI：GMSL2 General User Guide</a></td><td>0.5.3 Link Lock、0.5.4 Video Lock；再按目录查控制通道、视频路由</td><td>区分传输链就绪和收到视频，理解远端控制与重配</td></tr><tr><td><a href="https://www.ti.com/lit/ds/symlink/ds90ub960-q1.pdf" target="_blank" rel="noreferrer">TI：DS90UB960-Q1 数据手册 Rev. D</a></td><td>I2C Communication、CSI-2 forwarding、TARGET_ID/TARGET_ALIAS、CSI_VC_MAP、BCC_CONFIG</td><td>四路聚合、地址映射、虚拟通道和自动应答的工程含义</td></tr><tr><td><a href="https://www.nxp.com/docs/en/user-guide/UG10215.pdf" target="_blank" rel="noreferrer">NXP：i.MX 95 Camera Porting Guide</a></td><td>按目录阅读 Camera architecture、ISP driver、Sensor porting</td><td>将传感器模式、驱动和图像处理配置关联起来；仅作平台实例</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>资料</th><th>重点阅读</th><th>解决的问题</th></tr></thead><tbody><tr><td><a href="https://docs.kernel.org/driver-api/media/camera-sensor.html" target="_blank" rel="noreferrer">Linux：Writing camera sensor drivers</a></td><td>Handling clocks、Power management</td><td>驱动怎样管理电源、时钟与复位资源；网站 latest 不代表项目内核版本</td></tr><tr><td><a href="https://www.analog.com/media/en/technical-documentation/user-guides/gmsl2-general-user-guide.pdf" target="_blank" rel="noreferrer">ADI：GMSL2 General User Guide</a></td><td>0.5.3 Link Lock、0.5.4 Video Lock；再按目录查控制通道、视频路由</td><td>区分传输链就绪和收到视频，理解远端控制与重配</td></tr><tr><td><a href="https://www.ti.com/lit/ds/symlink/ds90ub960-q1.pdf" target="_blank" rel="noreferrer">TI：DS90UB960-Q1 数据手册 Rev. D</a></td><td>I2C Communication、CSI-2 forwarding、TARGET_ID/TARGET_ALIAS、CSI_VC_MAP、BCC_CONFIG</td><td>四路聚合、地址映射、虚拟通道和自动应答的工程含义</td></tr><tr><td><a href="https://docs.nxp.com/bundle/UG10215/" target="_blank" rel="noreferrer">NXP：i.MX 95 Camera Porting Guide</a></td><td>按目录阅读 Camera architecture、ISP driver、Sensor porting</td><td>将传感器模式、驱动和图像处理配置关联起来；仅作平台实例</td></tr></tbody></table></div>
 <p>视频：<a href="https://www.ti.com/video/6247583604001" target="_blank" rel="noreferrer">TI：CSI-2 Aggregation Breakdown</a>。重点看解串器集线器、包协议和聚合方式，边看边标出“来自哪路、输出到哪里”；不要求一小时内看完整个系列。它有具体协议与聚合讲解，优于只有产品卖点的演示。若播放器不可用，备用搜索词为 <code>TI CSI-2 Aggregation Breakdown FPD-Link virtual channel</code>；跳过只有带宽宣传、没有包流或时序图的内容。</p>
 <p>补充查证入口：<a href="https://www.mipi.org/specifications/csi-2" target="_blank" rel="noreferrer">MIPI CSI-2 官方说明</a>。完整规范部分受会员访问限制；通道能力应核对实际协议版本和芯片实现，不能只看最新规范封面。</p>
 <h3>2. 21:00—22:00 学习安排与目标</h3>
@@ -5502,7 +5502,7 @@ stage, result, reason, attempt, monotonicTime, clockDomain</code></pre>
 <h4>3.6 接口接到数据还要接对数据</h4>
 <p>摄像头串行接口第二版（Camera Serial Interface 2，CSI-2）：用协议包把图像送入 SoC。虚拟通道（Virtual Channel，VC）区分逻辑流；数据类型（Data Type，DT）标明载荷类型；物理数据通道（Lane）承担实际传输。接收端（Receiver，RX）必须与发送端模式匹配，多路聚合后还需追踪通道重映射。错误纠正码（Error Correction Code，ECC）和循环冗余校验（Cyclic Redundancy Check，CRC）分别帮助检查相应包头和载荷完整性，但零错误不证明路由正确。比较逐路收包、帧开始和帧结束的连续增量，再看格式过滤与错误增长；单次非零计数可能只是旧数据。<a href="https://www.mipi.org/specifications/csi-2" target="_blank" rel="noreferrer">MIPI 官方接口说明</a></p>
 <h4>3.7 ISP 输出与呈现之间仍有边界</h4>
-<p>图像信号处理器（Image Signal Processor，ISP）：把输入样本处理成适合显示或算法消费的图像，典型任务包括黑电平校正、去马赛克、降噪和颜色处理。自动曝光（Auto Exposure，AE）及自动白平衡（Auto White Balance，AWB）可根据统计结果调整后续帧，所以第一帧到达与画质收敛是不同指标。配置需匹配传感器模式和调校版本，不能用“有中断”替代同一帧任务完成证据。首帧应分别记录接收、处理完成和应用接收时刻；目标图层可见、送显与屏端观察属于 Day 24–25 的完成边界。呈现一个缓存旧帧不能满足实时倒车需求。<a href="https://www.nxp.com/docs/en/user-guide/UG10215.pdf" target="_blank" rel="noreferrer">NXP 平台处理链实例</a></p>
+<p>图像信号处理器（Image Signal Processor，ISP）：把输入样本处理成适合显示或算法消费的图像，典型任务包括黑电平校正、去马赛克、降噪和颜色处理。自动曝光（Auto Exposure，AE）及自动白平衡（Auto White Balance，AWB）可根据统计结果调整后续帧，所以第一帧到达与画质收敛是不同指标。配置需匹配传感器模式和调校版本，不能用“有中断”替代同一帧任务完成证据。首帧应分别记录接收、处理完成和应用接收时刻；目标图层可见、送显与屏端观察属于 Day 24–25 的完成边界。呈现一个缓存旧帧不能满足实时倒车需求。<a href="https://docs.nxp.com/bundle/UG10215/" target="_blank" rel="noreferrer">NXP 平台处理链实例</a></p>
 <h4>3.8 多系统中的唯一控制者</h4>
 <p>本课参考部署让 Linux/Yocto 的驱动和采集服务拥有物理摄像头，Android 消费图像；QNX 是可选替代部署，不能被画成必经串行节点。虚拟机监控器（Hypervisor）：分配设备访问和中断归属，不处理曝光算法。固件（Firmware）维护平台初始化；硬件抽象层（Hardware Abstraction Layer，HAL）承接服务接口，应用维护用户需求。启动按供电、链路、映射、接收准备、出流和验证推进，已独立的显示准备可以并行。超时先留证据再有限恢复；对端复位增加代际，废弃旧回调并查询实态。架构师必须分别管理想要的状态和观测到的状态，避免服务还记着“运行”而硬件已经重启。</p>
 <h4>3.9 用边界实验把判断变成证据</h4>
@@ -5612,7 +5612,7 @@ stage, result, reason, attempt, monotonicTime, clockDomain</code></pre>
 <h4>官方文章与规范</h4>
 <ol><li><a href="https://source.android.com/docs/core/camera/buffer-management-api" target="_blank" rel="noreferrer">AOSP：Camera HAL3 buffer management APIs</a>：重点看 <code>requestStreamBuffers</code>、<code>returnStreamBuffers</code>、<code>signalStreamFlush</code>。它说明 HAL 如何按流水深度申请、归还和排空 buffer；AOSP 明确指出该机制用于权衡内存与采集时延。</li><li><a href="https://source.android.com/docs/core/graphics/arch-bq-gralloc" target="_blank" rel="noreferrer">AOSP：BufferQueue and Gralloc</a>：重点看 producer/consumer 的 <code>dequeue→queue→acquire→release</code> 生命周期、usage flags 与 sync framework。AOSP 说明 BufferQueue 传递的是 handle，不复制像素内容。</li><li><a href="https://docs.kernel.org/driver-api/dma-buf.html" target="_blank" rel="noreferrer">Linux Kernel：Buffer Sharing and Synchronization（dma-buf）</a>：重点看 exporter/importer、attachment、reservation object 与 DMA fence，这是驱动间共享同一块物理页并同步异步硬件访问的权威入口。</li><li><a href="https://docs.kernel.org/userspace-api/dma-buf-heaps.html" target="_blank" rel="noreferrer">Linux Kernel：Allocating dma-buf using heaps</a>：重点看 system heap、CMA heap 的分配属性；具体使用哪类 heap、是否连续、是否 cacheable 均为待项目确认参数。</li></ol>
 <h4>工程视频</h4>
-<ol><li><a href="https://youtu.be/n07zPcbdX_w" target="_blank" rel="noreferrer">Mastering the DMA and IOMMU APIs｜Laurent Pinchart, ELC 2014</a>：重点看 DMA mapping 不等于 DMA engine、CPU cache 与 device view、IOMMU 映射；虽然年代较早，但核心 Linux DMA API 心智模型仍有工程价值，具体 API 以项目内核版本为准。</li><li><a href="https://youtu.be/OMaOco0W-4Q" target="_blank" rel="noreferrer">Taming DMA: Tales of Wrestling Memory Corruption｜Ahmad Fatoum</a>：重点看 DMA 地址、ownership、越界/生命周期错误如何变成内存破坏。</li><li><a href="https://www.classcentral.com/course/youtube-dma-buf-fences-vs-android-sync-driver-john-stultz-linaro-org-241846" target="_blank" rel="noreferrer">Dma-buf Fences vs Android Sync Driver｜Linux Plumbers Conference</a>：重点看 implicit/explicit synchronization 的语义差异，不把 fence fd 出现误当成 fence 已 signal。</li></ol>
+<ol><li><a href="https://youtu.be/n07zPcbdX_w" target="_blank" rel="noreferrer">Mastering the DMA and IOMMU APIs｜Laurent Pinchart, ELC 2014</a>：重点看 DMA mapping 不等于 DMA engine、CPU cache 与 device view、IOMMU 映射；虽然年代较早，但核心 Linux DMA API 心智模型仍有工程价值，具体 API 以项目内核版本为准。</li><li><a href="https://youtu.be/OMaOco0W-4Q" target="_blank" rel="noreferrer">Taming DMA: Tales of Wrestling Memory Corruption｜Ahmad Fatoum</a>：重点看 DMA 地址、ownership、越界/生命周期错误如何变成内存破坏。</li><li><a href="https://www.youtube.com/watch?v=rhNRItGn4-M" target="_blank" rel="noreferrer">Dma-buf Fences vs Android Sync Driver｜Linux Plumbers Conference</a>：重点看 implicit/explicit synchronization 的语义差异，不把 fence fd 出现误当成 fence 已 signal。</li></ol>
 <p>跳过只有产品宣传、只列“零拷贝/IOMMU”名词却没有 buffer 生命周期、地址映射、fence 和故障证据的内容；旧视频中的接口名不得直接当作当前量产版本结论。</p>
 <h3>2. 21:00—22:00 学习安排</h3>
 <ul><li>21:00—21:08：复画 Day 28 的 <code>Sensor→SerDes→CSI→ISP</code>，在 ISP output 后补上 buffer 交接点。</li><li>21:08—21:23：学习 buffer pool、DMA-BUF、DMA/IOMMU、cache coherency；给一帧建立 <code>bufferId/frameId/epoch</code>。</li><li>21:23—21:38：沿 <code>Camera HAL→算法/渲染→Surface→SurfaceFlinger/HWC→屏端</code> 追 acquire/release/present fence。</li><li>21:38—21:50：完成两个座舱场景和三个故障的“最早断点”判断，不用单点 FPS 定责。</li><li>21:50—21:57：填写《Camera Buffer 与显示完成证据契约表》。</li><li>21:57—22:00：口述 ACK 与 Completed 的区别，记录待项目确认参数并阅读作业。</li></ul>
@@ -6704,7 +6704,7 @@ ACK / 局部 Completed / 端到端 Completed：
 <div class="table-wrap"><table><thead><tr><th>资料</th><th>版本/能力核验与推荐章节</th><th>学习目标与跳过内容</th></tr></thead><tbody><tr><td><a href="https://www.mipi.org/hubfs/Specification-Feature-Tables/MIPI-CSI-2-Version-History-Table-March-2026.pdf" target="_blank" rel="noreferrer">MIPI CSI-2 版本历史表（2026-03）</a></td><td>官方表显示 CSI-2 v4.2 于 2025 Q4 采用；重点看 v1.1–v4.2 的 Frame Start/End、VC、DT、D-PHY/C-PHY 能力变化</td><td>学会先锁定项目协议版本；跳过与本项目控制器不支持的新特性，不能因“标准最新”推定硬件具备</td></tr><tr><td><a href="https://source.android.com/docs/automotive/camera-hal" target="_blank" rel="noreferrer">AOSP Vehicle Camera HAL</a></td><td>重点看 EVS App/Manager/Camera/Display HAL、<code>NOT_VISIBLE</code>、<code>VISIBLE_ON_NEXT_FRAME</code>、<code>VISIBLE</code> 与实际状态回读</td><td>理解源帧和目标显示状态为何不能代替实际可见；示例 HIDL/实现不能直接当项目接口</td></tr><tr><td><a href="https://docs.kernel.org/driver-api/dma-buf.html" target="_blank" rel="noreferrer">Linux Kernel：Buffer Sharing and Synchronization</a></td><td>重点看 dma-buf、dma-fence、dma-resv 与 sync_file；当前官方文档仍把“共享对象”和“异步完成”分开</td><td>用 fence 找冻结点；跳过与当前问题无关的具体 API 枚举，接口以项目内核版本为准</td></tr><tr><td><a href="https://source.android.com/docs/core/graphics/surfaceflinger-windowmanager" target="_blank" rel="noreferrer">AOSP：SurfaceFlinger and WindowManager</a></td><td>重点看 Surface、layer、VSync、buffer latch 和 transaction presented stats</td><td>解释为何 Surface 已有帧仍可能黑屏或重复旧帧；跳过手机窗口样式等泛化内容</td></tr></tbody></table></div>
 <p>补充查阅：<a href="https://source.android.com/docs/core/graphics/arch-bq-gralloc" target="_blank" rel="noreferrer">AOSP BufferQueue and Gralloc</a> 的 <code>dequeue→queue→acquire→release</code>，以及 <a href="https://source.android.com/docs/core/graphics/implement-vsync" target="_blank" rel="noreferrer">AOSP VSync</a> 对 retire/present 与真实扫描时差的说明。软件能力须匹配项目 Android、Kernel、EVS/ACS 和 SoC BSP 基线，不能只看网站“latest”。</p>
 <h4>1.2 工程视频与可靠搜索词</h4>
-<ol><li><a href="https://www.ti.com/video/6247583604001" target="_blank" rel="noreferrer">TI：CSI-2 Aggregation Breakdown</a>：重点看“FPD-Link III hub 基础”“CSI-2/D-PHY 包结构”“聚合与 forwarding”三段。学习目标是画出 Pipe→Controller→VC/DT，而不是记带宽宣传；跳过只谈产品系列的片段。</li><li><a href="https://www.classcentral.com/course/youtube-dma-buf-fences-vs-android-sync-driver-john-stultz-linaro-org-241846" target="_blank" rel="noreferrer">Linux Plumbers Conference：DMA-BUF Fences vs Android Sync Driver</a>：重点看 implicit/explicit fencing、producer/consumer ownership。学习目标是能解释“fence fd 存在”和“fence 已 signal”的差别；旧接口名以项目内核为准。</li><li>可靠搜索词：<code>Perfetto camera first frame dequeue fence SurfaceFlinger HWC trace</code>、<code>V4L2 CSI ISP P1 timeout SOF EOF frame done</code>。只选择包含时间线、trace、寄存器或可复现实验的内容；跳过只有黑屏效果展示、重启演示或营销参数的视频。</li></ol>
+<ol><li><a href="https://www.ti.com/video/6247583604001" target="_blank" rel="noreferrer">TI：CSI-2 Aggregation Breakdown</a>：重点看“FPD-Link III hub 基础”“CSI-2/D-PHY 包结构”“聚合与 forwarding”三段。学习目标是画出 Pipe→Controller→VC/DT，而不是记带宽宣传；跳过只谈产品系列的片段。</li><li><a href="https://www.youtube.com/watch?v=rhNRItGn4-M" target="_blank" rel="noreferrer">Linux Plumbers Conference：DMA-BUF Fences vs Android Sync Driver</a>：重点看 implicit/explicit fencing、producer/consumer ownership。学习目标是能解释“fence fd 存在”和“fence 已 signal”的差别；旧接口名以项目内核为准。</li><li>可靠搜索词：<code>Perfetto camera first frame dequeue fence SurfaceFlinger HWC trace</code>、<code>V4L2 CSI ISP P1 timeout SOF EOF frame done</code>。只选择包含时间线、trace、寄存器或可复现实验的内容；跳过只有黑屏效果展示、重启演示或营销参数的视频。</li></ol>
 <h3>2. 21:00—22:00 分时安排与可验收目标</h3>
 <div class="table-wrap"><table><thead><tr><th>时间</th><th>必须完成的动作</th></tr></thead><tbody><tr><td>21:00—21:08</td><td>复画 Day 28–31 主链；用一句话分别定义黑屏、冻帧、首帧延迟</td></tr><tr><td>21:08—21:23</td><td>阅读核心讲解；把每种现象映射到控制、源、P1、buffer、算法、显示阶段</td></tr><tr><td>21:23—21:38</td><td>沿 Mermaid 图走一次 R 挡启动；标出并行预热、串行依赖、各阶段 timeout 和 Completed</td></tr><tr><td>21:38—21:50</td><td>用 AVM 三叉入口复盘三个工程故障，写出直接失效点、触发项与反证</td></tr><tr><td>21:50—21:57</td><td>填一版《Camera 三现象证据树与首帧预算表 V1》，至少完成一路 Camera</td></tr><tr><td>21:57—22:00</td><td>口述 ACK、首帧、present、物理可见的差别并阅读作业</td></tr></tbody></table></div>
 <p>可验收学习目标：</p>
@@ -6863,7 +6863,7 @@ ACK / 局部 Completed / 端到端 Completed：
 <p>Day 32 区分了“源端有帧、帧到显示、屏幕可见”的阶段事实。今天再补上一层：画面即使已经到屏，也可能因内外参错误、畸变表失效、四路色彩不一致而让驾驶员误判距离。课程材料、示例 Tag 和状态名称是可审阅的教学契约，不代表某量产项目已采用；阈值、文件布局、诊断编号和安全分级统一标为<strong>待确认参数</strong>。本课增加的架构能力是：能把标定有效性与图像可见性分别验收，并把维修和 OTA 后的配置生命周期接进诊断、降级与恢复闭环。</p>
 <h3>1. 当天核验的资料与视频</h3>
 <p>2026-09-15 核验公开链接。标准网站显示 <a href="https://www.mipi.org/specifications/csi-2" target="_blank" rel="noreferrer">MIPI CSI-2 当前版本为 v4.2，采用日为 2025-12-15</a>；这只说明标准版本，项目实际 CSI-2、SerDes、SoC 和 BSP 基线仍是待确认参数。技术来源只使用标准组织、官方开发文档或供应商一手工程资料。</p>
-<div class="table-wrap"><table><thead><tr><th>资料</th><th>推荐章节/位置</th><th>学习目标与使用界限</th></tr></thead><tbody><tr><td><a href="https://docs.opencv.org/5.0/py_tutorials/py_calib3d/py_calibration/py_calibration.html" target="_blank" rel="noreferrer">OpenCV 官方 Camera Calibration 教程</a></td><td>Camera Matrix、Distortion、Calibration 和 Re-projection Error</td><td>解释内参、镜头畸变、图像点到几何模型；重投影误差是局部拟合证据，不能单独证明车辆周边距离准确。网页版本不能代替项目算法基线。</td></tr><tr><td><a href="https://software-dl.ti.com/jacinto7/esd/processor-sdk-rtos-jacinto7/latest/exports/docs/vision_apps/docs/user_guide/group_apps_srv_demos_app_srv_calibration.html" target="_blank" rel="noreferrer">TI Vision Apps Surround View Calibration User Guide</a></td><td>Data flow、Steps、Sample Output</td><td>看四摄采集、标定板角点检查、失败后继续流送及生成 CALMAT.BIN 的工程例子；文件名和平台支持只属于 TI 示例，不能直接复制为项目格式。</td></tr><tr><td><a href="https://source.android.com/docs/automotive/camera/evs/camera_system" target="_blank" rel="noreferrer">AOSP EVS 1.1 Camera and System Configuration</a></td><td>Camera metadata、system configuration 方法</td><td>理解标定元数据如何被相机客户端发现，以及 HAL/客户端职责边界；它不规定项目产线标定、签名或最终屏端质量。</td></tr><tr><td><a href="https://www.mipi.org/specifications/csi-2" target="_blank" rel="noreferrer">MIPI CSI-2 官方版本页</a></td><td>Current Version、Version Updates</td><td>锁定接口版本后再看 Frame Start/End、VC、DT 等观测点；不得从标准最新版本推断项目硬件具备全部能力。</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>资料</th><th>推荐章节/位置</th><th>学习目标与使用界限</th></tr></thead><tbody><tr><td><a href="https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown" target="_blank" rel="noreferrer">OpenCV 官方 Camera Calibration 教程</a></td><td>Camera Matrix、Distortion、Calibration 和 Re-projection Error</td><td>解释内参、镜头畸变、图像点到几何模型；重投影误差是局部拟合证据，不能单独证明车辆周边距离准确。网页版本不能代替项目算法基线。</td></tr><tr><td><a href="https://software-dl.ti.com/jacinto7/esd/processor-sdk-rtos-jacinto7/latest/exports/docs/vision_apps/docs/user_guide/group_apps_srv_demos_app_srv_calibration.html" target="_blank" rel="noreferrer">TI Vision Apps Surround View Calibration User Guide</a></td><td>Data flow、Steps、Sample Output</td><td>看四摄采集、标定板角点检查、失败后继续流送及生成 CALMAT.BIN 的工程例子；文件名和平台支持只属于 TI 示例，不能直接复制为项目格式。</td></tr><tr><td><a href="https://source.android.com/docs/automotive/camera/evs/camera_system" target="_blank" rel="noreferrer">AOSP EVS 1.1 Camera and System Configuration</a></td><td>Camera metadata、system configuration 方法</td><td>理解标定元数据如何被相机客户端发现，以及 HAL/客户端职责边界；它不规定项目产线标定、签名或最终屏端质量。</td></tr><tr><td><a href="https://www.mipi.org/specifications/csi-2" target="_blank" rel="noreferrer">MIPI CSI-2 官方版本页</a></td><td>Current Version、Version Updates</td><td>锁定接口版本后再看 Frame Start/End、VC、DT 等观测点；不得从标准最新版本推断项目硬件具备全部能力。</td></tr></tbody></table></div>
 <div class="table-wrap"><table><thead><tr><th>视频/搜索词</th><th>重点观看</th><th>为什么值得看、何时跳过</th></tr></thead><tbody><tr><td><a href="https://www.ti.com/video/5504460841001" target="_blank" rel="noreferrer">TI：Diagnostics status monitoring, data protection and built-in self-test</a></td><td>状态监控、保护、BIST 如何形成链路诊断证据</td><td>适合把 SerDes 计数/状态接入故障树；2017 年示例寄存器只作方法参考，具体字段以项目器件手册为准。跳过产品系列介绍。</td></tr><tr><td><a href="https://www.ti.com/video/6247583604001" target="_blank" rel="noreferrer">TI：CSI-2 Aggregation Breakdown</a></td><td>解串器聚合、CSI-2 包和通道转发</td><td>解释四路图像可能在映射或包路由处混淆；带宽算例不能冒充项目指标。跳过仅罗列料号的部分。</td></tr><tr><td>明确搜索词：<code>TI Jacinto Surround View Calibration app chart corner CALMAT demo</code> 或 <code>OpenCV fisheye multi camera extrinsic calibration reprojection error workshop</code></td><td>只选展示标定板布置、角点、畸变校正、误差可视化和失败处理的技术演示</td><td>直链深度无法确认时用搜索词筛选。跳过只有拼接效果、产品宣传、缩写清单或版本太旧却声称可直接量产的视频。</td></tr></tbody></table></div>
 <h3>2. 21:00—22:00 的执行安排与验收目标</h3>
 <div class="table-wrap"><table><thead><tr><th>时间</th><th>今晚必须做的动作</th></tr></thead><tbody><tr><td>21:00—21:08</td><td>从 Day 32 写出“有源帧、有显示帧、物理可见”三个事实，标注尚未提交的 Day 32 作业知识缺口。</td></tr><tr><td>21:08—21:23</td><td>读核心讲解，画四摄内参、外参、畸变校正、地面投影、拼接和亮度/色彩一致性的依赖链。</td></tr><tr><td>21:23—21:38</td><td>走一次 Mermaid 图和接口表，分别圈出 ACK、文件校验、持久化、激活、质量门禁和用户可用 Completed。</td></tr><tr><td>21:38—21:50</td><td>用“用户看到错位”和“OTA 文件版本不匹配”两场景建假设树，确定首错快照与反证。</td></tr><tr><td>21:50—21:57</td><td>填《Camera 标定有效性—诊断—恢复契约 V1》，至少完成一条正常链和一条故障分支。</td></tr><tr><td>21:57—22:00</td><td>口述为何有帧不等于几何正确，独立阅读 6 道综合题并决定当前任务提交格式。</td></tr></tbody></table></div>
@@ -7486,8 +7486,8 @@ Q6：……
     </section>
     <footer>来源：智能座舱架构师成长计划 V2.0 已创建学习任务。未恢复原始独立正文的条目会明确标注，不以摘要冒充全文。</footer>
   </main>
-  <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  <script src="architecture/vendor/mermaid-10.9.5.min.js"></script>
+  <script>
     mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });
   </script>
 </body>

@@ -19,6 +19,8 @@ export function buildSources(shell){
   const pdf=s.ext==='.pdf'&&s.asset;
   let body=`<div class="breadcrumb"><a href="index.html">知识库</a> / <a href="sources.html">材料原文</a></div><h1>${esc(s.name)}</h1><p>${esc(s.id)}${s.aliases.length?' · 原来源 ID '+esc(s.aliases.join('、')):''} · ${esc(s.unit||s.status)} · ${s.pages.length} 个阅读单元</p><p class="note">${esc(s.review_scope)}。以下为来源内容，不是对当前项目实测结果的断言。</p><details><summary>版本与来源追溯</summary><p>${esc(s.origin)}</p><p>SHA-256：<code>${esc(s.sha256)}</code></p><p>原文件大小：${s.bytes.toLocaleString()} 字节</p></details>`;
   if(s.asset)body+=`<div class="actions"><a class="button" href="${s.asset}" ${pdf?'target="_blank" rel="noopener"':'download'}>${pdf?'打开完整 PDF（含全部图表） ↗':'下载完整原文件'}</a><a class="button secondary" href="#source-text">阅读站内正文 ↓</a></div>`;
+  if(s.linkedEdition)body+=`<p><a href="${esc(s.linkedEdition)}" download>下载已更新章节链接的 Markdown</a> · 上方原文件按原始字节归档，保留历史路径。</p>`;
+  if(s.id==='SRC0362')body+=`<p>两个原始条目均为空文件。另有 8676 目录下的同名资料可查阅，版本是否一致待确认。</p><ul><li><a href="source-SRC0040.html">显示问题 common+sop（6 页）</a></li><li><a href="source-SRC0349.html">蓝牙架构（11 页）</a></li></ul>`;
   if(s.layout_note)body+=`<p class="note">${esc(s.layout_note)}</p>`;
   for(const warning of s.extraction_warnings||[])body+=`<p class="note">${esc(warning)}</p>`;
   if(s.children?.length)body+=`<h2>压缩包内可直接阅读的文档</h2><ul>${s.children.map(id=>`<li><a href="source-${id}.html">${esc(records.get(id).name)}</a></li>`).join('')}</ul>`;

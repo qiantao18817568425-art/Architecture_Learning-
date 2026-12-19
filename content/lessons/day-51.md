@@ -11,7 +11,7 @@
 - [NASA Systems Engineering Handbook：System Design Processes](https://www.nasa.gov/reference/4-0-system-design-processes/)：从 stakeholder expectations、ConOps/use cases 出发，递归形成 technical requirements、logical decomposition 和 design solution；需求应覆盖输入、输出、约束、接口、功能、性能与行为。
 - [NASA Systems Engineering Handbook：Appendix C/D](https://www.nasa.gov/reference/system-engineering-handbook-appendix/)：好的需求应清晰、单一、完整、可验证，并带容差、依据和假设；Verification Matrix 用唯一标识把“shall”需求连接到验证方法与证据。
 - [NASA Software Engineering Handbook：Software Requirements](https://swehb.nasa.gov/spaces/SWEHBVB/pages/32604503/SWE-050%2B-%2BSoftware%2BRequirements)：技术需求应唯一、定量、可测，清晰完整、一致，并可追踪到更高层需求。
-- [Automotive SPICE Process Reference Model 4.5：ENG.2](https://automotivespice.com/fileadmin/software-download/automotiveSIG_PRM_v45.pdf)：系统需求分析应把客户需求转为系统技术需求，分析正确性与可测试性，并建立双向追踪；验证准则需说明定性和定量的验证条件。
+- Automotive SPICE Process Reference Model 4.5：ENG.2（历史引用，原站证书异常，另见 [VDA QMC 官方出版目录](https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/)）：系统需求分析应把客户需求转为系统技术需求，分析正确性与可测试性，并建立双向追踪；验证准则需说明定性和定量的验证条件。
 
 当前没有指定车型、SoC/build、现车拓扑、DBC/IDL、功能安全等级、目标时延、温度/电源边界和实机基线。下文的 AVM 场景、阈值变量和接口名称用于训练方法；任何项目数值均标为 TBD/待项目确认，不写成现车事实。
 

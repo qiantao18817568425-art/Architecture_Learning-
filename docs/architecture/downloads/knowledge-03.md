@@ -634,7 +634,7 @@ substitution/invalidation `[可信度：待 MT8676 确认]`。
 <!-- explanation-refresh:virtio-vsock -->
 **资料核对后的架构解释（2026-09-20）**
 
-VSOCK 是基于 CID/port 的跨域 socket 接口，virtio-vsock 是相关承载的一种实现；它与 virtio-net/vmnet 的 IP 路由不是同一地址体系。PVT 文档的 VSOCKX 是谦川 Guest 间扩展，原生通道与扩展通道中的 CID=2 不应脱离地址族解释。连接建立后仍须自定义业务 ready、报文边界、请求关联和断线恢复；共享 descriptor 的完成也不自动等于消费者已使用数据。[U038 · Vsock api 文档v2.0.pdf · PDF第4-13页](<../培训材料/PVT技术分享文档/Vsock api 文档v2.0.pdf#page=4>) [S282 · vmnet配置说明.pdf · PDF第4-5页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0027.html#page-4)
+VSOCK 是基于 CID/port 的跨域 socket 接口，virtio-vsock 是相关承载的一种实现；它与 virtio-net/vmnet 的 IP 路由不是同一地址体系。PVT 文档的 VSOCKX 是谦川 Guest 间扩展，原生通道与扩展通道中的 CID=2 不应脱离地址族解释。连接建立后仍须自定义业务 ready、报文边界、请求关联和断线恢复；共享 descriptor 的完成也不自动等于消费者已使用数据。[U038 · Vsock api 文档v2.0.pdf · PDF第4-13页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0019.html#page-4) [S282 · vmnet配置说明.pdf · PDF第4-5页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0027.html#page-4)
 <!-- /explanation-refresh -->
 
 
@@ -922,7 +922,7 @@ payload。
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1901,7 +1901,7 @@ DeathRecipient 是死亡通知入口，不是自动恢复器。新服务进程�
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -1916,7 +1916,7 @@ MT8668 Camera 将控制 HW/driver 的部分放在 Yocto Host，由 LocalService 
 
 最新 Weston 材料提供 surface/layer/screen、IVI-shell 配置和重启依赖。进程存活不能证明输出可见；定位时保存 scene、buffer、DRM/GPU 和 client 断线证据。[U039 · weston介绍和应用.pdf · PDF第9-18页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0021.html#page-9)
 
-新增三 OS 校时材料显示 SOS 接收 Android 时间后，经事件/udev/属性回调传给 TBox；联网 TBox 还可使用 NTP，主时间源和仲裁需另行确认。[U002 · 3OS time synchronization.pdf · PDF第1-2页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0016.html#page-1) SELinux 与 OP-TEE 分别关注访问控制和可信执行域，详见 [E002 · Yocto SELinux Introduction(8676).pdf · PDF第4-9页](<assets/培训解包/Yocto SELinux Introduction(8676).pdf#page=4>) [E008 · MTK86系列平台基于虚拟化op-tee使用手册.pdf · PDF第3-6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0033.html#page-3) 与 [23 章](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html)。
+新增三 OS 校时材料显示 SOS 接收 Android 时间后，经事件/udev/属性回调传给 TBox；联网 TBox 还可使用 NTP，主时间源和仲裁需另行确认。[U002 · 3OS time synchronization.pdf · PDF第1-2页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0016.html#page-1) SELinux 与 OP-TEE 分别关注访问控制和可信执行域，详见 [E002 · Yocto SELinux Introduction(8676).pdf · PDF第4-9页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0032.html#page-4) [E008 · MTK86系列平台基于虚拟化op-tee使用手册.pdf · PDF第3-6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0033.html#page-3) 与 [23 章](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html)。
 
 ---
 
@@ -2215,7 +2215,7 @@ private process identity、private framing/channel `IDs`、exact timeout/retry/t
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -2535,7 +2535,7 @@ method documents 仅作方法参考。private process identity、private framing
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -2883,7 +2883,7 @@ general problem-analysis documents 是方法参考。private process identity、
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -3665,7 +3665,7 @@ flowchart TD
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -3945,7 +3945,7 @@ flowchart LR
 <!-- explanation-refresh:latest-camera-calibration -->
 **资料核对后的架构解释（2026-09-20）**
 
-新版 Day 33 为本流程补上“画面已到、标定集合有效、几何正确、用户可用”的不同判据。内参/畸变、车体外参、四摄拼接与色彩一致性各有验收对象；重投影误差只是局部证据，不能单独证明实车距离准确。更换摄像头、维修或 OTA 后，应核对相机身份、安装位置、算法/映射版本、标定文件哈希与当前激活集合。教学 CalGen/manifest 表可作为工程合同建议，但 MTK Camera/PVT 图尚未证实本项目已有这些精确字段或标定服务。[最新站点 Day 33](http[本地资料库路径] [S019 · MT8668_Hypervisor_Camera_User_Manual_CN_V1.0.pdf · PDF第6-8页](<../8668/MTK参考资料/MTK参考资料/Android/MT8668_Hypervisor_Camera_User_Manual_CN_V1.0.pdf#page=6>)
+新版 Day 33 为本流程补上“画面已到、标定集合有效、几何正确、用户可用”的不同判据。内参/畸变、车体外参、四摄拼接与色彩一致性各有验收对象；重投影误差只是局部证据，不能单独证明实车距离准确。更换摄像头、维修或 OTA 后，应核对相机身份、安装位置、算法/映射版本、标定文件哈希与当前激活集合。教学 CalGen/manifest 表可作为工程合同建议，但 MTK Camera/PVT 图尚未证实本项目已有这些精确字段或标定服务。[最新站点 Day 33](http[本地资料库路径] [S019 · MT8668_Hypervisor_Camera_User_Manual_CN_V1.0.pdf · PDF第6-8页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0002.html#page-6)
 <!-- /explanation-refresh -->
 
 <!-- explanation-refresh:flow-11 -->
@@ -4675,7 +4675,7 @@ flowchart TD
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -4847,7 +4847,7 @@ flowchart LR
 <!-- explanation-refresh:latest-audio-focus -->
 **资料核对后的架构解释（2026-09-20）**
 
-新版 Day 34 说明导航 duck 和恢复必须绑定当前 session、音区及策略状态。获得音频焦点只是逻辑资格，随后还需验证当前 PCM、route、增益、后级 ready 与目标音区输出。导航结束后先确认是否已被通话/告警或新会话接管，再恢复媒体；旧结束回调不能把当前更高优先业务下的媒体抬高。PVT/MTK 资料负责确认真实 AFE/ADSP/总线路径，教学策略示例不替代车型批准的优先级矩阵。[最新站点 Day 34](http[本地资料库路径] [S045 · Audio模块 8676 vs 8668.pdf · PDF第2-4页](<../8668/MTK参考资料/MTK参考资料/Audio模块 8676 vs 8668.pdf#page=2>) [S049 · MT8668_Audio_HW_Interface_User_Guide_V1.1.pdf · PDF第4-7页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0014.html#page-4)
+新版 Day 34 说明导航 duck 和恢复必须绑定当前 session、音区及策略状态。获得音频焦点只是逻辑资格，随后还需验证当前 PCM、route、增益、后级 ready 与目标音区输出。导航结束后先确认是否已被通话/告警或新会话接管，再恢复媒体；旧结束回调不能把当前更高优先业务下的媒体抬高。PVT/MTK 资料负责确认真实 AFE/ADSP/总线路径，教学策略示例不替代车型批准的优先级矩阵。[最新站点 Day 34](http[本地资料库路径] [S045 · Audio模块 8676 vs 8668.pdf · PDF第2-4页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0013.html#page-2) [S049 · MT8668_Audio_HW_Interface_User_Guide_V1.1.pdf · PDF第4-7页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0014.html#page-4)
 <!-- /explanation-refresh -->
 
 控制平面负责触发、模式、焦点、路由或会话命令；数据平面负责 frame、buffer、PCM 或算法事件；策略平面负责状态机、优先级、合成或 focus/route 决策；物理输出平面负责屏、麦克风、DSP、功放或扬声器；反馈平面负责回读、callback、fence、首帧、最终状态或用户可见/可听结果。五个平面可以共享服务，但不能用其中一个平面的成功替代其他平面。
@@ -5570,7 +5570,7 @@ flowchart TD
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -7439,7 +7439,7 @@ flowchart TD
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ---
@@ -7740,7 +7740,7 @@ flowchart LR
 <!-- explanation-refresh:latest-ota-calibration -->
 **资料核对后的架构解释（2026-09-20）**
 
-结合新版 Day 33，标定/算法配置的版本绑定和激活状态应纳入升级解释，但不改变本节集中升级架构。升级包写入成功不等于标定集合匹配，更不等于环视几何质量通过；建议分别记录校验、持久化、激活、图像质量与故障回退证据。具体文件名、签名/回滚实现和诊断编号须项目确认，不能复制教学平台示例。[最新站点 Day 33](https://qiantao18817568425-art.github.io/Codex/) [S030 · MT8668_Hypervisor_OTA_LLA_User_Manual_CN_V1.0.pdf · PDF第8-10页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0044.html#page-8)
+结合新版 Day 33，标定/算法配置的版本绑定和激活状态应纳入升级解释，但不改变本节集中升级架构。升级包写入成功不等于标定集合匹配，更不等于环视几何质量通过；建议分别记录校验、持久化、激活、图像质量与故障回退证据。具体文件名、签名/回滚实现和诊断编号须项目确认，不能复制教学平台示例。[最新站点 Day 33](https://qiantao18817568425-art.github.io/Architecture_Learning-/#day-33) [S030 · MT8668_Hypervisor_OTA_LLA_User_Manual_CN_V1.0.pdf · PDF第8-10页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0044.html#page-8)
 <!-- /explanation-refresh -->
 
 <!-- explanation-refresh:flow-39 -->
@@ -8172,7 +8172,7 @@ flowchart TD
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
 
 
 ## 启动图补充：颜色与并行
@@ -8553,7 +8553,7 @@ flowchart TB
 <!-- explanation-refresh:diag-recovery -->
 **资料核对后的架构解释（2026-09-20）**
 
-恢复后的判据应来自被修复链路：Camera需要新会话的新鲜帧到达正确消费者；Weston需要当前surface/layer/screen映射与物理显示推进；TBox需要Modem/数据业务状态；STR需要各域与设备状态闭环。重启、关闭安全策略或dump开关会改变现场，本次只整理原材料，不执行其中实验命令。[S019 · MT8668_Hypervisor_Camera_User_Manual_CN_V1.0.pdf · PDF第6-8页](<../8668/MTK参考资料/MTK参考资料/Android/MT8668_Hypervisor_Camera_User_Manual_CN_V1.0.pdf#page=6>) [U039 · weston介绍和应用.pdf · PDF第15-18页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0021.html#page-15) [S075 · MT8668_Yocto_T-Box_User_Manual_CN_V1.0.pdf · PDF第5-7页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0018.html#page-5) [S265 · MT8676_Hypervisor_Suspend_Resume_Common_Flow.pdf · PDF第4-6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0035.html#page-4)
+恢复后的判据应来自被修复链路：Camera需要新会话的新鲜帧到达正确消费者；Weston需要当前surface/layer/screen映射与物理显示推进；TBox需要Modem/数据业务状态；STR需要各域与设备状态闭环。重启、关闭安全策略或dump开关会改变现场，本次只整理原材料，不执行其中实验命令。[S019 · MT8668_Hypervisor_Camera_User_Manual_CN_V1.0.pdf · PDF第6-8页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0002.html#page-6) [U039 · weston介绍和应用.pdf · PDF第15-18页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0021.html#page-15) [S075 · MT8668_Yocto_T-Box_User_Manual_CN_V1.0.pdf · PDF第5-7页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0018.html#page-5) [S265 · MT8676_Hypervisor_Suspend_Resume_Common_Flow.pdf · PDF第4-6页](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/source-SRC0035.html#page-4)
 <!-- /explanation-refresh -->
 
 
@@ -8571,4 +8571,4 @@ flowchart TD
 
 ---
 
-[返回主题导航](README.md) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
+[返回主题导航](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) · [本次来源索引](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/22.html)
