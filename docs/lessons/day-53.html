@@ -40,7 +40,7 @@
     .mermaid { background: #fff; color: #18212f; border: 1px solid #d8dee8; }
     footer { margin-top: 32px; color: #52606d; font-size: .9rem; }
     @media (max-width: 640px) { main { padding: 16px 12px 36px; } h1 { font-size: 1.55rem; } summary { align-items: flex-start; } .lesson-body { padding: 2px 14px 18px; } .format-audit ul { grid-template-columns: 1fr; } }
-  </style><style>.answer-panel{margin:22px 0;padding:18px;border:1px solid #9ab8d8;border-left:5px solid #1763a3;border-radius:8px;background:#f2f7fc}.answer-panel h3{margin-top:0}.answer-submit,.answer-view{display:inline-block;padding:10px 14px;margin:4px 8px 4px 0;border-radius:6px;background:#12578f;color:#fff;text-decoration:none}.answer-view{background:#e0ecf6;color:#153e61}.answer-panel a:focus-visible{outline:3px solid #db5a2a;outline-offset:3px}.answer-panel code{overflow-wrap:anywhere}.answer-list{padding:0;list-style:none}.answer-list li{margin:12px 0;padding:16px;background:#fff;border:1px solid #d8dee8;border-radius:6px}body{font-family:system-ui,'Microsoft YaHei',sans-serif;line-height:1.75;color:#18212f;background:#f6f8fb}main{max-width:1180px;margin:auto;padding:24px}a{overflow-wrap:anywhere}</style></head><body><main><nav><a href="../index.html#day-53">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a></nav><article><h1>Day 53 — 方案设计 III：A/B 方案权衡、风险与决策记录</h1>
+  </style><style>.answer-panel{margin:22px 0;padding:18px;border:1px solid #9ab8d8;border-left:5px solid #1763a3;border-radius:8px;background:#f2f7fc}.answer-panel h3{margin-top:0}.answer-submit,.answer-view{display:inline-block;padding:10px 14px;margin:4px 8px 4px 0;border-radius:6px;background:#12578f;color:#fff;text-decoration:none}.answer-view{background:#e0ecf6;color:#153e61}.answer-panel a:focus-visible{outline:3px solid #db5a2a;outline-offset:3px}.answer-panel code{overflow-wrap:anywhere}.answer-list{padding:0;list-style:none}.answer-list li{margin:12px 0;padding:16px;background:#fff;border:1px solid #d8dee8;border-radius:6px}body{font-family:system-ui,'Microsoft YaHei',sans-serif;line-height:1.75;color:#18212f;background:#f6f8fb}main{max-width:1180px;margin:auto;padding:24px}a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="../architecture/course-reading.css?v=20261220"></head><body><main><nav><a href="../index.html#day-53">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a> · <a href="../answers/index.html">答卷中心</a> · <a href="https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/">知识银河 ↗</a></nav><nav class="practice-links" aria-label="关联章节"><a href="../architecture/20.html">第 20 章</a> · <a href="../architecture/23.html">第 23 章</a></nav><article><h1>Day 53 — 方案设计 III：A/B 方案权衡、风险与决策记录</h1>
 <p>学习日期：2026-11-02，星期一，Asia/Shanghai；Week 17。能力阶段仍按第二阶段“系统链路与问题分析”记录，今天进入方案设计与评审训练。目标不是凭偏好选方案，而是把需求、硬门槛、评价准则、证据、不确定性、风险和最终决策连成可追溯闭环。建议用时 60 分钟。</p>
 <p>执行前已扫描仓库全部开放与关闭 Issue、全部评论和附件索引；授权学习者没有新答卷、正文编辑或本人 <code>[补交]</code> 评论。因此 Day 34—53 均保持待评审，材料发布不代表已经学习或掌握。现车参数、组织决策权和测试数据未知时一律标“待项目确认”，不把教学案例写成平台事实。</p>
 <h2>1. 官方依据与边界</h2>
@@ -98,8 +98,8 @@
 </blockquote>
 <p>评价分两层：</p>
 <ol>
-<li>**硬门槛（must/constraint）：**法规与安全目标、必须满足的功能/性能、资源上限、接口兼容、数据隔离、恢复终态、证据留存、量产时间窗。任一项不满足，方案直接标为“不合格”或“需修改”，不能用加权总分抵消。</li>
-<li>**增强准则（trade criteria）：**性能余量、复杂度、开发/测试成本、进度、可维护性、故障隔离、可观测性、扩展性、供应链与运维影响。只有通过硬门槛的方案才进入评分。</li>
+<li><strong>硬门槛（must/constraint）：</strong>法规与安全目标、必须满足的功能/性能、资源上限、接口兼容、数据隔离、恢复终态、证据留存、量产时间窗。任一项不满足，方案直接标为“不合格”或“需修改”，不能用加权总分抵消。</li>
+<li><strong>增强准则（trade criteria）：</strong>性能余量、复杂度、开发/测试成本、进度、可维护性、故障隔离、可观测性、扩展性、供应链与运维影响。只有通过硬门槛的方案才进入评分。</li>
 </ol>
 <p>对准则 (i) 与方案 (j)，可以使用：</p>
 <p>[
@@ -117,10 +117,10 @@ Score_j = \sum_i w_i \times s_{ij}
 <h2>4. 核心概念二：敏感性分析、风险三元组与停止规则</h2>
 <p>单一总分不是结论。至少做四种检查：</p>
 <ul>
-<li>**权重敏感性：**在批准范围内改变关键权重，观察推荐方案是否翻转；</li>
-<li>**评分区间：**用 best/nominal/worst 或置信区间替代伪精确单点；</li>
-<li>**关键假设敏感性：**改变并发数、恢复 deadline、资源余量、故障率或测试覆盖，观察结论；</li>
-<li>**支配与门槛：**若某方案在所有关键指标均不劣且至少一项更优，可标为支配候选；否则保留权衡。</li>
+<li><strong>权重敏感性：</strong>在批准范围内改变关键权重，观察推荐方案是否翻转；</li>
+<li><strong>评分区间：</strong>用 best/nominal/worst 或置信区间替代伪精确单点；</li>
+<li><strong>关键假设敏感性：</strong>改变并发数、恢复 deadline、资源余量、故障率或测试覆盖，观察结论；</li>
+<li><strong>支配与门槛：</strong>若某方案在所有关键指标均不劣且至少一项更优，可标为支配候选；否则保留权衡。</li>
 </ul>
 <p>风险三元组写成：</p>
 <p>[
@@ -138,8 +138,8 @@ Risk = (scenario, likelihood, consequence)
 <p>教学构造场景：STR resume 后，Android HMI 发出 AVM 请求；Camera producer、共享 buffer、Hypervisor/Host backend、Display consumer 和物理可见端点需要按当前 generation 恢复。历史记录出现过 accepted 后业务画面未恢复、旧 callback 迟到、共享 attachment 终态未知、局部 rebind 有时恢复。当前证据不能预设根因。</p>
 <p>两个候选架构：</p>
 <ul>
-<li>**方案 A：Host 集中式恢复协调。**Host coordinator 持有恢复 epoch、依赖屏障、资源租约和最终对账；Guest/Camera/Display 分别上报里程碑，由 coordinator 决定放行、局部恢复、扩大恢复或降级。</li>
-<li>**方案 B：域内自治 + 显式一致性合同。**各域维护本域权威状态和恢复状态机，通过 versioned contract、幂等键、generation 与 readback 协同；没有单一运行时协调者，冲突通过 reconciliation 收敛。</li>
+<li><strong>方案 A：Host 集中式恢复协调。</strong>Host coordinator 持有恢复 epoch、依赖屏障、资源租约和最终对账；Guest/Camera/Display 分别上报里程碑，由 coordinator 决定放行、局部恢复、扩大恢复或降级。</li>
+<li><strong>方案 B：域内自治 + 显式一致性合同。</strong>各域维护本域权威状态和恢复状态机，通过 versioned contract、幂等键、generation 与 readback 协同；没有单一运行时协调者，冲突通过 reconciliation 收敛。</li>
 </ul>
 <pre class="mermaid">flowchart LR
   subgraph A[方案 A：Host 集中协调]
@@ -565,4 +565,4 @@ Risk = (scenario, likelihood, consequence)
 </tr>
 </tbody></table>
 <p>实际深入使用了平台架构、证据方法、跨域消息、性能、稳定性复位与 TPM 分责参考手册。关键缺口仍为现车版本/拓扑、硬门槛、权重批准、资源/时延基线、量产风险统计、完整 trace、故障注入授权和学习者真实作答；补齐前只能形成待评审的决策方法和证据计划，不能宣布现车方案胜出或验证通过。</p>
-</article><section class="answer-panel" data-course="day-53" aria-label="Day 53 - 方案设计 III：A/B 方案权衡、风险与决策记录 答卷提交"><h3>提交本课答卷</h3><p>在 GitHub 登录后填写文字，或把图片、PDF、Word 等文件拖入“答卷正文与附件”框；点击 Submit new issue（提交）才算上传成功。答卷和附件将保存在公开的 GitHub 仓库，请只提交可公开的学习材料。</p><p><a class="answer-submit" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&amp;title=%5B%E7%AD%94%E5%8D%B7%5D%5Bday-53%5D+Day+53+-+%E6%96%B9%E6%A1%88%E8%AE%BE%E8%AE%A1+III%EF%BC%9AA%2FB+%E6%96%B9%E6%A1%88%E6%9D%83%E8%A1%A1%E3%80%81%E9%A3%8E%E9%99%A9%E4%B8%8E%E5%86%B3%E7%AD%96%E8%AE%B0%E5%BD%95&amp;lesson=day-53&amp;course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23day-53" target="_blank" rel="noopener">上传／提交答卷 ↗</a> <a class="answer-view" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues?q=is%3Aissue+in%3Atitle+%22%5B%E7%AD%94%E5%8D%B7%5D%5Bday-53%5D%22" target="_blank" rel="noopener">查看答卷与批改 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html#day-53">归档与批改状态</a></p><p>课程编号：<code>day-53</code>。补交请在同一答卷下评论，以 <strong>[补交]</strong> 开头，并注明题号；也可编辑原答卷。每天 20:00 先检查并批改新答卷，再安排当天任务。</p></section></main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'strict'});</script></body></html>
+</article><section class="answer-panel" data-course="day-53" aria-label="Day 53 - 方案设计 III：A/B 方案权衡、风险与决策记录 答卷提交"><h3>提交本课答卷</h3><p>在 GitHub 登录后填写文字，或把图片、PDF、Word 等文件拖入“答卷正文与附件”框；点击 Submit new issue（提交）才算上传成功。答卷和附件将保存在公开的 GitHub 仓库，请只提交可公开的学习材料。</p><p><a class="answer-submit" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&amp;title=%5B%E7%AD%94%E5%8D%B7%5D%5Bday-53%5D+Day+53+-+%E6%96%B9%E6%A1%88%E8%AE%BE%E8%AE%A1+III%EF%BC%9AA%2FB+%E6%96%B9%E6%A1%88%E6%9D%83%E8%A1%A1%E3%80%81%E9%A3%8E%E9%99%A9%E4%B8%8E%E5%86%B3%E7%AD%96%E8%AE%B0%E5%BD%95&amp;lesson=day-53&amp;course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23day-53" target="_blank" rel="noopener">上传／提交答卷 ↗</a> <a class="answer-view" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues?q=is%3Aissue+in%3Atitle+%22%5B%E7%AD%94%E5%8D%B7%5D%5Bday-53%5D%22" target="_blank" rel="noopener">查看答卷与批改 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html#day-53">归档与批改状态</a></p><p>课程编号：<code>day-53</code>。补交请在同一答卷下评论，以 <strong>[补交]</strong> 开头，并注明题号；也可编辑原答卷。每天 20:00 先检查并批改新答卷，再安排当天任务。</p></section></main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script src="../architecture/library.js?v=20261220-reading"></script></body></html>

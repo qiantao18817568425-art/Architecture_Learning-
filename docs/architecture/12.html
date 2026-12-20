@@ -490,41 +490,18 @@
 <p>HFP 来电、拨号、接听或挂断事件进入当前蓝牙电话 Session。目标是分离蓝牙 Profile/呼叫状态、<code>HFP</code> 控制、<code>SCO</code> 音频承载、焦点、路由以及物理麦克风和扬声器。本卡使用库存流程作为诊断骨架，不把相邻模块、标准协议行为或候选进程关系提升为 MT8676 私有事实。</p>
 <p>[置信度：mixed] 原图或 MT8676 资料只直接支撑所列模块、标签、局部箭头和明确资料内容；完整端到端顺序、Buffer/音频资源合同和恢复步骤由标准机制与受控业务假设补充。具体设备、属性、流 ID、周期、线程、进程和阈值仍需项目配置及运行证据确认。</p>
 <h3 id="正常链-3">正常链</h3>
-<figure class="mermaid-figure" id="chinese-12-figure-7"><figcaption>音频与语音业务流程 · 图 7 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-12-figure-7"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-12-figure-7.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="音频与语音业务流程 · 图 7，可使用方向键滚动"><pre class="mermaid">flowchart LR
-  N0[&quot;Bluetooth-HFP&quot;]
-  N1[&quot;BtPhone&quot;]
-  N0 --&gt; N1
-  N2[&quot;Telephony/BT-Service&quot;]
-  N1 --&gt; N2
-  N3[&quot;call-state&quot;]
-  N2 --&gt; N3
-  N4[&quot;AudioFocus&quot;]
-  N3 --&gt; N4
-  N5[&quot;Bluetooth-SCO&quot;]
-  N4 --&gt; N5
-  N6[&quot;AudioPolicy/AudioFlinger&quot;]
-  N5 --&gt; N6
-  N7[&quot;DSP&quot;]
-  N6 --&gt; N7
-  N8[&quot;microphone+speaker&quot;]
-  N7 --&gt; N8</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart LR
-  N0[&quot;Bluetooth-HFP&quot;]
-  N1[&quot;BtPhone&quot;]
-  N0 --&gt; N1
-  N2[&quot;Telephony/BT-Service&quot;]
-  N1 --&gt; N2
-  N3[&quot;call-state&quot;]
-  N2 --&gt; N3
-  N4[&quot;AudioFocus&quot;]
-  N3 --&gt; N4
-  N5[&quot;Bluetooth-SCO&quot;]
-  N4 --&gt; N5
-  N6[&quot;AudioPolicy/AudioFlinger&quot;]
-  N5 --&gt; N6
-  N7[&quot;DSP&quot;]
-  N6 --&gt; N7
-  N8[&quot;microphone+speaker&quot;]
-  N7 --&gt; N8</code></pre></details></details></figure><p>正常链要求每一跳都能回答输入是什么、处理是否推进、输出是否属于当前 Generation/Session，以及下游是否真正消费。call state ≠ voice bearer ≠ SCO/modem audio route ≠ physical microphone/speaker path。Profile connected 不等于当前呼叫 SCO 已建立；焦点正确也不证明上下行语音均可用。</p>
+<figure class="mermaid-figure" id="chinese-12-figure-7"><figcaption>音频与语音业务流程 · 图 7 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-12-figure-7"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-12-figure-7.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="音频与语音业务流程 · 图 7，可使用方向键滚动"><pre class="mermaid">flowchart TD
+  A[&quot;同一设备与呼叫&quot;] --&gt; C[&quot;控制：HFP 连接与呼叫状态&quot;]
+  C --&gt; R[&quot;核对接听反馈、焦点和路由决策&quot;]
+  A --&gt; B[&quot;音频：核对 SCO 承载与实际路由&quot;]
+  B --&gt; D[&quot;下行：远端语音到车内扬声器&quot;]
+  B --&gt; U[&quot;上行：本地麦克风到远端&quot;]</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart TD
+  A[&quot;同一设备与呼叫&quot;] --&gt; C[&quot;控制：HFP 连接与呼叫状态&quot;]
+  C --&gt; R[&quot;核对接听反馈、焦点和路由决策&quot;]
+  A --&gt; B[&quot;音频：核对 SCO 承载与实际路由&quot;]
+  B --&gt; D[&quot;下行：远端语音到车内扬声器&quot;]
+  B --&gt; U[&quot;上行：本地麦克风到远端&quot;]</code></pre></details></details></figure><p><a href="https://developer.android.com/reference/android/bluetooth/BluetoothHeadset">Android BluetoothHeadset</a> 分开报告 Profile 连接和音频连接。这里借用公开接口说明判据。实际车端角色、音频路由及是否经过外置 DSP 待核。用同一通电话分别验证双方能否听到对方。</p>
+<p>正常链要求每一跳都能回答输入是什么、处理是否推进、输出是否属于当前 Generation/Session，以及下游是否真正消费。call state ≠ voice bearer ≠ SCO/modem audio route ≠ physical microphone/speaker path。Profile connected 不等于当前呼叫 SCO 已建立；焦点正确也不证明上下行语音均可用。</p>
 <h3 id="分层子链与方向-3">分层子链与方向</h3>
 <p>控制平面负责触发、模式、焦点、路由或会话命令；数据平面负责 frame、buffer、PCM 或算法事件；策略平面负责状态机、优先级、合成或 focus/route 决策；物理输出平面负责屏、麦克风、DSP、功放或扬声器；反馈平面负责回读、callback、fence、首帧、最终状态或用户可见/可听结果。五个平面可以共享服务，但不能用其中一个平面的成功替代其他平面。</p>
 <p>对于显示类流程，trigger valid ≠ source frame available ≠ buffer transported ≠ composed ≠ presented ≠ physically visible。对于音频类流程，control accepted ≠ audio data flowing ≠ focus granted ≠ route active ≠ DSP/amplifier output audible。排障必须标明当前分析的是哪一个平面以及数据方向，避免把控制返回当作物理结果。</p>

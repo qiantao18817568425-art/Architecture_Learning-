@@ -40,7 +40,7 @@
     .mermaid { background: #fff; color: #18212f; border: 1px solid #d8dee8; }
     footer { margin-top: 32px; color: #52606d; font-size: .9rem; }
     @media (max-width: 640px) { main { padding: 16px 12px 36px; } h1 { font-size: 1.55rem; } summary { align-items: flex-start; } .lesson-body { padding: 2px 14px 18px; } .format-audit ul { grid-template-columns: 1fr; } }
-  </style><style>.answer-panel{margin:22px 0;padding:18px;border:1px solid #9ab8d8;border-left:5px solid #1763a3;border-radius:8px;background:#f2f7fc}.answer-panel h3{margin-top:0}.answer-submit,.answer-view{display:inline-block;padding:10px 14px;margin:4px 8px 4px 0;border-radius:6px;background:#12578f;color:#fff;text-decoration:none}.answer-view{background:#e0ecf6;color:#153e61}.answer-panel a:focus-visible{outline:3px solid #db5a2a;outline-offset:3px}.answer-panel code{overflow-wrap:anywhere}.answer-list{padding:0;list-style:none}.answer-list li{margin:12px 0;padding:16px;background:#fff;border:1px solid #d8dee8;border-radius:6px}body{font-family:system-ui,'Microsoft YaHei',sans-serif;line-height:1.75;color:#18212f;background:#f6f8fb}main{max-width:1180px;margin:auto;padding:24px}a{overflow-wrap:anywhere}</style></head><body><main><nav><a href="../index.html#week-13-friday">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a></nav><article><h1>Week 13 — 周五反思总结：显示首帧、VM Reset 与设备状态重建</h1>
+  </style><style>.answer-panel{margin:22px 0;padding:18px;border:1px solid #9ab8d8;border-left:5px solid #1763a3;border-radius:8px;background:#f2f7fc}.answer-panel h3{margin-top:0}.answer-submit,.answer-view{display:inline-block;padding:10px 14px;margin:4px 8px 4px 0;border-radius:6px;background:#12578f;color:#fff;text-decoration:none}.answer-view{background:#e0ecf6;color:#153e61}.answer-panel a:focus-visible{outline:3px solid #db5a2a;outline-offset:3px}.answer-panel code{overflow-wrap:anywhere}.answer-list{padding:0;list-style:none}.answer-list li{margin:12px 0;padding:16px;background:#fff;border:1px solid #d8dee8;border-radius:6px}body{font-family:system-ui,'Microsoft YaHei',sans-serif;line-height:1.75;color:#18212f;background:#f6f8fb}main{max-width:1180px;margin:auto;padding:24px}a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="../architecture/course-reading.css?v=20261220"></head><body><main><nav><a href="../index.html#week-13-friday">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a> · <a href="../answers/index.html">答卷中心</a> · <a href="https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/">知识银河 ↗</a></nav><article><h1>Week 13 — 周五反思总结：显示首帧、VM Reset 与设备状态重建</h1>
 <p>学习日期：2026-10-09，星期五，Asia/Shanghai；Week 13。能力阶段：第二阶段“系统链路与问题分析”。今天只复盘本周实际安排的 Day 40—41，不推进 Day、不提前讲 Day 42。建议用时 60 分钟，扩展矩阵可后补。</p>
 <p>执行前已完整扫描仓库全部状态的答卷 Issue 及评论，没有发现授权学习者的新答卷、编辑版本或 <code>[补交]</code> 评论；本聊天也没有新增真实作答。因此 Day 34—41 仍为待评审，本课只提供新的独立作业，不记录“已掌握”或虚构薄弱点。</p>
 <h2>1. 本周范围、资料与边界</h2>
@@ -162,8 +162,8 @@
 </tr>
 </tbody></table>
 <h3>3.1 两条状态链必须同时成立</h3>
-<p>**显示事务链：**目标确认 → 当前 surface/buffer → 合成与提交 → 当前显示输出 → 物理可见。</p>
-<p>**运行实例链：**boot → VM generation → service/device generation → queue/resource generation → request/frame/fence。</p>
+<p><strong>显示事务链：</strong>目标确认 → 当前 surface/buffer → 合成与提交 → 当前显示输出 → 物理可见。</p>
+<p><strong>运行实例链：</strong>boot → VM generation → service/device generation → queue/resource generation → request/frame/fence。</p>
 <p>任何跨代际事务都要回答：谁宣布旧实例失效、谁创建新实例、旧对象何时不可再用、在途事务如何终止、消费者怎样获得当前实态、迟到回调怎样隔离。只清空状态、不重新订阅/查询/验证，会形成“进程活着但业务状态仍旧”的恢复空洞。</p>
 <h3>3.2 ACK、局部完成和业务完成</h3>
 <table>
@@ -249,15 +249,15 @@
 </tbody></table>
 <h3>4.2 作业要求</h3>
 <ol>
-<li>**边界与时间：**列出车型/版本/场景/目标屏/运行域/boot 与 VM generation/时钟类型/共同锚点中哪些已知、哪些缺失。不要制造 16 小时时差或固定 tick 单位。</li>
-<li>**画异常时序：**至少包含业务、Guest 内容与显示前端、Hypervisor/VMM、虚拟设备后端、Host 显示、物理屏和 MCU。对每个箭头标明控制、数据、状态或电源，并写 ACK 与完成的区别。</li>
-<li>**找断点：**对同一对象说明“最后一个已证实成功交接”和“下一个预期输出”。证据不足时写“首个未闭环点”，不要把缺日志写成失败。</li>
-<li>**故障层级：**分别评估 App、Guest、VM、Host、SoC 五个层级，列支持、反证和缺失证据；不得用“VM 重建后恢复”直接替代层级判定。</li>
-<li>**竞争假设：**至少提出两个能解释现象且可被证伪的假设。每个假设写一条所需证据和一个单变量区分实验，不预设哪个成立。</li>
-<li>**旧消息与复位：**说明 r81、f203、旧 surface、旧 queue/descriptor/fence 在新 generation 中应怎样作废、查询、释放或隔离；解释为什么迟到成功不能覆盖 r82 的结果。</li>
-<li>**恢复方案：**比较“只重绑当前显示资源”和“重建 Android VM”两种方案，写影响面、证据损失、预算、共享设备风险、失败出口及选择条件。</li>
-<li>**测试闭环：**设计正常路径、早到请求、提交窗口复位、旧完成迟到、重复回调、主副屏共享资源、连续多轮恢复的测试。尚未执行就标待执行。</li>
-<li>**TPM 分责：**区分首轮分析 Owner、触发方候选、直接失效修复方、接口/恢复策略方和验证方。最终人员与截止没有资料时写待确认。</li>
+<li><strong>边界与时间：</strong>列出车型/版本/场景/目标屏/运行域/boot 与 VM generation/时钟类型/共同锚点中哪些已知、哪些缺失。不要制造 16 小时时差或固定 tick 单位。</li>
+<li><strong>画异常时序：</strong>至少包含业务、Guest 内容与显示前端、Hypervisor/VMM、虚拟设备后端、Host 显示、物理屏和 MCU。对每个箭头标明控制、数据、状态或电源，并写 ACK 与完成的区别。</li>
+<li><strong>找断点：</strong>对同一对象说明“最后一个已证实成功交接”和“下一个预期输出”。证据不足时写“首个未闭环点”，不要把缺日志写成失败。</li>
+<li><strong>故障层级：</strong>分别评估 App、Guest、VM、Host、SoC 五个层级，列支持、反证和缺失证据；不得用“VM 重建后恢复”直接替代层级判定。</li>
+<li><strong>竞争假设：</strong>至少提出两个能解释现象且可被证伪的假设。每个假设写一条所需证据和一个单变量区分实验，不预设哪个成立。</li>
+<li><strong>旧消息与复位：</strong>说明 r81、f203、旧 surface、旧 queue/descriptor/fence 在新 generation 中应怎样作废、查询、释放或隔离；解释为什么迟到成功不能覆盖 r82 的结果。</li>
+<li><strong>恢复方案：</strong>比较“只重绑当前显示资源”和“重建 Android VM”两种方案，写影响面、证据损失、预算、共享设备风险、失败出口及选择条件。</li>
+<li><strong>测试闭环：</strong>设计正常路径、早到请求、提交窗口复位、旧完成迟到、重复回调、主副屏共享资源、连续多轮恢复的测试。尚未执行就标待执行。</li>
+<li><strong>TPM 分责：</strong>区分首轮分析 Owner、触发方候选、直接失效修复方、接口/恢复策略方和验证方。最终人员与截止没有资料时写待确认。</li>
 </ol>
 <h3>4.3 必须提交的证据账本</h3>
 <table>
@@ -302,14 +302,14 @@
 <h2>5. 可复用产物：《显示与 VM 恢复评审卡 V1》</h2>
 <p>用一页正文加一张图完成以下项目：</p>
 <ol>
-<li>**项目身份：**车型、SoC、硬件阶段、Android/Yocto/Hypervisor 版本、VM 与显示拓扑；未知项明确列出。</li>
-<li>**目标与验收：**目标屏、目标内容、业务开始点、总 deadline、物理可见或等价验收证据。</li>
-<li>**四条流：**控制流、数据流、状态流、电源路径；标出 Android Guest、Yocto Host、MCU、TBox、Hypervisor 边界和观测点。</li>
-<li>**实例身份：**boot/VM/service/device/queue/display generation，以及 request、frame、buffer、descriptor、fence 的关联。</li>
-<li>**完成合同：**ACK、局部完成、业务完成、结果未知、取消、重试、超时、旧消息和复位规则。</li>
-<li>**故障分析：**最早可证实断点、直接失效、此前触发候选、加剧因素、后续清理、反证和证据缺口。</li>
-<li>**恢复与权衡：**最小恢复、扩大恢复、失败出口、取证保护、共享资源影响与预算。</li>
-<li>**验证矩阵：**步骤、观测点、预期结果、反例、安全回退、Owner、状态和关闭标准。</li>
+<li><strong>项目身份：</strong>车型、SoC、硬件阶段、Android/Yocto/Hypervisor 版本、VM 与显示拓扑；未知项明确列出。</li>
+<li><strong>目标与验收：</strong>目标屏、目标内容、业务开始点、总 deadline、物理可见或等价验收证据。</li>
+<li><strong>四条流：</strong>控制流、数据流、状态流、电源路径；标出 Android Guest、Yocto Host、MCU、TBox、Hypervisor 边界和观测点。</li>
+<li><strong>实例身份：</strong>boot/VM/service/device/queue/display generation，以及 request、frame、buffer、descriptor、fence 的关联。</li>
+<li><strong>完成合同：</strong>ACK、局部完成、业务完成、结果未知、取消、重试、超时、旧消息和复位规则。</li>
+<li><strong>故障分析：</strong>最早可证实断点、直接失效、此前触发候选、加剧因素、后续清理、反证和证据缺口。</li>
+<li><strong>恢复与权衡：</strong>最小恢复、扩大恢复、失败出口、取证保护、共享资源影响与预算。</li>
+<li><strong>验证矩阵：</strong>步骤、观测点、预期结果、反例、安全回退、Owner、状态和关闭标准。</li>
 </ol>
 <p>个人反思请由你本人填写，不要写“都懂了”或复述标题：</p>
 <ul>
@@ -439,4 +439,4 @@
 </tr>
 </tbody></table>
 <p>关键证据缺口：现车拓扑与版本、显示对象映射、VM/设备分配、全域时钟锚点、boot/VM/service/display generation、virtqueue/descriptor/fence 关联、主屏物理可见测点、真实重建调用方与原因。补齐前只允许形成“初步责任域 + 可证伪假设”。</p>
-</article><section class="answer-panel" data-course="week-13-friday" aria-label="Week 13 - 周五反思总结：显示首帧、VM Reset 与设备状态重建 答卷提交"><h3>提交本课答卷</h3><p>在 GitHub 登录后填写文字，或把图片、PDF、Word 等文件拖入“答卷正文与附件”框；点击 Submit new issue（提交）才算上传成功。答卷和附件将保存在公开的 GitHub 仓库，请只提交可公开的学习材料。</p><p><a class="answer-submit" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&amp;title=%5B%E7%AD%94%E5%8D%B7%5D%5Bweek-13-friday%5D+Week+13+-+%E5%91%A8%E4%BA%94%E5%8F%8D%E6%80%9D%E6%80%BB%E7%BB%93%EF%BC%9A%E6%98%BE%E7%A4%BA%E9%A6%96%E5%B8%A7%E3%80%81VM+Reset+%E4%B8%8E%E8%AE%BE%E5%A4%87%E7%8A%B6%E6%80%81%E9%87%8D%E5%BB%BA&amp;lesson=week-13-friday&amp;course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23week-13-friday" target="_blank" rel="noopener">上传／提交答卷 ↗</a> <a class="answer-view" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues?q=is%3Aissue+in%3Atitle+%22%5B%E7%AD%94%E5%8D%B7%5D%5Bweek-13-friday%5D%22" target="_blank" rel="noopener">查看答卷与批改 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html#week-13-friday">归档与批改状态</a></p><p>课程编号：<code>week-13-friday</code>。补交请在同一答卷下评论，以 <strong>[补交]</strong> 开头，并注明题号；也可编辑原答卷。每天 20:00 先检查并批改新答卷，再安排当天任务。</p></section></main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'strict'});</script></body></html>
+</article><section class="answer-panel" data-course="week-13-friday" aria-label="Week 13 - 周五反思总结：显示首帧、VM Reset 与设备状态重建 答卷提交"><h3>提交本课答卷</h3><p>在 GitHub 登录后填写文字，或把图片、PDF、Word 等文件拖入“答卷正文与附件”框；点击 Submit new issue（提交）才算上传成功。答卷和附件将保存在公开的 GitHub 仓库，请只提交可公开的学习材料。</p><p><a class="answer-submit" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&amp;title=%5B%E7%AD%94%E5%8D%B7%5D%5Bweek-13-friday%5D+Week+13+-+%E5%91%A8%E4%BA%94%E5%8F%8D%E6%80%9D%E6%80%BB%E7%BB%93%EF%BC%9A%E6%98%BE%E7%A4%BA%E9%A6%96%E5%B8%A7%E3%80%81VM+Reset+%E4%B8%8E%E8%AE%BE%E5%A4%87%E7%8A%B6%E6%80%81%E9%87%8D%E5%BB%BA&amp;lesson=week-13-friday&amp;course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23week-13-friday" target="_blank" rel="noopener">上传／提交答卷 ↗</a> <a class="answer-view" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues?q=is%3Aissue+in%3Atitle+%22%5B%E7%AD%94%E5%8D%B7%5D%5Bweek-13-friday%5D%22" target="_blank" rel="noopener">查看答卷与批改 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html#week-13-friday">归档与批改状态</a></p><p>课程编号：<code>week-13-friday</code>。补交请在同一答卷下评论，以 <strong>[补交]</strong> 开头，并注明题号；也可编辑原答卷。每天 20:00 先检查并批改新答卷，再安排当天任务。</p></section></main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script src="../architecture/library.js?v=20261220-reading"></script></body></html>

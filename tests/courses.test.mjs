@@ -25,7 +25,8 @@ test('independent lesson includes diagrams, sources, exercises and honest assess
   assert.equal((html.match(/class="mermaid"/g) || []).length, 2);
   for (const text of ['ANC', 'AEC', 'RX', 'TX', 'epoch', '六道综合题', '待作答', '20:00—21:00', 'source.android.com', 'bluetooth.com', 'ti.com']) assert.ok(html.includes(text), text);
   assert.equal(JSON.parse(read('content/learning-progress.json')).masteryEvidence.length, 0);
-  for (const href of [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])) assert.ok(/^https:\/\//.test(href) || ['../index.html#day-37', '../architecture/index.html'].includes(href), href);
+  for (const href of [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])) assert.ok(/^https:\/\//.test(href) || ['../index.html#day-37', '../architecture/index.html', '../answers/index.html',
+    '../architecture/course-reading.css?v=20261220', ...['12','15','20','23'].map(id=>'../architecture/'+id+'.html')].includes(href), href);
 });
 
 test('every lesson closes Mermaid fences and renders each latest diagram as its own block', () => {

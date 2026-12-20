@@ -36,6 +36,22 @@ const closeDiagram=document.createElement('button');closeDiagram.type='button';c
 let expanded=null,placeholder=null,returnFocus=null;
 function restoreDiagram(){if(!expanded)return;placeholder.replaceWith(expanded);const d=expanded;expanded=null;placeholder=null;document.body.classList.remove('diagram-open');sizeDiagram(d);returnFocus?.focus();}
 closeDiagram.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',restoreDiagram);
+// Share the chapter reader without changing archived lesson markup.
+for (const pre of document.querySelectorAll('article pre.mermaid')) {
+ if (pre.closest('.diagram')) continue;
+ const figure=document.createElement('figure');
+ figure.className='mermaid-figure';
+ figure.innerHTML=`<details class="diagram" open><summary>展开 / 收起图表</summary>
+ <div class="diagram-tools"><button type="button" data-expand>大屏阅读</button>
+ <button type="button" data-zoom="readable">清晰字号</button>
+ <button type="button" data-zoom="in" aria-label="放大图表">＋</button>
+ <button type="button" data-zoom="out" aria-label="缩小图表">−</button>
+ <button type="button" data-zoom="reset">查看全图</button></div>
+ <div class="diagram-viewport" tabindex="0" role="region" aria-label="课程图表，可用方向键滚动"></div>
+ <p class="diagram-status" role="status">图表进入可见区域后生成。</p></details>`;
+ pre.replaceWith(figure);
+ figure.querySelector('.diagram-viewport').append(pre);
+}
 document.querySelectorAll('details.diagram').forEach(d=>{
  diagramObserver.observe(d);d.addEventListener('toggle',()=>{if(d.open)enqueueDiagram(d)});
  d.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>sizeDiagram(d,b.dataset.zoom)));

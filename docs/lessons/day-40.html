@@ -40,7 +40,7 @@
     .mermaid { background: #fff; color: #18212f; border: 1px solid #d8dee8; }
     footer { margin-top: 32px; color: #52606d; font-size: .9rem; }
     @media (max-width: 640px) { main { padding: 16px 12px 36px; } h1 { font-size: 1.55rem; } summary { align-items: flex-start; } .lesson-body { padding: 2px 14px 18px; } .format-audit ul { grid-template-columns: 1fr; } }
-  </style><style>.answer-panel{margin:22px 0;padding:18px;border:1px solid #9ab8d8;border-left:5px solid #1763a3;border-radius:8px;background:#f2f7fc}.answer-panel h3{margin-top:0}.answer-submit,.answer-view{display:inline-block;padding:10px 14px;margin:4px 8px 4px 0;border-radius:6px;background:#12578f;color:#fff;text-decoration:none}.answer-view{background:#e0ecf6;color:#153e61}.answer-panel a:focus-visible{outline:3px solid #db5a2a;outline-offset:3px}.answer-panel code{overflow-wrap:anywhere}.answer-list{padding:0;list-style:none}.answer-list li{margin:12px 0;padding:16px;background:#fff;border:1px solid #d8dee8;border-radius:6px}body{font-family:system-ui,'Microsoft YaHei',sans-serif;line-height:1.75;color:#18212f;background:#f6f8fb}main{max-width:1180px;margin:auto;padding:24px}a{overflow-wrap:anywhere}</style></head><body><main><nav><a href="../index.html#day-40">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a></nav><article><h1>Day 40 — 显示首帧与黑屏证据闭环</h1>
+  </style><style>.answer-panel{margin:22px 0;padding:18px;border:1px solid #9ab8d8;border-left:5px solid #1763a3;border-radius:8px;background:#f2f7fc}.answer-panel h3{margin-top:0}.answer-submit,.answer-view{display:inline-block;padding:10px 14px;margin:4px 8px 4px 0;border-radius:6px;background:#12578f;color:#fff;text-decoration:none}.answer-view{background:#e0ecf6;color:#153e61}.answer-panel a:focus-visible{outline:3px solid #db5a2a;outline-offset:3px}.answer-panel code{overflow-wrap:anywhere}.answer-list{padding:0;list-style:none}.answer-list li{margin:12px 0;padding:16px;background:#fff;border:1px solid #d8dee8;border-radius:6px}body{font-family:system-ui,'Microsoft YaHei',sans-serif;line-height:1.75;color:#18212f;background:#f6f8fb}main{max-width:1180px;margin:auto;padding:24px}a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="../architecture/course-reading.css?v=20261220"></head><body><main><nav><a href="../index.html#day-40">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a> · <a href="../answers/index.html">答卷中心</a> · <a href="https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/">知识银河 ↗</a></nav><nav class="practice-links" aria-label="关联章节"><a href="../architecture/11.html">第 11 章</a> · <a href="../architecture/14.html">第 14 章</a> · <a href="../architecture/20.html">第 20 章</a> · <a href="../architecture/23.html">第 23 章</a></nav><article><h1>Day 40 — 显示首帧与黑屏证据闭环</h1>
 <p>学习日期：2026-10-06，星期二，Asia/Shanghai；Week 13。能力阶段：第二阶段“系统链路与问题分析”。目标：L3 证据排障，尝试 L4 显示恢复契约设计。总用时约 60 分钟，附录可选。</p>
 <p>本次唤醒跨过北京时间午夜，按真实当天安排尚未发布的 Day 40，不补造 10 月 5 日记录。执行前已完整扫描所有状态的答卷 Issue 和相关评论，无新答卷；本聊天没有新增真实作答。材料安排至本课不代表已经掌握，同日20:00再次运行仍先扫描答卷、再去重。</p>
 <h2>1. 资料、版本与教学边界</h2>
@@ -52,7 +52,7 @@
 <li><a href="https://source.android.com/docs/core/graphics/sync">AOSP Synchronization framework</a>：复核 acquire、release、present fence 的职责，以及物理显示与虚拟显示的语义差异。</li>
 <li><a href="https://docs.kernel.org/gpu/drm-uapi.html">Linux DRM 用户接口</a>：TEST_ONLY 只检查配置；NONBLOCK 返回不等待硬件应用完成，须结合事件与当前驱动语义判断进展。</li>
 </ul>
-<p>**当前没有本车的车型、SoC、硬件阶段、Android/Yocto 构建号、HWC/DRM版本、DTS/图纸或实机日志。**因此下图为候选架构，案例为教学构造；屏幕ID、VMID、GPIO、SerDes型号、接口协议、tick单位和时限均待确认。不能把历史案例中的固定时差、器件或错误码带入本课项目结论。</p>
+<p><strong>当前没有本车的车型、SoC、硬件阶段、Android/Yocto 构建号、HWC/DRM版本、DTS/图纸或实机日志。</strong>因此下图为候选架构，案例为教学构造；屏幕ID、VMID、GPIO、SerDes型号、接口协议、tick单位和时限均待确认。不能把历史案例中的固定时差、器件或错误码带入本课项目结论。</p>
 <p>本次已读取 T12T 优化版全部21项 SKILL.md 并逐项检查适用性；深入使用通用三入口及显示、电源、启动/HMI、跨域消息、TPM首轮分责参考。附录记录覆盖范围，不复制内部案例数据到课程，也不把示意图认作本车已确认连接。</p>
 <h2>2. 一小时主线与回顾</h2>
 <table>
@@ -221,7 +221,7 @@
 </tr>
 </tbody></table>
 <p>截图只覆盖其捕获位置和支持的层，须明确是否包括独立plane、受保护层或外部输入。pattern实验也必须说明注入点、是否改变模式与链路状态、退出后的回退动作；某注入点之后可显示只限定本次路径的能力，不能独立给上游定责。实验以获批台架为前提，本次只设计，不执行设备写入或复位。</p>
-<p>**定位动作：**沿同一对象找最后一个已证实成功交接，再看下一个预期输出是否有充分观测。没采到日志只能写“未观测”；有明确拒绝、超期未signal或错误输出，才可把断点进一步坐实。直接失效、此前触发、加剧因素和后续清理分开写。</p>
+<p><strong>定位动作：</strong>沿同一对象找最后一个已证实成功交接，再看下一个预期输出是否有充分观测。没采到日志只能写“未观测”；有明确拒绝、超期未signal或错误输出，才可把断点进一步坐实。直接失效、此前触发、加剧因素和后续清理分开写。</p>
 <h2>5. 正常与异常时序、恢复合同</h2>
 <p>以下是教学接口，不是厂商API。K代表本轮身份组合；generation与目标版本分开，重建是否更新它们按当前实现确认。</p>
 <pre class="mermaid">sequenceDiagram
@@ -281,7 +281,7 @@
 </tbody></table>
 <p>方案A按证据只重绑目标surface或显示支路，影响小，但需要精准状态与所有权信息。方案B重建较大显示服务范围，可能覆盖更多失态，也可能扰动其他屏并损失首错证据。选择必须基于本次断点、预算与业务约束，不以“一键重启省事”代替恢复设计。</p>
 <h2>6. 完整教学案例：接口成功，主屏仍黑</h2>
-<p>**构造场景：**同一boot的一次已证实STR恢复后，目标物理屏A应显示测试页P。版本、场景、采集点固定，下面是合成证据，不是用户日志或实测结果。G表示显示资源代际，不等于VM代际；E序号表述逻辑关联，不提供可直接相减的跨域时刻。</p>
+<p><strong>构造场景：</strong>同一boot的一次已证实STR恢复后，目标物理屏A应显示测试页P。版本、场景、采集点固定，下面是合成证据，不是用户日志或实测结果。G表示显示资源代际，不等于VM代际；E序号表述逻辑关联，不提供可直接相减的跨域时刻。</p>
 <table>
 <thead>
 <tr>
@@ -338,7 +338,7 @@
 <li><strong>修复候选与权衡</strong>：前端对当前绑定做原子/串行生命周期管理，失效时取消或重建待办；后端保留旧代拒绝；完成监测绑定当前frame与验收。具体锁与重试策略待实现评审，不能仅删除后端校验。</li>
 <li><strong>回归闭环</strong>：验证正常、早到请求、目标变化、提交窗口复位、迟到成功、多屏共享；既检查无黑屏，也检查无误报、无旧buffer错误释放、无超预算假成功。</li>
 </ol>
-<p>**当前结论仅限构造样本：**旧surface被拒是已证实断点，accepted被误记首帧是独立完成语义缺陷；旧引用为何残留仍待定位。显示前端/生命周期Owner牵头r32来源，后端提供拒绝和代际证据，验证Owner核对物理输出；首轮分析Owner不等于最终根因Owner。</p>
+<p><strong>当前结论仅限构造样本：</strong>旧surface被拒是已证实断点，accepted被误记首帧是独立完成语义缺陷；旧引用为何残留仍待定位。显示前端/生命周期Owner牵头r32来源，后端提供拒绝和代际证据，验证Owner核对物理输出；首轮分析Owner不等于最终根因Owner。</p>
 <h2>7. 日志与可执行验证</h2>
 <p>统一记录：文件/成员和行号、原始时间与clockId、换算依据与误差、boot/VM/service/display代际、request、surface、frame、目标屏、内容标识、阶段、deadline、剩余时间、结果、证据类型。没有时间校准时保留各域顺序，不默认16小时时差或MCU tick单位。</p>
 <p>只读入口可用当前版本支持的 SurfaceFlinger/WindowManager dump、Host Weston/DRM状态、PM trace及外部录像；实际命令选项、采集权限和对性能影响先核对。不要在真实车上直接照搬历史手册的service call编号、寄存器写入或复位命令。</p>
@@ -505,4 +505,4 @@
 </tr>
 </tbody></table>
 <p>待补的关键覆盖：车型/SoC/构建与物理连接、当前接口字典、帧及fence原始证据、时间误差和物理输出。待作答评审的范围更新至Day34—40。下一普通专题按最新队列进入故障域与设备状态重建，今天不提前展开。</p>
-</article><section class="answer-panel" data-course="day-40" aria-label="Day 40 - 显示首帧与黑屏证据闭环 答卷提交"><h3>提交本课答卷</h3><p>在 GitHub 登录后填写文字，或把图片、PDF、Word 等文件拖入“答卷正文与附件”框；点击 Submit new issue（提交）才算上传成功。答卷和附件将保存在公开的 GitHub 仓库，请只提交可公开的学习材料。</p><p><a class="answer-submit" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&amp;title=%5B%E7%AD%94%E5%8D%B7%5D%5Bday-40%5D+Day+40+-+%E6%98%BE%E7%A4%BA%E9%A6%96%E5%B8%A7%E4%B8%8E%E9%BB%91%E5%B1%8F%E8%AF%81%E6%8D%AE%E9%97%AD%E7%8E%AF&amp;lesson=day-40&amp;course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23day-40" target="_blank" rel="noopener">上传／提交答卷 ↗</a> <a class="answer-view" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues?q=is%3Aissue+in%3Atitle+%22%5B%E7%AD%94%E5%8D%B7%5D%5Bday-40%5D%22" target="_blank" rel="noopener">查看答卷与批改 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html#day-40">归档与批改状态</a></p><p>课程编号：<code>day-40</code>。补交请在同一答卷下评论，以 <strong>[补交]</strong> 开头，并注明题号；也可编辑原答卷。每天 20:00 先检查并批改新答卷，再安排当天任务。</p></section></main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'strict'});</script></body></html>
+</article><section class="answer-panel" data-course="day-40" aria-label="Day 40 - 显示首帧与黑屏证据闭环 答卷提交"><h3>提交本课答卷</h3><p>在 GitHub 登录后填写文字，或把图片、PDF、Word 等文件拖入“答卷正文与附件”框；点击 Submit new issue（提交）才算上传成功。答卷和附件将保存在公开的 GitHub 仓库，请只提交可公开的学习材料。</p><p><a class="answer-submit" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues/new?template=answer.yml&amp;title=%5B%E7%AD%94%E5%8D%B7%5D%5Bday-40%5D+Day+40+-+%E6%98%BE%E7%A4%BA%E9%A6%96%E5%B8%A7%E4%B8%8E%E9%BB%91%E5%B1%8F%E8%AF%81%E6%8D%AE%E9%97%AD%E7%8E%AF&amp;lesson=day-40&amp;course=https%3A%2F%2Fqiantao18817568425-art.github.io%2FArchitecture_Learning-%2F%23day-40" target="_blank" rel="noopener">上传／提交答卷 ↗</a> <a class="answer-view" href="https://github.com/qiantao18817568425-art/Architecture_Learning-/issues?q=is%3Aissue+in%3Atitle+%22%5B%E7%AD%94%E5%8D%B7%5D%5Bday-40%5D%22" target="_blank" rel="noopener">查看答卷与批改 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/answers/index.html#day-40">归档与批改状态</a></p><p>课程编号：<code>day-40</code>。补交请在同一答卷下评论，以 <strong>[补交]</strong> 开头，并注明题号；也可编辑原答卷。每天 20:00 先检查并批改新答卷，再安排当天任务。</p></section></main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script src="../architecture/library.js?v=20261220-reading"></script></body></html>

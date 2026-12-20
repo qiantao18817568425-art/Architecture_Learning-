@@ -365,65 +365,65 @@
 </tr>
 </tbody></table>
 <h3 id="1561-仪表指示灯不显示">15.6.1 仪表指示灯不显示</h3>
-<p>**最早检查层：**CAN/MCU 源与有效性。业务正向链：源信号 → MCU RTE/SWC → SPI/IPCL → CanService/FDBus → Cluster 状态机 → 合成 → 物理屏。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**原始信号、E2E/Sequence、Topic 时间戳、告警状态、显示帧与物理观察。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>CAN/MCU 源与有效性。业务正向链：源信号 → MCU RTE/SWC → SPI/IPCL → CanService/FDBus → Cluster 状态机 → 合成 → 物理屏。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>原始信号、E2E/Sequence、Topic 时间戳、告警状态、显示帧与物理观察。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1562-黑屏冻屏闪屏">15.6.2 黑屏/冻屏/闪屏</h3>
-<p>**最早检查层：**App draw 与 BufferQueue。业务正向链：App/View → BufferQueue → SurfaceFlinger → HWC → DRM/KMS → 面板/背光。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**frame timeline、queue/acquire/latch、Fence、present、PageFlip 与面板状态。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>App draw 与 BufferQueue。业务正向链：App/View → BufferQueue → SurfaceFlinger → HWC → DRM/KMS → 面板/背光。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>frame timeline、queue/acquire/latch、Fence、present、PageFlip 与面板状态。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1563-相机无画面">15.6.3 相机无画面</h3>
-<p>**最早检查层：**Camera sensor/driver 出帧。业务正向链：Sensor → Camera/ISP → Camera Service → Buffer/Surface → 算法或应用 → 合成 → 屏。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**帧 sequence/timestamp、stream 状态、Buffer 所有权、算法输出和 present。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>Camera sensor/driver 出帧。业务正向链：Sensor → Camera/ISP → Camera Service → Buffer/Surface → 算法或应用 → 合成 → 屏。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>帧 sequence/timestamp、stream 状态、Buffer 所有权、算法输出和 present。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1564-无声单向无声">15.6.4 无声/单向无声</h3>
-<p>**最早检查层：**音源数据与 route。业务正向链：AudioTrack/AudioRecord → AudioFlinger → HAL/ALSA → DSP/Codec → 功放 → 扬声器/麦克风。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**focus、track、PCM、XRUN、route、mute、功放保护和声学观察。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>音源数据与 route。业务正向链：AudioTrack/AudioRecord → AudioFlinger → HAL/ALSA → DSP/Codec → 功放 → 扬声器/麦克风。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>focus、track、PCM、XRUN、route、mute、功放保护和声学观察。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1565-网络不可用">15.6.5 网络不可用</h3>
-<p>**最早检查层：**SIM/注册/PDP 分层。业务正向链：SIM → PLMN 注册 → APN/PDP → IP/路由/DNS → Socket → 业务服务器。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**卡状态、注册域、承载、地址路由、传输握手和业务响应。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>SIM/注册/PDP 分层。业务正向链：SIM → PLMN 注册 → APN/PDP → IP/路由/DNS → Socket → 业务服务器。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>卡状态、注册域、承载、地址路由、传输握手和业务响应。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1566-远控失败">15.6.6 远控失败</h3>
-<p>**最早检查层：**TSP 请求身份与鉴权。业务正向链：TSP → Data Call → TBox 业务 → 跨域服务 → MCU/ECU → 执行回读 → TSP。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**鉴权结果、Request ID、跨域序号、ECU 应答、权威状态回读。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>TSP 请求身份与鉴权。业务正向链：TSP → Data Call → TBox 业务 → 跨域服务 → MCU/ECU → 执行回读 → TSP。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>鉴权结果、Request ID、跨域序号、ECU 应答、权威状态回读。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1567-内部通信超时">15.6.7 内部通信超时</h3>
-<p>**最早检查层：**Client 请求发送之前。业务正向链：Client → serialize → channel → transport → decode → router → Service → callback。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**Request ID、队列、发送/接收计数、反序列化、路由、服务执行与 late response。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>Client 请求发送之前。业务正向链：Client → serialize → channel → transport → decode → router → Service → callback。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>Request ID、队列、发送/接收计数、反序列化、路由、服务执行与 late response。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1568-surfacebuffer-泄漏">15.6.8 Surface/Buffer 泄漏</h3>
-<p>**最早检查层：**资源创建与首个未释放点。业务正向链：Window/Surface 创建 → Buffer 分配 → producer queue → consumer acquire → release → destroy。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**对象引用、BufferQueue 状态、GraphicBuffer/Gralloc、Fence、Layer 与远端持有者。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>资源创建与首个未释放点。业务正向链：Window/Surface 创建 → Buffer 分配 → producer queue → consumer acquire → release → destroy。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>对象引用、BufferQueue 状态、GraphicBuffer/Gralloc、Fence、Layer 与远端持有者。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="1569-休眠失败">15.6.9 休眠失败</h3>
-<p>**最早检查层：**ACC/STR 与 WakeLock。业务正向链：车辆电源触发 → Power policy → 客户端 prepare → suspend ACK → driver suspend → 硬件低功耗。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**wakeup source、WakeLock 引用、阻塞任务、ACK、driver suspend 和硬件状态。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>ACC/STR 与 WakeLock。业务正向链：车辆电源触发 → Power policy → 客户端 prepare → suspend ACK → driver suspend → 硬件低功耗。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>wakeup source、WakeLock 引用、阻塞任务、ACK、driver suspend 和硬件状态。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="15610-唤醒后状态不恢复">15.6.10 唤醒后状态不恢复</h3>
-<p>**最早检查层：**新 Generation 建立。业务正向链：wakeup source → kernel Resume → service restart/resume → 新 Handle → re-register → GET → UI/业务恢复。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**Resume 时间线、MainPID、Service UP/DOWN、句柄、订阅、初始快照和状态变化。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>新 Generation 建立。业务正向链：wakeup source → kernel Resume → service restart/resume → 新 Handle → re-register → GET → UI/业务恢复。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>Resume 时间线、MainPID、Service UP/DOWN、句柄、订阅、初始快照和状态变化。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="15611-服务反复重启">15.6.11 服务反复重启</h3>
-<p>**最早检查层：**首次退出前的直接故障。业务正向链：触发 → 进程异常 → supervisor 检测 → restart → 依赖恢复 → 业务重建。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**退出码、崩溃/资源证据、监督者动作、Generation、Ready 与业务恢复。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>首次退出前的直接故障。业务正向链：触发 → 进程异常 → supervisor 检测 → restart → 依赖恢复 → 业务重建。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>退出码、崩溃/资源证据、监督者动作、Generation、Ready 与业务恢复。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <h3 id="15612-ota-回滚">15.6.12 OTA 回滚</h3>
-<p>**最早检查层：**包验证与 Slot 写入。业务正向链：下载 → 签名校验 → 写非活动 Slot → 切换 → 启动 → health ACK → 提交或回滚。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
-<p>**采集证据：**包哈希/签名、写入结果、BootCtrl 状态、启动日志、health ACK 和回滚原因。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
-<p>**异常分叉：**源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
-<p>**恢复与关闭：**修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
+<p><strong>最早检查层：</strong>包验证与 Slot 写入。业务正向链：下载 → 签名校验 → 写非活动 Slot → 切换 → 启动 → health ACK → 提交或回滚。本剧本先确认触发是否真实、是否属于当前 Generation，再沿链检查每一跳的输入、处理和输出；只有下游明确收到且应用，才继续进入下一层。</p>
+<p><strong>采集证据：</strong>包哈希/签名、写入结果、BootCtrl 状态、启动日志、health ACK 和回滚原因。所有记录统一带单调时间、原时间域、Sequence/Request ID/Session 和 source age；无法贯通时保留时间窗口与业务键，禁止用“日志时间接近”直接宣布因果。</p>
+<p><strong>异常分叉：</strong>源无输出时回到源所有者；源有输出但下一层无输入时检查序列化、channel、transport 和跨域边界；输入存在但无输出时检查模块状态机、资源、线程和依赖；最终软件状态正确但用户结果错误时继续检查硬件、物理介质或云端。缓存 last-good 必须用 first-stale 与后续状态变化识别。</p>
+<p><strong>恢复与关闭：</strong>修复或重启后创建新 Generation，重新查询权威状态，触发至少一次新的变化，确认旧 Session 回调被拒绝、资源计数回落、最终结果可观察。restart 不是根因证据；若只在重启后恢复，结论只能是“恢复动作有效”，仍需首个异常前证据定位直接故障。</p>
 <figure class="mermaid-figure" id="original-15-figure-7"><figcaption>统一诊断手册 · 图 7 · Mermaid</figcaption><details  class="diagram" open data-panel="original-15-figure-7"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/original-15-figure-7.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="统一诊断手册 · 图 7，可使用方向键滚动"><pre class="mermaid">flowchart LR
   X[&quot;现象复现&quot;] --&gt; C[&quot;最小证据集&quot;] --&gt; B[&quot;定位最早断点&quot;] --&gt; H[&quot;提出可证伪假设&quot;] --&gt; P[&quot;补取相邻两层证据&quot;] --&gt; F[&quot;确认直接故障&quot;] --&gt; R[&quot;恢复与回归&quot;]</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart LR
   X[&quot;现象复现&quot;] --&gt; C[&quot;最小证据集&quot;] --&gt; B[&quot;定位最早断点&quot;] --&gt; H[&quot;提出可证伪假设&quot;] --&gt; P[&quot;补取相邻两层证据&quot;] --&gt; F[&quot;确认直接故障&quot;] --&gt; R[&quot;恢复与回归&quot;]</code></pre></details></details></figure><h2 id="157-责任域矩阵">15.7 责任域矩阵</h2>

@@ -237,35 +237,31 @@
 <li>标准机制：Client/Service 生命周期、异步回调、状态查询、Generation 隔离、资源所有权和分层诊断用于解释常见实现，不自动成为项目私有实现事实。</li>
 <li>待确认：确切进程、线程、API 到服务绑定、私有超时/重试、缓存大小、网络参数、硬件通道与责任人，需结合目标软件版本及现场证据。</li>
 </ul>
-<h2 id="业务流程-flow-38">业务流程 FLOW-38</h2>
+<h2 id="业务流程-flow-38">业务流程 FLOW-38</h2><nav class="related" aria-label="STR 练习"><a href="../lessons/day-59.html">Day 59 · 黑屏取证</a> · <a href="../lessons/week-18-sunday.html">Week 18 · 综合复盘</a> · <a href="https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/#chain:str-display-recovery">银河关系与证据</a></nav>
 <h3 id="accstrsuspendresume">ACC、STR、Suspend、Resume</h3>
 <h3 id="触发目标与边界-1">触发、目标与边界</h3>
-<p>触发条件：ACC 状态变化或 STR 条件满足。目标是从“请求或事件产生”一直追踪到最终业务消费、反馈回读和资源释放，而不是在某个 API 返回、进程启动或链路 up 时提前宣布成功。ACC/STR 触发后先冻结新业务、等待 suspend ACK，再进入 Suspend；Resume 后重建句柄、订阅和初始快照，旧 callback 必须隔离。</p>
+<p>触发条件：ACC 状态变化或 STR 条件满足。目标是从“请求或事件产生”一直追踪到最终业务消费、反馈回读和资源释放，而不是在某个 API 返回、进程启动或链路 up 时提前宣布成功。先确认车型、SoC、软件版本与实际部署。下图是带 Yocto SOS Host 的协同示例。单系统 AAOS 可从 VHAL 与车载电源管理服务查起。MT8676 与 MT8668 的 VM 拓扑、TBox 独立 Guest 或融合服务、唤醒源、时限和复位范围均待本车核对，不能由芯片名推定。</p>
 <p>[置信度：mixed] 证据直接确认的模块、接口、配置、图片序列或局部箭头，与标准机制推导的会话、异常恢复和观察方法严格分开。本卡不声明未见于证据的 MT8676 私有超时、重试次数、线程、属性、端口或 ID；具体部署与数值合同需要运行时配置、日志和抓包补证。</p>
 <h3 id="正常链-1">正常链</h3>
-<figure class="mermaid-figure" id="chinese-14-figure-3"><figcaption>系统生命周期业务流程 · 图 3 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-14-figure-3"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-14-figure-3.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="系统生命周期业务流程 · 图 3，可使用方向键滚动"><pre class="mermaid">flowchart LR
-  N0[&quot;ACC/STR 信号&quot;]
-  N1[&quot;MCU 电源状态机&quot;]
-  N0 --&gt; N1
-  N2[&quot;Hypervisor/VM Lifecycle&quot;]
-  N1 --&gt; N2
-  N3[&quot;PowerManager/fb_powerMgr&quot;]
-  N2 --&gt; N3
-  N4[&quot;Suspend/Resume&quot;]
-  N3 --&gt; N4
-  N5[&quot;业务状态恢复&quot;]
-  N4 --&gt; N5</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart LR
-  N0[&quot;ACC/STR 信号&quot;]
-  N1[&quot;MCU 电源状态机&quot;]
-  N0 --&gt; N1
-  N2[&quot;Hypervisor/VM Lifecycle&quot;]
-  N1 --&gt; N2
-  N3[&quot;PowerManager/fb_powerMgr&quot;]
-  N2 --&gt; N3
-  N4[&quot;Suspend/Resume&quot;]
-  N3 --&gt; N4
-  N5[&quot;业务状态恢复&quot;]
-  N4 --&gt; N5</code></pre></details></details></figure><p>正常链按当前 Generation 顺序推进：ACC/STR 信号&gt;MCU 电源状态机&gt;Hypervisor/VM Lifecycle&gt;PowerManager/fb_powerMgr&gt;Suspend/Resume&gt;业务状态恢复。每一跳都要保留输入时间、序号或请求身份，并在下游形成可归因的输出；“上游有日志”只能证明上游执行，不能替代下游接收、应用和最终业务结果。</p>
+<figure class="mermaid-figure" id="chinese-14-figure-3"><figcaption>系统生命周期业务流程 · 图 3 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-14-figure-3"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-14-figure-3.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="系统生命周期业务流程 · 图 3，可使用方向键滚动"><pre class="mermaid">flowchart TD
+  A[&quot;整车条件与 MCU 电源请求&quot;] --&gt; H[&quot;Yocto SOS Host 电源服务协调&quot;]
+  H --&gt; G[&quot;经虚拟化接口协调 Android Guest&quot;]
+  H --&gt; T[&quot;按部署协调 TBox 服务或 Guest&quot;]
+  G --&gt; C{&quot;本轮各域满足进入条件？&quot;}
+  T --&gt; C
+  C -- 是 --&gt; K[&quot;Host 内核挂起设备，平台进入目标低功耗态&quot;]
+  C -- 否 --&gt; B[&quot;核对阻塞或取消记录&quot;]
+  K --&gt; W[&quot;核对驻留、唤醒源和恢复时序&quot;]
+  W --&gt; R[&quot;按依赖恢复服务与显示，验证业务输出&quot;]</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart TD
+  A[&quot;整车条件与 MCU 电源请求&quot;] --&gt; H[&quot;Yocto SOS Host 电源服务协调&quot;]
+  H --&gt; G[&quot;经虚拟化接口协调 Android Guest&quot;]
+  H --&gt; T[&quot;按部署协调 TBox 服务或 Guest&quot;]
+  G --&gt; C{&quot;本轮各域满足进入条件？&quot;}
+  T --&gt; C
+  C -- 是 --&gt; K[&quot;Host 内核挂起设备，平台进入目标低功耗态&quot;]
+  C -- 否 --&gt; B[&quot;核对阻塞或取消记录&quot;]
+  K --&gt; W[&quot;核对驻留、唤醒源和恢复时序&quot;]
+  W --&gt; R[&quot;按依赖恢复服务与显示，验证业务输出&quot;]</code></pre></details></details></figure><p>示例中 Hypervisor 参与 VM 协同，<code>fb_powerMgr</code> 只描述 TBox / UMDP 支路。每轮分别记录请求、各域确认和实际驻留。Guest 的 s2idle 或屏幕熄灭都不足以证明整机已进入 STR。参见 <a href="https://docs.kernel.org/admin-guide/pm/sleep-states.html">Linux 睡眠状态</a>。</p>
 <h3 id="分层子链与方向-1">分层子链与方向</h3>
 <p><strong>资料核对后的架构解释（2026-09-20）</strong></p>
 <p>MTK STR文档为原流程提供总体门控：Host发起，Guest完成相应阶段之后Host再进入深度休眠。此处的“完成”应由各域状态与设备动作确认，不能用Android息屏替代。唤醒后重验当前连接、时间映射、订阅/属性和新buffer；GPIO号与电源客户端配置按板级/BSP核实，平台参考图只作对应版本示例。<a href="source-SRC0035.html#page-4">S265 · MT8676_Hypervisor_Suspend_Resume_Common_Flow.pdf · PDF第4-6页</a> <a href="source-SRC0036.html#page-4">S037 · MT8668_Hypervisor_Suspend_Resume_User_Manual_CN_V1.0.pdf · PDF第4-10页</a> <a href="source-SRC0016.html#page-1">U002 · 3OS time synchronization.pdf · PDF第1-2页</a></p>
@@ -321,7 +317,7 @@
 <td>callback 到达 ≠ 状态属于当前会话</td>
 </tr>
 </tbody></table>
-<p>系统生命周期采用 Generation 隔离。dependency available ≠ service started ≠ service Ready ≠ business state restored：依赖可见、进程启动、服务可调用、句柄/订阅重建、初始快照刷新和 HMI/控制状态恢复必须分别证明。任何 restart、Resume、slot 切换或 VM recreate 都产生新 Generation，旧 callback、旧共享内存事件和旧缓存不能覆盖新代状态。</p>
+<p>系统生命周期采用 Generation 隔离。dependency available ≠ service started ≠ service Ready ≠ business state restored：依赖可见、进程启动、服务可调用、句柄/订阅重建、初始快照刷新和 HMI/控制状态恢复必须分别证明。Resume 可能保留原 VM，须核对 boot、VM 与服务各自是否换代，旧 callback、旧共享内存事件和旧缓存不能覆盖新代状态。</p>
 <h3 id="会话与资源生命周期-1">会话与资源生命周期</h3>
 <table>
 <thead>
@@ -336,8 +332,8 @@
 </thead>
 <tbody><tr>
 <td>业务 Generation</td>
-<td>ACC/STR 信号</td>
-<td>PowerManager/fb_powerMgr</td>
+<td>业务状态机</td>
+<td>对应服务与调用方</td>
 <td>业务状态恢复</td>
 <td>新触发取代或业务退出</td>
 <td>新旧事件混用</td>
@@ -346,7 +342,7 @@
 <td>Client/Service Session</td>
 <td>请求方</td>
 <td>SDK、IPC 或服务端</td>
-<td>PowerManager/fb_powerMgr</td>
+<td>对应业务服务</td>
 <td>deinit、服务死亡或重建</td>
 <td>旧 Handle 与旧回调</td>
 </tr>
@@ -377,37 +373,29 @@
 </tbody></table>
 <p>资源审计必须同时记录创建、转移、消费与释放。异常退出时先阻止新请求，再取消回调/订阅、停止数据面、释放底层资源，最后销毁 Client；恢复时按相反依赖方向创建新一代资源。只清理 Java/C++ 对象而不释放远端会话、Modem 承载、文件句柄、WakeLock、虚拟设备或驱动资源，会留下“表面恢复、后台仍占用”的隐患。</p>
 <h3 id="反馈闭环-1">反馈闭环</h3>
-<p>库存定义的反馈是：MCU/VM/Power 服务完成 suspend ACK，Resume 后 generation 更新且关键状态重订阅。反馈闭环至少包含请求身份、服务端处理结果、最终消费者状态和一次权威查询/回读。若只有单向 event，则以事件 sequence、source age 和后续 GET/查询共同证明；若存在物理或云端执行，则还需该端可观察结果。恢复后验证不能只看错误消失，而要确认新请求成功、旧请求不再影响、资源计数稳定且状态能再次变化。</p>
+<p>库存定义的反馈是：按本车协议核对各域 ACK，Resume 后核对代际并按需重新订阅。反馈闭环至少包含请求身份、服务端处理结果、最终消费者状态和一次权威查询/回读。若只有单向 event，则以事件 sequence、source age 和后续 GET/查询共同证明；若存在物理或云端执行，则还需该端可观察结果。恢复后验证不能只看错误消失，而要确认新请求成功、旧请求不再影响、资源计数稳定且状态能再次变化。</p>
 <h3 id="异常分支-1">异常分支</h3>
 <figure class="mermaid-figure" id="chinese-14-figure-4"><figcaption>系统生命周期业务流程 · 图 4 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-14-figure-4"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-14-figure-4.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="系统生命周期业务流程 · 图 4，可使用方向键滚动"><pre class="mermaid">flowchart TD
-  T[&quot;业务触发&quot;] --&gt; S{&quot;源数据新鲜且属于当前 Generation?&quot;}
-  S -- 否 --&gt; F0[&quot;ACC debounce 错误&quot;]
-  S -- 是 --&gt; C{&quot;Client/Service 会话 Ready?&quot;}
-  C -- 否 --&gt; F1[&quot;WakeLock 阻塞&quot;]
-  C -- 是 --&gt; D{&quot;数据、命令或资源持续推进?&quot;}
-  D -- 否 --&gt; F2[&quot;VM suspend 超时&quot;]
-  D -- 是 --&gt; B{&quot;业务反馈与最终状态一致?&quot;}
-  B -- 否 --&gt; F3[&quot;Resume 后旧 callback/资源未重绑&quot;]
-  F0 --&gt; R[&quot;新 Generation/Session 恢复&quot;]
-  F1 --&gt; R
-  F2 --&gt; R
-  F3 --&gt; R
-  R --&gt; V[&quot;重新查询、回读并验证资源释放&quot;]</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart TD
-  T[&quot;业务触发&quot;] --&gt; S{&quot;源数据新鲜且属于当前 Generation?&quot;}
-  S -- 否 --&gt; F0[&quot;ACC debounce 错误&quot;]
-  S -- 是 --&gt; C{&quot;Client/Service 会话 Ready?&quot;}
-  C -- 否 --&gt; F1[&quot;WakeLock 阻塞&quot;]
-  C -- 是 --&gt; D{&quot;数据、命令或资源持续推进?&quot;}
-  D -- 否 --&gt; F2[&quot;VM suspend 超时&quot;]
-  D -- 是 --&gt; B{&quot;业务反馈与最终状态一致?&quot;}
-  B -- 否 --&gt; F3[&quot;Resume 后旧 callback/资源未重绑&quot;]
-  F0 --&gt; R[&quot;新 Generation/Session 恢复&quot;]
-  F1 --&gt; R
-  F2 --&gt; R
-  F3 --&gt; R
-  R --&gt; V[&quot;重新查询、回读并验证资源释放&quot;]</code></pre></details></details></figure><p>主要故障候选为：ACC debounce 错误；WakeLock 阻塞；VM suspend 超时；Resume 后旧 callback/资源未重绑。诊断从最早断点开始：先找最后一个仍属于当前 Generation 的正确输入，再找第一个缺失、陈旧、重复或无法关联的输出。异常传播可能使下游报 timeout、not ready、无数据或 UI 不更新，但这些检测点不是自动的初始原因。restart、重连或重试成功只证明恢复路径有效，不能单独证明最初故障位于被重启模块。</p>
+  A[&quot;对齐同一次 suspend attempt 与 boot / VM 代际&quot;] --&gt; S{&quot;有低功耗驻留证据吗？&quot;}
+  S -- 未知 --&gt; U[&quot;补采进入、退出与功耗记录&quot;]
+  S -- 确认未进入 --&gt; B[&quot;B 进入受阻或中止，核对持锁、设备回调和取消原因&quot;]
+  S -- 已进入 --&gt; W[&quot;W 核对退出记录和本轮唤醒源&quot;]
+  A --&gt; F[&quot;F 单独核对 Framework 主动唤醒请求、调用方与时点&quot;]
+  W --&gt; R{&quot;恢复后目标屏可见吗？&quot;}
+  R -- 否 --&gt; D[&quot;检查显示策略、首帧、合成提交与背光面板&quot;]
+  R -- 是 --&gt; V[&quot;验证交互与下一轮休眠&quot;]</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>flowchart TD
+  A[&quot;对齐同一次 suspend attempt 与 boot / VM 代际&quot;] --&gt; S{&quot;有低功耗驻留证据吗？&quot;}
+  S -- 未知 --&gt; U[&quot;补采进入、退出与功耗记录&quot;]
+  S -- 确认未进入 --&gt; B[&quot;B 进入受阻或中止，核对持锁、设备回调和取消原因&quot;]
+  S -- 已进入 --&gt; W[&quot;W 核对退出记录和本轮唤醒源&quot;]
+  A --&gt; F[&quot;F 单独核对 Framework 主动唤醒请求、调用方与时点&quot;]
+  W --&gt; R{&quot;恢复后目标屏可见吗？&quot;}
+  R -- 否 --&gt; D[&quot;检查显示策略、首帧、合成提交与背光面板&quot;]
+  R -- 是 --&gt; V[&quot;验证交互与下一轮休眠&quot;]</code></pre></details></details></figure><p>F、B、W 是排查标签。主动请求可能落在 Suspend Transition 过渡窗口内，与中止并存。单条 wakeUp 或 running 无法证明睡过。缺少退出证据时也要核对复位与冷启动。</p>
+<p><strong>STR 唤醒后黑屏</strong> 先确认目标屏应当点亮，再核对遮罩、当前代际首帧、合成提交和面板输出。沿同一帧找最早缺口。完成 resume 只证明恢复流程到达相应阶段。</p>
+<p>主要故障候选为：ACC debounce 错误；WakeLock 阻塞；VM suspend 超时；Resume 后旧 callback/资源未重绑。诊断从最早断点开始：先找最后一个仍属于当前 Generation 的正确输入，再找第一个缺失、陈旧、重复或无法关联的输出。异常传播可能使下游报 timeout、not ready、无数据或 UI 不更新，但这些检测点不是自动的初始原因。restart、重连或重试成功只证明恢复路径有效，不能单独证明最初故障位于被重启模块。</p>
 <h3 id="日志与诊断-1">日志与诊断</h3>
-<p>库存建议日志：MCU power state；systemd suspend；dumpsys power；fb_powerMgr journal；VM generation。</p>
+<p>库存建议日志：MCU power state；systemd suspend；dumpsys power；TBox 支路适用时查 fb_powerMgr journal；VM generation。</p>
 <table>
 <thead>
 <tr>
@@ -426,18 +414,18 @@
 <td>源数据/触发所有者</td>
 </tr>
 <tr>
-<td>Client/API</td>
-<td>初始化、Handle、请求 ID 与回调注册属于当前会话</td>
-<td>WakeLock 阻塞</td>
-<td>API accepted 不证明服务和硬件完成</td>
-<td>App/SDK Client</td>
+<td>进入条件</td>
+<td>本轮准备完成且允许挂起</td>
+<td>核对持锁方和阻塞时段</td>
+<td>仅见持锁不证明阻塞</td>
+<td>电源策略与持锁方</td>
 </tr>
 <tr>
-<td>服务与承载</td>
-<td>服务端收到请求，数据/命令/序号持续推进</td>
-<td>VM suspend 超时</td>
-<td>服务日志不证明传输另一端已应用</td>
-<td>Service/Platform Adapter</td>
+<td>虚拟化协同</td>
+<td>Guest 响应与 Host 接收匹配</td>
+<td>本版时限内未确认</td>
+<td>超时不确定责任方</td>
+<td>Host 与 Guest</td>
 </tr>
 <tr>
 <td>业务消费</td>
@@ -460,7 +448,7 @@
 <li>升级材料：保留触发前后日志、进程/服务状态、当前句柄与订阅、抓包或驱动状态、资源计数、时间换算依据，以及可复现步骤。没有跨层关联信息时，不越级指定单一责任模块。</li>
 </ul>
 <h3 id="责任域-1">责任域</h3>
-<p>初始协同责任域：MCU 电源域、Hypervisor/VM Lifecycle、Android/UMDP Power。源所有者证明输入是否产生；Client/SDK 团队证明调用和回调身份；Service/Platform Adapter 团队证明处理与下游调用；传输、驱动、Hypervisor、Modem 或硬件团队证明承载推进；最终消费者证明业务应用和反馈。责任切分依据“最早断点”，不是依据最后一个报警模块。</p>
+<p>初始协同责任域：MCU 电源域、Host 电源服务、Hypervisor/VM Lifecycle、Android/UMDP Power。源所有者证明输入是否产生；Client/SDK 团队证明调用和回调身份；Service/Platform Adapter 团队证明处理与下游调用；传输、驱动、Hypervisor、Modem 或硬件团队证明承载推进；最终消费者证明业务应用和反馈。责任切分依据“最早断点”，不是依据最后一个报警模块。</p>
 <h3 id="证据与置信度-1">证据与置信度</h3>
 <ul>
 <li>直接证据：<code>original-diagram-01, original-diagram-02, umdp-files-fb-powermgr-service</code> 支撑库存中列出的流程名称、相关资料、局部模块或配置。</li>

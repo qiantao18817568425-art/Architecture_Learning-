@@ -1,4 +1,5 @@
-import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
+import {cjkStrong,galaxyLink,practiceLinks} from './reading.mjs';
+import {copyFileSync,readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {Marked} from 'marked';
@@ -10,6 +11,7 @@ const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;'
 export const articles = html => html.replace(/\r/g, '').match(/<article>[\s\S]*?<\/article>/g) || [];
 
 export function buildCourses() {
+  const {days} = JSON.parse(readFileSync(resolve(root, 'content/architecture.json'), 'utf8'));
   const progress = JSON.parse(readFileSync(resolve(root, 'content/learning-progress.json'), 'utf8'));
   let archive = readFileSync(resolve(root, 'content/course-archive.html'), 'utf8').replace(/\r/g, '');
   const legacyArticles = articles(archive);
@@ -37,8 +39,8 @@ export function buildCourses() {
       token.href = token.href.replace(/^(?:\.\.\/lessons\/|\.\/)?(day-\d+|week-[a-z0-9-]+)\.(?:md|html)(?=[?#]|$)/,
         (_, id) => prefix + id + '.html');
     }});
-    const body = renderLesson('');
-    const archiveBody = renderLesson('lessons/');
+    const body = cjkStrong(renderLesson(''));
+    const archiveBody = cjkStrong(renderLesson('lessons/'));
     const state = lesson.status === 'scheduled' ? `预备材料 · 计划 ${lesson.scheduledFor}` : '待作答';
     return {lesson, body, block: `<details class="lesson" id="${lesson.id}" data-date="${esc(lesson.date)}"><summary><span class="lesson-title">${esc(lesson.title)}</span><span class="lesson-meta">全文 · ${esc(state)}</span></summary><div class="lesson-body"><p class="archive-note">${esc(lesson.date)} · <a href="lessons/${lesson.id}.html">独立阅读本课</a> · 材料发布不代表已经掌握。</p><article>${archiveBody}</article></div></details>`};
   });
@@ -49,7 +51,7 @@ export function buildCourses() {
   archive = archive.replace(/<details class="lesson"([^>]*)>([\s\S]*?)<\/summary>/g, (full, attrs, summary) => {
     const day = summary.match(/lesson-title">Day (\d+)/);
     const id = day ? `day-${day[1]}` : (attrs.match(/\bid="([^"]+)"/)?.[1] || `week-entry-${++week}`);
-    return `<details class="lesson"${attrs.replace(/\s+id="[^"]*"/g, '')} id="${id}">${summary}</summary>`;
+    return `<details class="lesson"${attrs.replace(/\s+id="[^"]*"/g, '')} id="${id}">${summary}</summary>${practiceLinks(id,"",days)}`;
   });
   const count = articles(archive).length;
   const maxDay = Math.max(...[...archive.matchAll(/lesson-title">Day (\d+)/g)].map(m => Number(m[1])));
@@ -61,6 +63,10 @@ export function buildCourses() {
   const latest = (progress.currentUnitId ? rendered.find(x => x.lesson.id === progress.currentUnitId) : rendered.at(-1))?.lesson;
   if (progress.currentUnitId && !latest) throw new Error('Current learning unit missing');
   if (latest) archive = archive.replace('<section class="guide">', `<section class="guide"><h2>当前学习任务</h2><p><a href="lessons/${latest.id}.html">${esc(latest.title)}</a> · ${esc(latest.scheduledFor || latest.date)} · 下一任务：${esc(progress.nextUnit.title)}</p><p>每日北京时间 20:00 准备任务；周一至周四新课，周五总结，周六巩固，周日综合复盘。已正式安排至 Day ${progress.lastAssignedDay ?? maxDay}；预备材料、作答评审与发布进度分开记录。</p></section>\n<section class="guide">`);
+  archive = archive.replace('<header>', `<header><nav>${galaxyLink} · <a href="answers/index.html">答卷中心</a></nav>`)
+    .replace('，并收录 Week 10 周五反思', ` · ${esc(latest.title)}`)
+    .replace(/<script>\s*mermaid.initialize\([\s\S]*?<\/script>/, '<script src="architecture/library.js?v=20261220-reading"></script>')
+    .replace('</head>', '<link rel="stylesheet" href="architecture/course-reading.css?v=20261220"></head>');
   const reveal = `<script id="course-navigation">function revealCourse(){const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&e.matches('details.lesson')){e.open=true;e.scrollIntoView({block:'start'});}}addEventListener('hashchange',revealCourse);revealCourse();</script>`;
   archive = archive.replace(/<script id="course-navigation">[\s\S]*?<\/script>/g, '').replace('</body>', reveal + '\n</body>');
   if (!legacyArticles.every((article, i) => articles(archive)[i] === article)) throw new Error('Existing course text was changed');
@@ -69,13 +75,14 @@ export function buildCourses() {
   archive=addSubmissionPanels(archive,units).replace('</head>',answerStyles+'</head>');
   mkdirSync(resolve(root,'docs/answers'),{recursive:true});
   writeFileSync(resolve(root,'content/course-units.json'),JSON.stringify(units,null,2)+'\n');
-  writeFileSync(resolve(root,'docs/answers/index.html'),answerDashboard(units,submissions));
+  writeFileSync(resolve(root,'docs/answers/index.html'),answerDashboard(units,submissions).replace('</a><h1>', `</a> · <a href="../architecture/index.html">架构实践</a> · ${galaxyLink}<h1>`));
   mkdirSync(resolve(root, 'docs/lessons'), {recursive: true});
   writeFileSync(resolve(root, 'docs/index.html'), archive);
   const styles = archive.match(/<style>[\s\S]*?<\/style>/)?.[0] || '';
   for (const {lesson, body} of rendered) {
-    writeFileSync(resolve(root, `docs/lessons/${lesson.id}.html`), `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(lesson.title)}</title>${styles}${answerStyles}</head><body><main><nav><a href="../index.html#${lesson.id}">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a></nav><article>${body}</article>${submissionPanel(units.find(x=>x.id===lesson.id))}</main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'strict'});</script></body></html>`);
+    writeFileSync(resolve(root, `docs/lessons/${lesson.id}.html`), `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(lesson.title)}</title>${styles}${answerStyles}<link rel="stylesheet" href="../architecture/course-reading.css?v=20261220"></head><body><main><nav><a href="../index.html#${lesson.id}">课程档案</a> · <a href="../architecture/index.html">项目架构实践</a> · <a href="../answers/index.html">答卷中心</a> · ${galaxyLink}</nav>${practiceLinks(lesson.id,"../",days)}<article>${body}</article>${submissionPanel(units.find(x=>x.id===lesson.id))}</main><script src="../architecture/vendor/mermaid-10.9.5.min.js"></script><script src="../architecture/library.js?v=20261220-reading"></script></body></html>`);
   }
+  for(const file of ['library.js','course-reading.css']) copyFileSync(resolve(root,'scripts',file),resolve(root,'docs/architecture',file));
   const buildInfo = resolve(root, 'docs/architecture/build-info.json');
   if (existsSync(buildInfo)) {
     const info = JSON.parse(readFileSync(buildInfo, 'utf8'));

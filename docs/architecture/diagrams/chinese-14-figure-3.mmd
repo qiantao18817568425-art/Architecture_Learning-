@@ -1,12 +1,10 @@
-flowchart LR
-  N0["ACC/STR 信号"]
-  N1["MCU 电源状态机"]
-  N0 --> N1
-  N2["Hypervisor/VM Lifecycle"]
-  N1 --> N2
-  N3["PowerManager/fb_powerMgr"]
-  N2 --> N3
-  N4["Suspend/Resume"]
-  N3 --> N4
-  N5["业务状态恢复"]
-  N4 --> N5
+flowchart TD
+  A["整车条件与 MCU 电源请求"] --> H["Yocto SOS Host 电源服务协调"]
+  H --> G["经虚拟化接口协调 Android Guest"]
+  H --> T["按部署协调 TBox 服务或 Guest"]
+  G --> C{"本轮各域满足进入条件？"}
+  T --> C
+  C -- 是 --> K["Host 内核挂起设备，平台进入目标低功耗态"]
+  C -- 否 --> B["核对阻塞或取消记录"]
+  K --> W["核对驻留、唤醒源和恢复时序"]
+  W --> R["按依赖恢复服务与显示，验证业务输出"]
