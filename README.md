@@ -37,9 +37,9 @@
 
 - **每天专题（Day）**：按专题阅读课程正文、参考文章与视频，完成对应任务和练习。
 - **每周专题与复盘（Week）**：回顾当周主题，梳理知识关联、问题和学习总结。
-- **当前归档（2026-10-08）**：Day 1—41 材料与20条周复盘，共61条档案。今日周四安排 [Day 41：Hypervisor / VM Reset I——故障域与设备状态重建](https://qiantao18817568425-art.github.io/Architecture_Learning-/lessons/day-41.html)。远端没有10月7日课程，按实际进度顺延，不补造昨日记录；完整答卷扫描无新增。
+- **学习进度与历史归档**：课程发布和评审状态以[学习进度台账](content/learning-progress.json)为准。可从 [Day 59：STR 后黑屏根因分析](https://qiantao18817568425-art.github.io/Architecture_Learning-/lessons/day-59.html) 或 [Week 18 综合复盘](https://qiantao18817568425-art.github.io/Architecture_Learning-/lessons/week-18-sunday.html)进入近期内容；[Day 41：Hypervisor / VM Reset I](https://qiantao18817568425-art.github.io/Architecture_Learning-/lessons/day-41.html)仍可回看。
 
-每天北京时间 20:00 按学习台账继续准备课程、复盘和 GitHub 同步，直至结业。目标、每日节奏、作答评审和结业门槛见 [学习总控](LEARNING_CONTROL.md)。材料已发布不等于学习者已经掌握；Day 34—41 待作答评审。星期优先：周一至周四推进新课，周五反思总结，周六巩固与综合题，周日综合复盘和方案整合；周五至周日不推进普通 Day。
+每天北京时间 20:00 按学习台账继续准备课程、复盘和 GitHub 同步，直至结业。目标、每日节奏、作答评审和结业门槛见 [学习总控](LEARNING_CONTROL.md)。材料已发布不等于学习者已经掌握，具体评审状态以学习进度台账为准。星期优先：周一至周四推进新课，周五反思总结，周六巩固与综合题，周日综合复盘和方案整合；周五至周日不推进普通 Day。
 
 课程维护：既有 Day 1—36 正文保存在 `content/course-archive.html`，新增课程在 `content/lessons/`，发布与评审状态在 `content/learning-progress.json`。运行 `npm run build:courses` 生成归档与独立课页，运行 `npm run test:courses` 检查正文保留、锚点及重复构建；完整知识库构建也会调用同一课程生成器。
 
