@@ -1,6 +1,10 @@
 // Reusable architecture knowledge distilled from assigned Day lessons.
 // Course exercises and unverified project constants stay in the course archive.
 export const courseKnowledge = {
+  '25': "## 与已有课程对照\n\n与 Day 49、Day 50 对照。把实际访问字节与缓冲池的容量分列，记录同步方向、频率、采样位置和测量单位。仅凭句柄交接不能确定搬运次数。",
+  '26': "## 与已有课程对照\n\n沿 Day 49 的资源所有权和 Day 50 的帧截止期检查每条边。跨代旧回调不能归到新帧，采集、完成同步、合成和实屏分别保留证据。",
+  '27': "## 与已有课程对照\n\n结合 Day 50 与 Day 53，固定场景、数据路径和目标帧率，分别看预算差额与独立硬件限制。缺测项写明责任域和补测条件。",
+  '28': "## 与已有课程对照\n\n按 Day 50 与 Day 54 的观测方法配对采样。每次改动同时留存外存计数、帧号、版本、温度、用户结果与反证，恢复测试也要能复现。",
   '02': `## 课程沉淀：VM Reset 的故障域、重建顺序与升级边界
 
 关联课程：Day 41、Day 42。VM Reset 的第一步是区分 App / process、Android Guest、虚拟设备后端、VMM/Hypervisor、Host 与 SoC/MCU 故障域。看门狗只证明监督对象在规定窗口内没有满足喂狗合同；它不能独立证明根因，也不能自动决定恢复半径。

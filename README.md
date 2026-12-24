@@ -2,6 +2,10 @@
 
 本仓库提供两个可以分别打开的阅读入口：**座舱架构实践**侧重项目架构、模块职责和工程问题分析；**座舱架构学习**专指每周及每天的专题学习内容，包括每日课程、学习任务和每周复盘。另有独立的**座舱知识银河**，把这些公开内容组织成可交互的关系图。
 
+## DDR 带宽专题
+
+计算篇依次学习 [25 单帧与步长](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/25.html)、[26 相机与多屏](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/26.html)、[27 整机与选型](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/27.html)。优化篇见 [28 优化与实测](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/28.html)。[下载可改参数的计算表](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/ddr-practice.xlsx)。算例为教学假设，专题不占用普通 Day。
+
 ## 在线阅读入口
 
 | 内容 | 在线地址 | 主要内容 |
@@ -27,7 +31,7 @@
 
 围绕“模块在哪里运行、负责什么、如何通信、怎样验证业务完成”组织项目材料。包含整机与虚拟化、Android、SOS / Yocto、MCU、TBox、车辆服务、显示与 Camera、音频、通信、启动与休眠唤醒、升级和诊断等主题。
 
-提供 25 个中文版章节、六阶段学习路线、树状目录、全文检索和并排对比。
+提供 29 个中文版章节、六阶段学习路线、树状目录、全文检索和并排对比。
 
 推荐先按六阶段路线建立整机认识，再按模块或业务链路查阅；分析问题时结合来源材料、日志和验证记录判断，区分资料事实、教学推演与实机结论。
 

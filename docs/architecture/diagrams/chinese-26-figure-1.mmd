@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant U as 业务应用
+  participant S as 相机服务
+  participant B as 共享缓冲
+  participant G as 拼接与渲染
+  participant D as 显示控制器
+  U->>S: 申请流并带上会话标识
+  S-->>U: 受理 ACK
+  S->>B: 采集写入原图
+  B->>G: 读取各路新帧
+  G->>B: 写入拼接结果
+  alt 硬件直接叠加
+    B->>D: 读取拼接层与其他图层
+  else 先做 GPU 合成
+    B->>G: 各输入层按合成频率读取
+    G->>B: 写最终帧
+    B->>D: 按刷新率读取最终帧
+  end
+  D-->>U: 关联显示事件后另查实际可见性

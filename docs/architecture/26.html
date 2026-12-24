@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="真实项目架构学习：完整章节、树状目录、新手导读、MT8676/MT8668 对比和实践方法。"><title>多摄像头与多屏带宽计算 · 座舱架构实践</title><link rel="stylesheet" href="library.css?v=20260921-layout1"></head><body><a class="skip" href="#main">跳到正文</a><header class="topbar"><a href="index.html" class="brand">座舱架构<span>项目实践知识库</span></a><nav><a href="index.html#learning-path">学习路线</a><a href="17.html">平台对比</a><a href="../index.html">课程档案 ↗</a></nav></header><div class="layout"><aside class="sidebar"><label for="search">全文搜索</label><input id="search" type="search" placeholder="Camera、MBOS、无声…" autocomplete="off"><label class="source-search-toggle"><input id="search-sources" type="checkbox">同时搜索材料原文</label><div id="search-state" role="status"></div><div id="search-results"></div><details class="nav-tree" open><summary>树状目录 · 全部内容</summary><a class="home-link" href="index.html">学习首页</a><details ><summary>第一阶段 · 看懂整机</summary><a  href="00.html">00 前言</a><a  href="01.html">01 三张架构图阅读指南</a><a  href="02.html">02 整机与虚拟化架构</a></details><details ><summary>第二阶段 · 理解模块与接口</summary><a  href="03.html">03 MT8676-SDK与UMDP</a><a  href="04.html">04 三图模块字典</a><a  href="05.html">05 通信机制与异常诊断基础</a><a  href="18.html">18 盟博OS架构与服务边界</a></details><details ><summary>第三阶段 · 走进各个运行域</summary><a  href="06.html">06 Android内部机制与稳定性</a><a  href="07.html">07 SOS-Yocto内部机制</a><a  href="08.html">08 MCU内部机制</a><a  href="09.html">09 TBox通信模组内部机制</a></details><details ><summary>第四阶段 · 跟随完整业务</summary><a  href="10.html">10 车辆仪表与诊断业务流程</a><a  href="11.html">11 显示相机与驾驶辅助业务流程</a><a  href="12.html">12 音频与语音业务流程</a><a  href="13.html">13 通信模块业务流程</a><a  href="19.html">19 Camera跨域架构与DDR资源预算</a></details><details ><summary>第五阶段 · 比较平台与生命周期</summary><a  href="17.html">17 MT8676与MT8668平台差异及迁移边界</a><a  href="20.html">20 跨域通信时间同步与状态一致性</a><a  href="14.html">14 系统生命周期业务流程</a><a  href="24.html">24 启动时序与并行依赖逐步解读</a></details><details ><summary>第六阶段 · 用证据解决问题</summary><a  href="15.html">15 统一诊断手册</a><a  href="23.html">23 PVT实战诊断与工程验证</a><a  href="16.html">16 全量附录与索引</a><a  href="22.html">22 来源索引与覆盖说明</a><a  href="21.html">21 学习站点分类评估与知识库映射</a></details><details open><summary>专题 · DDR 计算与优化</summary><a  href="25.html">25 DDR带宽计算基础</a><a aria-current="page" href="26.html">26 多摄像头与多屏带宽计算</a><a  href="27.html">27 整机并发预算与平台选型</a><a  href="28.html">28 DDR带宽优化与实测闭环</a></details><details><summary>原版解释 · 17 章</summary><a href="original-00.html">00 前言</a><a href="original-01.html">01 三张架构图阅读指南</a><a href="original-02.html">02 整机与虚拟化架构</a><a href="original-03.html">03 MT8676-SDK与UMDP</a><a href="original-04.html">04 三图模块字典</a><a href="original-05.html">05 通信机制与异常诊断基础</a><a href="original-06.html">06 Android内部机制与稳定性</a><a href="original-07.html">07 SOS-Yocto内部机制</a><a href="original-08.html">08 MCU内部机制</a><a href="original-09.html">09 TBox通信模组内部机制</a><a href="original-10.html">10 车辆仪表与诊断业务流程</a><a href="original-11.html">11 显示相机与驾驶辅助业务流程</a><a href="original-12.html">12 音频与语音业务流程</a><a href="original-13.html">13 通信模块业务流程</a><a href="original-14.html">14 系统生命周期业务流程</a><a href="original-15.html">15 统一诊断手册</a><a href="original-16.html">16 全量附录与索引</a></details><a href="24.html">启动时序逐步解读</a><a href="diagrams.html">全部 Mermaid 图表</a><a href="sources.html">材料原文 · 逐页阅读</a><a href="import.html">ChatGPT 资料导入包</a><a href="../index.html">Day / Week 学习档案 ↗</a></details></aside><main id="main"><div class="breadcrumb"><a href="index.html">知识库</a> / 中文版 / 26</div><div class="chapter-title"><p class="eyebrow">CHAPTER 26 · 中文版全文</p><h1>多摄像头与多屏带宽计算</h1><div class="actions"><button class="button" data-read="26" type="button">标记已读</button><a class="button secondary" href="#chapter-text">进入完整正文 ↓</a></div></div><div class="related" id="ddr-study"><strong>DDR 专题</strong> <a href="25.html">25 基础计算</a> <a href="26.html">26 相机与多屏</a> <a href="27.html">27 整机预算</a> <a href="28.html">28 优化与验证</a> <a href="ddr-practice.xlsx" download>下载动态 Excel</a></div><section class="beginner" id="beginner-guide"><p class="eyebrow">新手导读 / 逐步学习</p><h2>同一帧被两个处理器使用时，要算几次？</h2><p>沿每个缓冲的所有权和读写方向计数，合成路径决定是否有中间帧。</p><ol><li><strong>怎么读：</strong>跟随图中原图、拼接层与最终帧三种对象。</li><li><strong>项目练习：</strong>画出直存和预览，圈出与预览同时消失的访问。</li><li><strong>自检：</strong>两个消费者能共用哪些资源？</li></ol><p class="note">练习用于理解已有架构；示意推演不冒充当前项目实测。阅读全文时核对来源版本与可信度标记。</p></section><div class="related"><strong>关联课程</strong> <a href="../index.html#day-49">Day 49</a> <a href="../index.html#day-50">Day 50</a></div><details class="inline-toc"><summary>本章目录 · 展开选择小节</summary><a href="#beginner-guide">新手导读</a><a class="depth-1" href="#26-四路相机和多块屏沿缓冲区逐段算">26 四路相机和多块屏，沿缓冲区逐段算</a><a class="depth-2" href="#先分三条路径">先分三条路径</a><a class="depth-2" href="#一gmsl-环视的三笔账">一　GMSL 环视的三笔账</a><a class="depth-2" href="#二rtsp-录像和预览分开">二　RTSP 录像和预览分开</a><a class="depth-2" href="#三导航智驾-sr车模与仪表">三　导航、智驾 SR、车模与仪表</a><a class="depth-2" href="#四dms-与健康监测">四　DMS 与健康监测</a><a class="depth-2" href="#练习与交付">练习与交付</a><a class="depth-2" href="#与已有课程对照">与已有课程对照</a></details><article id="chapter-text"><h1 id="26-四路相机和多块屏沿缓冲区逐段算">26 四路相机和多块屏，沿缓冲区逐段算</h1>
+<p><strong>学习目标</strong>　画清一帧从采集到被人看到的路径，独立判断哪些读写已计、哪些要另加。建议 40 分钟。以下是一套构造实验，硬件、分辨率和图层数量需要按目标配置核实。</p>
+<h2 id="先分三条路径">先分三条路径</h2>
+<ul>
+<li>控制路径从挡位或应用请求开始，经车辆服务和相机服务申请流。收到 ACK 表示某一层受理了请求，画面是否正确仍要查首个有效帧、合成与目标屏。</li>
+<li>数据路径由传感器、接收器、ISP、图像缓冲、拼接或算法、合成器和显示控制器组成。网络录像从压缩流入口单独计算。</li>
+<li>电源路径覆盖传感器供电、时钟、屏电源、背光和 SoC 运行档位。显示关背光后是否还在扫屏，需要查控制器状态和计数器。</li>
+</ul>
+<figure class="mermaid-figure" id="chinese-26-figure-1"><figcaption>多摄像头与多屏带宽计算 · 图 1 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-26-figure-1"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-26-figure-1.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="多摄像头与多屏带宽计算 · 图 1，可使用方向键滚动"><pre class="mermaid">sequenceDiagram
+  participant U as 业务应用
+  participant S as 相机服务
+  participant B as 共享缓冲
+  participant G as 拼接与渲染
+  participant D as 显示控制器
+  U-&gt;&gt;S: 申请流并带上会话标识
+  S--&gt;&gt;U: 受理 ACK
+  S-&gt;&gt;B: 采集写入原图
+  B-&gt;&gt;G: 读取各路新帧
+  G-&gt;&gt;B: 写入拼接结果
+  alt 硬件直接叠加
+    B-&gt;&gt;D: 读取拼接层与其他图层
+  else 先做 GPU 合成
+    B-&gt;&gt;G: 各输入层按合成频率读取
+    G-&gt;&gt;B: 写最终帧
+    B-&gt;&gt;D: 按刷新率读取最终帧
+  end
+  D--&gt;&gt;U: 关联显示事件后另查实际可见性</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>sequenceDiagram
+  participant U as 业务应用
+  participant S as 相机服务
+  participant B as 共享缓冲
+  participant G as 拼接与渲染
+  participant D as 显示控制器
+  U-&gt;&gt;S: 申请流并带上会话标识
+  S--&gt;&gt;U: 受理 ACK
+  S-&gt;&gt;B: 采集写入原图
+  B-&gt;&gt;G: 读取各路新帧
+  G-&gt;&gt;B: 写入拼接结果
+  alt 硬件直接叠加
+    B-&gt;&gt;D: 读取拼接层与其他图层
+  else 先做 GPU 合成
+    B-&gt;&gt;G: 各输入层按合成频率读取
+    G-&gt;&gt;B: 写最终帧
+    B-&gt;&gt;D: 按刷新率读取最终帧
+  end
+  D--&gt;&gt;U: 关联显示事件后另查实际可见性</code></pre></details></details></figure><p>在采用虚拟化的平台上，先核对 Android Guest 的 Surface、Yocto Host 的缓冲导入和实际显示后端。Hypervisor 分隔访问权限。跨 VM 消息次数不能直接换算成图像复制次数。每一段记录生产者、消费者、buffer ID、分辨率、格式、帧号、fence 和会话代次。</p>
+<h2 id="一gmsl-环视的三笔账">一　GMSL 环视的三笔账</h2>
+<p>取四路 1920 × 1080、30 fps、紧凑 YUV422。每张图 4,147,200 B，四路每秒单向载荷为 <strong>0.497664 GB/s</strong>。按相同有效像素位数折算，四路链路净荷为 3.981312 Gbit/s。SerDes 或 CSI 的线速还要按其协议和配置核实开销。</p>
+<table>
+<thead>
+<tr>
+<th>数据动作</th>
+<th>方向</th>
+<th align="right">外存预算 GB/s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ISP 向四个缓冲写入</td>
+<td>写</td>
+<td align="right">0.497664</td>
+</tr>
+<tr>
+<td>拼接读取四路原图</td>
+<td>读</td>
+<td align="right">0.497664</td>
+</tr>
+<tr>
+<td>额外复制全部原图一次，若发生</td>
+<td>读加写</td>
+<td align="right">0.995328</td>
+</tr>
+<tr>
+<td>将拼接结果写为 1280 × 720 RGBA，30 fps</td>
+<td>写</td>
+<td align="right">0.110592</td>
+</tr>
+<tr>
+<td>悬浮层以 60 Hz 被读取</td>
+<td>读</td>
+<td align="right">0.221184</td>
+</tr>
+</tbody></table>
+<p>前两笔和最后两笔合计 <strong>1.327104 GB/s</strong>。存在第三笔则增至 <strong>2.322432 GB/s</strong>。四路相机汇聚成一张悬浮窗后，窗口只有一份。3D 透明车身的历史帧、去畸变查表及离屏中间帧应另列，不能给所有项目固定乘数。</p>
+<h2 id="二rtsp-录像和预览分开">二　RTSP 录像和预览分开</h2>
+<p>RTSP 负责会话控制。先确认实际承载、编码格式、码率及是否有本机解码。假设视频 16 Mbit/s，每秒压缩负载约 2 MB，一小时约 7.2 GB，不含音频和封装。按接收写一次、存储读一次，计 <strong>0.004 GB/s</strong>。存储吞吐不再追加一次相同的 DDR 读取。</p>
+<p>打开预览时，解码器若另读码流，增 0.002 GB/s。2560 × 1440 NV12 每张 5.5296 MB。假设每秒解码 30 帧，写一次、预览读一次、等效参考帧读一次，合计为 0.497664 GB/s。连同压缩流共 <strong>0.503664 GB/s</strong>。若预览与另一用户共用一次解码，只补新增读取。若需转码，还须查编码输入、重建与参考帧。</p>
+<h2 id="三导航智驾-sr车模与仪表">三　导航、智驾 SR、车模与仪表</h2>
+<p>中控最终画面按 2560 × 1440 RGBA，60 Hz 扫描时需 0.884736 GB/s。GPU 每秒还写 60 张最终画面时，两项合计 1.769472 GB/s。输入层读取单列。若这些图层由显示控制器直接读取并混合，取消中间最终帧的一写一读，同时保留各层的真实读取。</p>
+<p>半屏导航若分配 1280 × 1440 RGBA，30 次写和 60 次读合计 0.663552 GB/s。可见区域占一半、分配全屏、只读取局部的情况要拆成不同的写入量与读取量。仪表直接在已有画面绘制 SR 时仅增加实际图形负载。若复用中控 SR，新增一次消费。若独立生成则另记输出和读取。</p>
+<p><strong>容易漏掉的两种情形</strong>　后台车模可能继续绘制离屏目标，隐藏后查提交和外存计数。AVM 自带车辆模型与桌面车模若属于同一渲染任务，只有一个任务可入账。静态空调屏也可能持续读取，不要把刷新率和应用产出率绑在一起。</p>
+<h2 id="四dms-与健康监测">四　DMS 与健康监测</h2>
+<p>先核对 RAW 是否打包、ISP 是否直通、算法是否取裁剪图、推理频率和算法间复用方式。假设摄像头写 30 fps，算法每秒只取 15 张，同一份图像按 45 帧次计。若缩成小张量再推理，分别列预处理输入、输出和推理新增访存。功能开关、模型加载、有效推理和结果交付要用不同证据确认。</p>
+<h2 id="练习与交付">练习与交付</h2>
+<ol>
+<li>画出四路相机、一个录制消费者和一个拼接消费者，比较共享与各自复制的流量。</li>
+<li>屏幕分屏后 GPU 占用下降，DDR 几乎不变。请写出两个可区分的假设及相应计数器。</li>
+<li>停止预览但保持录像，列出应消失和应保留的访问。说明如何验证录像文件连续性。</li>
+</ol>
+<p>交一张逐段读写表，并给每行写出关闭该业务时应观察到的变化。可返回 <a href="19.html">第 19 章的共享缓冲机制</a>。</p>
+<p>依据可查 <a href="https://source.android.com/docs/core/graphics/hwc">Android 硬件合成</a>、<a href="https://docs.kernel.org/driver-api/dma-buf.html">Linux DMA-BUF 共享与同步</a> 和 <a href="https://ffmpeg.org/ffmpeg.html#Streamcopy">FFmpeg 码流直存</a>。</p>
+<h2 id="与已有课程对照">与已有课程对照</h2>
+<p>沿 Day 49 的资源所有权和 Day 50 的帧截止期检查每条边。跨代旧回调不能归到新帧，采集、完成同步、合成和实屏分别保留证据。</p>
+</article><nav class="pager"><a href="25.html">← 上一步：DDR带宽计算基础</a><a href="27.html">下一步：整机并发预算与平台选型 →</a></nav></main><aside class="toc"><details open><summary>本章目录</summary><a href="#beginner-guide">新手导读</a><a class="depth-1" href="#26-四路相机和多块屏沿缓冲区逐段算">26 四路相机和多块屏，沿缓冲区逐段算</a><a class="depth-2" href="#先分三条路径">先分三条路径</a><a class="depth-2" href="#一gmsl-环视的三笔账">一　GMSL 环视的三笔账</a><a class="depth-2" href="#二rtsp-录像和预览分开">二　RTSP 录像和预览分开</a><a class="depth-2" href="#三导航智驾-sr车模与仪表">三　导航、智驾 SR、车模与仪表</a><a class="depth-2" href="#四dms-与健康监测">四　DMS 与健康监测</a><a class="depth-2" href="#练习与交付">练习与交付</a><a class="depth-2" href="#与已有课程对照">与已有课程对照</a></details></aside></div><footer>资料更新 2026-09-20 · 平台事实、项目证据与教学练习分别记录。阅读标记只保存在本浏览器，不代表已掌握或实机通过。</footer><script src="vendor/mermaid-10.9.5.min.js" defer></script><script src="library.js?v=20260921-layout1" defer></script></body></html>

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="真实项目架构学习：完整章节、树状目录、新手导读、MT8676/MT8668 对比和实践方法。"><title>DDR带宽优化与实测闭环 · 座舱架构实践</title><link rel="stylesheet" href="library.css?v=20260921-layout1"></head><body><a class="skip" href="#main">跳到正文</a><header class="topbar"><a href="index.html" class="brand">座舱架构<span>项目实践知识库</span></a><nav><a href="index.html#learning-path">学习路线</a><a href="17.html">平台对比</a><a href="../index.html">课程档案 ↗</a></nav></header><div class="layout"><aside class="sidebar"><label for="search">全文搜索</label><input id="search" type="search" placeholder="Camera、MBOS、无声…" autocomplete="off"><label class="source-search-toggle"><input id="search-sources" type="checkbox">同时搜索材料原文</label><div id="search-state" role="status"></div><div id="search-results"></div><details class="nav-tree" open><summary>树状目录 · 全部内容</summary><a class="home-link" href="index.html">学习首页</a><details ><summary>第一阶段 · 看懂整机</summary><a  href="00.html">00 前言</a><a  href="01.html">01 三张架构图阅读指南</a><a  href="02.html">02 整机与虚拟化架构</a></details><details ><summary>第二阶段 · 理解模块与接口</summary><a  href="03.html">03 MT8676-SDK与UMDP</a><a  href="04.html">04 三图模块字典</a><a  href="05.html">05 通信机制与异常诊断基础</a><a  href="18.html">18 盟博OS架构与服务边界</a></details><details ><summary>第三阶段 · 走进各个运行域</summary><a  href="06.html">06 Android内部机制与稳定性</a><a  href="07.html">07 SOS-Yocto内部机制</a><a  href="08.html">08 MCU内部机制</a><a  href="09.html">09 TBox通信模组内部机制</a></details><details ><summary>第四阶段 · 跟随完整业务</summary><a  href="10.html">10 车辆仪表与诊断业务流程</a><a  href="11.html">11 显示相机与驾驶辅助业务流程</a><a  href="12.html">12 音频与语音业务流程</a><a  href="13.html">13 通信模块业务流程</a><a  href="19.html">19 Camera跨域架构与DDR资源预算</a></details><details ><summary>第五阶段 · 比较平台与生命周期</summary><a  href="17.html">17 MT8676与MT8668平台差异及迁移边界</a><a  href="20.html">20 跨域通信时间同步与状态一致性</a><a  href="14.html">14 系统生命周期业务流程</a><a  href="24.html">24 启动时序与并行依赖逐步解读</a></details><details ><summary>第六阶段 · 用证据解决问题</summary><a  href="15.html">15 统一诊断手册</a><a  href="23.html">23 PVT实战诊断与工程验证</a><a  href="16.html">16 全量附录与索引</a><a  href="22.html">22 来源索引与覆盖说明</a><a  href="21.html">21 学习站点分类评估与知识库映射</a></details><details open><summary>专题 · DDR 计算与优化</summary><a  href="25.html">25 DDR带宽计算基础</a><a  href="26.html">26 多摄像头与多屏带宽计算</a><a  href="27.html">27 整机并发预算与平台选型</a><a aria-current="page" href="28.html">28 DDR带宽优化与实测闭环</a></details><details><summary>原版解释 · 17 章</summary><a href="original-00.html">00 前言</a><a href="original-01.html">01 三张架构图阅读指南</a><a href="original-02.html">02 整机与虚拟化架构</a><a href="original-03.html">03 MT8676-SDK与UMDP</a><a href="original-04.html">04 三图模块字典</a><a href="original-05.html">05 通信机制与异常诊断基础</a><a href="original-06.html">06 Android内部机制与稳定性</a><a href="original-07.html">07 SOS-Yocto内部机制</a><a href="original-08.html">08 MCU内部机制</a><a href="original-09.html">09 TBox通信模组内部机制</a><a href="original-10.html">10 车辆仪表与诊断业务流程</a><a href="original-11.html">11 显示相机与驾驶辅助业务流程</a><a href="original-12.html">12 音频与语音业务流程</a><a href="original-13.html">13 通信模块业务流程</a><a href="original-14.html">14 系统生命周期业务流程</a><a href="original-15.html">15 统一诊断手册</a><a href="original-16.html">16 全量附录与索引</a></details><a href="24.html">启动时序逐步解读</a><a href="diagrams.html">全部 Mermaid 图表</a><a href="sources.html">材料原文 · 逐页阅读</a><a href="import.html">ChatGPT 资料导入包</a><a href="../index.html">Day / Week 学习档案 ↗</a></details></aside><main id="main"><div class="breadcrumb"><a href="index.html">知识库</a> / 中文版 / 28</div><div class="chapter-title"><p class="eyebrow">CHAPTER 28 · 中文版全文</p><h1>DDR带宽优化与实测闭环</h1><div class="actions"><button class="button" data-read="28" type="button">标记已读</button><a class="button secondary" href="#chapter-text">进入完整正文 ↓</a></div></div><div class="related" id="ddr-study"><strong>DDR 专题</strong> <a href="25.html">25 基础计算</a> <a href="26.html">26 相机与多屏</a> <a href="27.html">27 整机预算</a> <a href="28.html">28 优化与验证</a> <a href="ddr-practice.xlsx" download>下载动态 Excel</a></div><section class="beginner" id="beginner-guide"><p class="eyebrow">新手导读 / 逐步学习</p><h2>如何验证优化收益真的来自少了一次访问？</h2><p>先推算净差额，再用相同回放检查外存与关键业务的逐帧指标。</p><ol><li><strong>怎么读：</strong>从可撤销的单一改动开始，并记录恢复路径。</li><li><strong>项目练习：</strong>准备一张优化前后对照和回退清单。</li><li><strong>自检：</strong>带宽下降、帧时延升高，下一步采什么？</li></ol><p class="note">练习用于理解已有架构；示意推演不冒充当前项目实测。阅读全文时核对来源版本与可信度标记。</p></section><div class="related"><strong>关联课程</strong> <a href="../index.html#day-50">Day 50</a> <a href="../index.html#day-54">Day 54</a></div><details class="inline-toc"><summary>本章目录 · 展开选择小节</summary><a href="#beginner-guide">新手导读</a><a class="depth-1" href="#28-优化先改哪一笔怎样证明用户体验变好了">28 优化先改哪一笔，怎样证明用户体验变好了</a><a class="depth-2" href="#一从不可见的工作量开始">一　从不可见的工作量开始</a><a class="depth-2" href="#二把一个动作算到底">二　把一个动作算到底</a><a class="depth-2" href="#三演练一次异常定位">三　演练一次异常定位</a><a class="depth-2" href="#四把测量交给正确的责任域">四　把测量交给正确的责任域</a><a class="depth-2" href="#五从计数器得到可审查的-p99">五　从计数器得到可审查的 P99</a><a class="depth-2" href="#独立练习">独立练习</a><a class="depth-2" href="#与已有课程对照">与已有课程对照</a></details><article id="chapter-text"><h1 id="28-优化先改哪一笔怎样证明用户体验变好了">28 优化先改哪一笔，怎样证明用户体验变好了</h1>
+<p><strong>学习目标</strong>　把预算差额转成有预期收益、功能约束、实测证据和回退条件的优化实验。约 45 分钟。先在配套表中保留基准，再做单变量对照。</p>
+<h2 id="一从不可见的工作量开始">一　从不可见的工作量开始</h2>
+<table>
+<thead>
+<tr>
+<th>候选动作</th>
+<th>估算可减少的外存访问</th>
+<th>必须检查的代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>隐藏桌面时暂停 3D 车模</td>
+<td>实际消失的离屏写入、纹理和中间帧</td>
+<td>回到桌面首帧、车门状态追新、动画连续性</td>
+</tr>
+<tr>
+<td>分屏时缩小 SR 渲染目标</td>
+<td>按写入区域、读取区域和各自频率分别做差</td>
+<td>目标分辨率、文字清晰度、切屏首帧、仪表复用</td>
+</tr>
+<tr>
+<td>录像时关闭不可见预览</td>
+<td>去掉独立解码、参考读取和呈现路径</td>
+<td>录像连续性、时间戳、恢复预览等待关键帧的时延</td>
+</tr>
+<tr>
+<td>共享相机输出并移除复制</td>
+<td>每少一次整帧复制，少一次读和一次写</td>
+<td>格式兼容、访问权限、慢消费者、缓冲归还</td>
+</tr>
+<tr>
+<td>让硬件直接叠加</td>
+<td>消失的中间目标读写减去新增的读取或转换</td>
+<td>层数、缩放、混合、跨屏路由、硬件回退</td>
+</tr>
+<tr>
+<td>约束端侧生成与非关键后台</td>
+<td>相同请求下有效访存和工作时间的差</td>
+<td>离线可用性、隐私、延迟、弱网降级</td>
+</tr>
+</tbody></table>
+<p>仪表告警、驾驶员监测和必要视野必须先满足项目的安全与时延要求。任何降分辨率、降帧或停用都需业务与验证方确认适用状态。已被首项删除的传输，后续优化不能再次申报收益。</p>
+<h2 id="二把一个动作算到底">二　把一个动作算到底</h2>
+<p>以第 26 章同尺寸的四路图像为例。若录屏工具曾额外复制四路全图，每秒搬运 30 组，则这一次复制的等效代价为 1920 × 1080 × 2 × 4 × 30 × 2 ÷ 10⁹ = <strong>0.995328 GB/s</strong>。假设移除全图复制后，仍需为另一个接口额外复制一路 1280 × 720 NV12、30 fps 的缩放结果，该次复制需 0.082944 GB/s。其他访问不变时，净减少 <strong>0.912384 GB/s</strong>。</p>
+<p>不能将此算例当作某个车型已获得的收益。真实缩放还可能改变输入、格式转换、压缩和缓存行为。用相同统计范围核对 Δ实测 = 优化前读写和 − 优化后读写和。若差异远小于预期，先看原路径是否真的经过外存。</p>
+<h2 id="三演练一次异常定位">三　演练一次异常定位</h2>
+<p><strong>构造案例</strong>　切换导航分屏时，环视停在旧画面。相机服务有 ACK，HMI 仍在提交帧。仅凭这两条不能锁定 DDR。</p>
+<ol>
+<li>给测试版本、显示目标、boot 和 VM 代次编号。以共同事件对齐 Android、Host、相机及屏幕录像的时间，保留对时误差。</li>
+<li>假设采集帧号持续前进，拼接结果按时产生，但合成器等待某个缓冲的释放 fence 超过本帧截止期，实际画面重复了上一帧。最早已证异常在缓冲交接等待。DDR 拥塞、消费者持有过久和调度延迟仍是待区分项。</li>
+<li>固定车流与其他业务，只去掉可疑复制。再保持相同图像流量，只缩短非关键消费者持有期。分别对照外存读写、等待时长、调度、队列深度及可见帧号。若只有第二项恢复且外存流量几乎不变，应优先追查归还路径。</li>
+<li>超时后先保护仍被使用的缓冲，按项目策略采取受控降级。复位或重建后隔离旧会话回调，确认新代次首个有效帧、所有权正确归还和连续出图，再恢复可选特效。恢复本身不能单独说明原因。</li>
+</ol>
+<figure class="mermaid-figure" id="chinese-28-figure-1"><figcaption>DDR带宽优化与实测闭环 · 图 1 · Mermaid</figcaption><details  class="diagram" open data-panel="chinese-28-figure-1"><summary>展开 / 收起图表</summary><div class="diagram-tools"><button type="button" data-expand>大屏阅读</button><button type="button" data-zoom="readable">清晰字号</button><button type="button" data-zoom="in" aria-label="放大图表">＋</button><button type="button" data-zoom="out" aria-label="缩小图表">−</button><button type="button" data-zoom="actual">原始比例</button><button type="button" data-zoom="reset">查看全图</button><a href="diagrams/chinese-28-figure-1.mmd" download>下载 Mermaid</a></div><div class="diagram-viewport" tabindex="0" role="region" aria-label="DDR带宽优化与实测闭环 · 图 1，可使用方向键滚动"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Baseline
+  Baseline --&gt; Trial: 相同回放只改一个变量
+  Trial --&gt; Inspect: 同步计数与逐帧证据
+  Inspect --&gt; Trial: 证据不足或条件不同
+  Inspect --&gt; Rollback: 关键体验退化
+  Inspect --&gt; Regression: 收益可重复且关键帧达标
+  Rollback --&gt; Baseline: 恢复已验证配置
+  Regression --&gt; Trial: 发现相邻业务退化
+  Regression --&gt; [*]: 复位切屏和热稳态均复核</pre></div><p class="diagram-status" role="status">图表进入可见区域后生成。</p><details><summary>查看 Mermaid 源码</summary><pre><code>stateDiagram-v2
+  [*] --&gt; Baseline
+  Baseline --&gt; Trial: 相同回放只改一个变量
+  Trial --&gt; Inspect: 同步计数与逐帧证据
+  Inspect --&gt; Trial: 证据不足或条件不同
+  Inspect --&gt; Rollback: 关键体验退化
+  Inspect --&gt; Regression: 收益可重复且关键帧达标
+  Rollback --&gt; Baseline: 恢复已验证配置
+  Regression --&gt; Trial: 发现相邻业务退化
+  Regression --&gt; [*]: 复位切屏和热稳态均复核</code></pre></details></details></figure><h2 id="四把测量交给正确的责任域">四　把测量交给正确的责任域</h2>
+<table>
+<thead>
+<tr>
+<th>责任域</th>
+<th>要取什么</th>
+<th>怎么判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BSP 与平台性能</td>
+<td>外存控制器读写字节、采样单位、通道范围、频率、温度</td>
+<td>区分请求、限额和实际流量，核实计数器是否回绕或复位</td>
+</tr>
+<tr>
+<td>Camera 与虚拟化</td>
+<td>帧号、缓冲身份、导入导出、复制和同步</td>
+<td>目标复制确实消失，旧代不回流，生产与归还稳定</td>
+</tr>
+<tr>
+<td>图形与 HMI</td>
+<td>各层真实尺寸、提交率、合成方式、GPU 读写和帧时间</td>
+<td>目标层进入预期路径，关键画面真实可见且没有新增延迟</td>
+</tr>
+<tr>
+<td>算法、语音与集成测试</td>
+<td>推理次数、有效输出、回放脚本和录像</td>
+<td>检查功能未被误关，正常、并发、异常及恢复均覆盖</td>
+</tr>
+</tbody></table>
+<h2 id="五从计数器得到可审查的-p99">五　从计数器得到可审查的 P99</h2>
+<p>以相同的 100 ms 时间窗举例。累计字节计数器先做相邻差分，若为事务数则按该平台的每事务字节换算。先对齐所有通道的读写，再以 (Δ读字节 + Δ写字节) ÷ 窗口秒数 ÷ 10⁹ 求每窗 GB/s。若出现复位、丢样、时间倒退或跨代，不跨断点相减。各窗先求和再取分位数。窗口长度、样本数、分位算法和所覆盖的测试阶段须随结果保留。</p>
+<p>均值判断持续压力，P95、P99 与最大值判断突发。100 ms 仍可能掩盖一次显示截止期违约。同步对照逐帧时延、实际显示、欠载、录像连续性和算法结果新鲜度。热稳态和降频时重测。整改仅在性能收益可复现、关键业务满足目标、恢复有效、回退可用时关闭。</p>
+<h2 id="独立练习">独立练习</h2>
+<p>请从分屏、透明车身和本地语音中选择一个动作，写出预测差值、最小对照、可能反证、回退条件及责任域。若外存下降但仪表出现旧帧，请给出你是否放行的理由与下一项取证。</p>
+<p>依据可查 <a href="https://docs.vulkan.org/samples/latest/samples/performance/subpasses/README.html">Khronos 渲染子通道与中间帧</a>、<a href="https://perfetto.dev/docs/data-sources/frametimeline">Perfetto FrameTimeline</a> 和 <a href="https://docs.kernel.org/driver-api/devfreq.html">Linux 设备频率管理</a>。</p>
+<h2 id="与已有课程对照">与已有课程对照</h2>
+<p>按 Day 50 与 Day 54 的观测方法配对采样。每次改动同时留存外存计数、帧号、版本、温度、用户结果与反证，恢复测试也要能复现。</p>
+</article><nav class="pager"><a href="27.html">← 上一步：整机并发预算与平台选型</a><a href="index.html#practice">进入项目练习 →</a></nav></main><aside class="toc"><details open><summary>本章目录</summary><a href="#beginner-guide">新手导读</a><a class="depth-1" href="#28-优化先改哪一笔怎样证明用户体验变好了">28 优化先改哪一笔，怎样证明用户体验变好了</a><a class="depth-2" href="#一从不可见的工作量开始">一　从不可见的工作量开始</a><a class="depth-2" href="#二把一个动作算到底">二　把一个动作算到底</a><a class="depth-2" href="#三演练一次异常定位">三　演练一次异常定位</a><a class="depth-2" href="#四把测量交给正确的责任域">四　把测量交给正确的责任域</a><a class="depth-2" href="#五从计数器得到可审查的-p99">五　从计数器得到可审查的 P99</a><a class="depth-2" href="#独立练习">独立练习</a><a class="depth-2" href="#与已有课程对照">与已有课程对照</a></details></aside></div><footer>资料更新 2026-09-20 · 平台事实、项目证据与教学练习分别记录。阅读标记只保存在本浏览器，不代表已掌握或实机通过。</footer><script src="vendor/mermaid-10.9.5.min.js" defer></script><script src="library.js?v=20260921-layout1" defer></script></body></html>
