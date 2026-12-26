@@ -3,6 +3,7 @@ import {buildCourses} from './build-courses.mjs';
 const courseStats = buildCourses();
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
+import {fieldCases} from './field-cases.mjs';
 import {Marked} from 'marked';
 import {guides,stages,topics} from '../content/beginner-guides.mjs';
 import {courseKnowledge} from '../content/course-knowledge.mjs';
@@ -64,7 +65,7 @@ for(const c of all){
  const comparison=+c.id<17?`<a class="button secondary" href="compare.html?chapter=${c.id}">并排对比两套正文 ↗</a><a class="button secondary" href="${original?'':'original-'}${c.id}.html">对照${original?'中文版':'原版解释'} ↗</a>`:'';
  const toc='<a href="#beginner-guide">新手导读</a>'+headings.filter(x=>x.depth<=3).map(x=>`<a class="depth-${x.depth}" href="#${esc(x.id)}">${esc(x.text)}</a>`).join('');
  const related=data.days.filter(d=>d.chapters.split('、').includes(c.id)).map(d=>`<a href="../index.html#day-${d.day}">Day ${d.day}</a>`).join(' ');
- const body=`<div class="breadcrumb"><a href="index.html">知识库</a> / ${original?'原版解释':'中文版'} / ${c.id}</div><div class="chapter-title"><p class="eyebrow">CHAPTER ${c.id} · ${original?'原版解释全文':'中文版全文'}</p><h1>${esc(c.title)}</h1><div class="actions">${comparison}<button class="button" data-read="${original?'original-':''}${c.id}" type="button">标记已读</button><a class="button secondary" href="#chapter-text">进入完整正文 ↓</a></div></div>${['19','25','26','27','28'].includes(c.id)?ddrMenu:''}${guide(c)}${related?`<div class="related"><strong>关联课程</strong> ${related}</div>`:''}<article id="chapter-text">${html}</article>${evidence(c)}<nav class="pager">${i>0?`<a href="${order[i-1]}.html">← 上一步：${title(order[i-1])}</a>`:'<a href="index.html">← 学习首页</a>'}${i<order.length-1?`<a href="${order[i+1]}.html">下一步：${title(order[i+1])} →</a>`:'<a href="index.html#practice">进入项目练习 →</a>'}</nav>`;
+ const body=`<div class="breadcrumb"><a href="index.html">知识库</a> / ${original?'原版解释':'中文版'} / ${c.id}</div><div class="chapter-title"><p class="eyebrow">CHAPTER ${c.id} · ${original?'原版解释全文':'中文版全文'}</p><h1>${esc(c.title)}</h1><div class="actions">${comparison}<button class="button" data-read="${original?'original-':''}${c.id}" type="button">标记已读</button><a class="button secondary" href="#chapter-text">进入完整正文 ↓</a></div></div>${['19','25','26','27','28'].includes(c.id)?ddrMenu:''}${guide(c)}${related?`<div class="related"><strong>关联课程</strong> ${related}</div>`:''}${original?'':fieldCases(c.id)}<article id="chapter-text">${html}</article>${evidence(c)}<nav class="pager">${i>0?`<a href="${order[i-1]}.html">← 上一步：${title(order[i-1])}</a>`:'<a href="index.html">← 学习首页</a>'}${i<order.length-1?`<a href="${order[i+1]}.html">下一步：${title(order[i+1])} →</a>`:'<a href="index.html#practice">进入项目练习 →</a>'}</nav>`;
  const withToc=body.replace('<article id="chapter-text">',`<details class="inline-toc"><summary>本章目录 · 展开选择小节</summary>${toc}</details><article id="chapter-text">`);
  writeFileSync(resolve(out,file(c)),shell({name:c.title,body:withToc,current:c.id,toc}));
 }

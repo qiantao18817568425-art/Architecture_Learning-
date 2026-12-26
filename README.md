@@ -2,6 +2,10 @@
 
 本仓库提供两个可以分别打开的阅读入口：**座舱架构实践**侧重项目架构、模块职责和工程问题分析；**座舱架构学习**专指每周及每天的专题学习内容，包括每日课程、学习任务和每周复盘。另有独立的**座舱知识银河**，把这些公开内容组织成可交互的关系图。
 
+## 从现场问题读架构
+
+[按链路查阅 40 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。52 份分析材料按同案及来源归并。可搜索“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，全文与原始日志留在本地。
+
 ## DDR 带宽专题
 
 计算篇依次学习 [25 单帧与步长](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/25.html)、[26 相机与多屏](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/26.html)、[27 整机与选型](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/27.html)。优化篇见 [28 优化与实测](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/28.html)。[下载可改参数的计算表](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/ddr-practice.xlsx)。算例为教学假设，专题不占用普通 Day。
