@@ -4,7 +4,7 @@
 
 ## 从现场问题读架构
 
-[按链路查阅 40 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。52 份分析材料按同案及来源归并。可搜索“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，全文与原始日志留在本地。
+[按链路查阅 41 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。53 条来源记录对应 51 个不同的内容指纹，同一内容的多种用途保留各自引用。可搜索“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，全文与原始日志留在本地。
 
 ## DDR 带宽专题
 
