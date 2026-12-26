@@ -4,6 +4,10 @@
 
 ## 从现场问题读架构
 
+[按分类或关键词查找脱敏报告与机制专题](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html) · [座舱架构实践全文检索](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html)
+
+在架构实践搜索案例编号、故障现象或日志关键词，如 `MasterClear 擦除`。搜索结果定位到本章对应条目。点标题查看导读或分类信息，点“脱敏报告全文”阅读独立正文。早期分析和同案补充分开标注，机制专题单列。
+
 [仪表有背光为何仍黑屏](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mt8668-cluster-video.html) · [对照四个架构环节](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html#cluster-video)
 
 [按链路查阅 42 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。54 条来源记录对应 52 个不同的内容指纹，同一内容的多种用途保留各自引用。可搜索“仪表上电黑屏”“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，原始全文与日志留在本地。
@@ -57,7 +61,9 @@
 
 ## 3、座舱知识银河
 
-[座舱知识银河](https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy)是独立 GitHub 仓库和 GitHub Pages 站点，提供 Obsidian 式 3D 关系图。它只索引本仓库已公开的架构章节、Day 课程和 Week 复盘；点击节点可切换图谱中心并打开本仓库的原文。主题连线用于知识导航，不表示已验证的实车连接或故障因果。
+[座舱知识银河](https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy)提供架构章节、课程、复盘、案例和脱敏报告的关系图。点击节点可以切换图谱中心、查看证据边界并打开关联原文。主题连线用于知识导航，故障因果和实际连接须回到对应版本的证据核实。
+
+每周同步沿用同一案例编号。在 `content/field-cases.json` 维护章节问题和导读，在 `content/field-reports.json` 登记独立正文的文件名、版本用途和检索词。已有导读的正文自动继承章节。未设导读的独立报告和机制专题需要填写标题及章节号。两库完成构建后，在本仓库执行 `npm test`，再用 `node scripts/verify-field-reports.mjs ../Cockpit_Knowledge_Galaxy` 对照同批次的知识银河检出目录，核验导读、分类锚点、报告版本和章节反链。
 
 图谱仓库通过 GitHub Actions 在北京时间 20:45 和次日 09:35 检查本仓库公开内容，变更后自动更新图谱索引。更新并非实时，实际收录数量以图谱页面显示为准。
 
