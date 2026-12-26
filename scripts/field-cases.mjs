@@ -15,16 +15,16 @@ export function fieldCases(id, search) {
   if (!rows.length && !extras.length) return '';
   const item = ({id:slug,title,question}) => {
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid case ID ' + slug);
-    const {reports=[],keywords=''} = publications[slug] ?? {};
-    const links = reports.map(({status,file}) => {
+    const {reports=[],keywords='',path='',boundary='',action=''} = publications[slug] ?? {};
+    const links = reports.map(({status,file,title:caption}) => {
       if (!Object.hasOwn(labels,status) || !/^[a-z0-9-]+\.html$/.test(file)) throw new Error('Invalid publication ' + slug);
-      return `<a href="${directory}${file}">${labels[status]} ↗</a>`;
+      return `<a href="${directory}${file}">${status==='supplement'&&caption?'补充阅读 · '+escape(caption):labels[status]} ↗</a>`;
     });
     const anchor = 'case-' + slug;
     const url = (question ? atlas : reportIndex) + '#' + slug;
     search.push({title:`${title} · 第 ${id} 章`,edition:'chinese',url:`${id}.html#${anchor}`,
-      text:[question,keywords,...reports.map(r=>labels[r.status]),slug].filter(Boolean).join(' ')});
-    return `<li id="${anchor}"><a href="${url}">${escape(title)}</a>${escape(question ?? '')}${links.length?`<div class="report-links">${links.join('')}</div>`:''}</li>`;
+      text:[question,keywords,path,boundary,action,...reports.map(r=>r.title),...reports.map(r=>labels[r.status]),slug].filter(Boolean).join(' ')});
+    return `<li id="${anchor}"><a href="${url}">${escape(title)}</a>${escape(question ?? '')}${path?`<div class="field-observation"><strong>观察路径</strong> ${escape(path)}<br><strong>证据边界</strong> ${escape(boundary)}<br><strong>复核动作</strong> ${escape(action)}</div>`:''}${links.length?`<div class="report-links">${links.join('')}</div>`:''}</li>`;
   };
   const items = rows.map(item);
   const extra = extras.map(([slug,entry]) => item({id:slug,title:entry.title}));

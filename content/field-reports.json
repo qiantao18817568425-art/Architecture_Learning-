@@ -2,57 +2,649 @@
   "mt8676-driving-mode-audio-loop": {
     "keywords": "驾驶模式 提示音 反复重启 异响",
     "reports": [
-      {"status": "current", "file": "mt8676-driving-mode-audio-root-confirmed.html"},
-      {"status": "superseded", "file": "mt8676-abnormal-noise-early.html"}
+      {
+        "status": "current",
+        "file": "mt8676-driving-mode-audio-root-confirmed.html"
+      },
+      {
+        "status": "superseded",
+        "file": "mt8676-abnormal-noise-early.html"
+      }
     ]
   },
   "mtk-flash-boot-a-transport-collapse": {
     "keywords": "刷写失败 boot_a 传输会话",
     "reports": [
-      {"status": "current", "file": "mtk-flash-boot-a-transport-collapse.html"}
+      {
+        "status": "current",
+        "file": "mtk-flash-boot-a-transport-collapse.html"
+      }
     ]
   },
   "t12t-soc-mcu-upgrade-breakpoints": {
     "keywords": "ICC升级 SoC MCU 升级失败",
     "reports": [
-      {"status": "current", "file": "soc-mcu-upgrade-two-breakpoints.html"}
+      {
+        "status": "current",
+        "file": "soc-mcu-upgrade-two-breakpoints.html"
+      }
     ]
   },
   "cluster-video": {
     "keywords": "仪表上电黑屏 背光 通道映射",
     "reports": [
-      {"status": "current", "file": "mt8668-cluster-video.html"}
+      {
+        "status": "current",
+        "file": "mt8668-cluster-video.html"
+      }
     ]
   },
   "reset-request": {
     "keywords": "恢复出厂设置 重启 擦除 MasterClear rebootWipeUserData --wipe_data setup-bcb Data wipe complete Binder.getCallingUid",
     "reports": [
-      {"status": "current", "file": "reset-request.html"}
+      {
+        "status": "current",
+        "file": "reset-request.html"
+      }
     ]
   },
   "mt8668-dvr-callback-restart": {
     "title": "MT8668 DVR 介质回调与服务启动",
-    "chapters": ["06", "11"],
+    "chapters": [
+      "06",
+      "11"
+    ],
     "keywords": "行车记录仪 介质回调 启动分叉 崩溃 多业务回弹",
     "reports": [
-      {"status": "current", "file": "dvr-media-callback-failure.html"},
-      {"status": "supplement", "file": "dvr-service-start-variant.html"}
+      {
+        "status": "current",
+        "file": "dvr-media-callback-failure.html"
+      },
+      {
+        "status": "supplement",
+        "file": "dvr-service-start-variant.html"
+      }
     ]
   },
   "android-lmkd-pressure": {
     "title": "Android LMKD、PSI 与后台进程回收",
-    "chapters": ["06", "23"],
+    "chapters": [
+      "06",
+      "23"
+    ],
     "keywords": "低内存回收 oom_score_adj 内存压力 白名单",
     "reports": [
-      {"status": "mechanism", "file": "android-lmkd-memory-pressure.html"}
+      {
+        "status": "mechanism",
+        "file": "android-lmkd-memory-pressure.html"
+      }
     ]
   },
   "filesystem-mount-recovery": {
     "title": "文件系统挂载失败与受控恢复",
-    "chapters": ["02", "14"],
+    "chapters": [
+      "02",
+      "14"
+    ],
     "keywords": "NVdata virtio-blk ext4 e2fsck 紧急模式 挂载失败",
     "reports": [
-      {"status": "mechanism", "file": "filesystem-mount-recovery-design.html"}
+      {
+        "status": "mechanism",
+        "file": "filesystem-mount-recovery-design.html"
+      }
     ]
+  },
+  "voice-consent": {
+    "keywords": "语音助手 同意 授权 语音 唤醒 隐私 isPrivacyAccepted wakeup_switch AudioFlinger RsmpInBuffer 麦克风",
+    "reports": [
+      {
+        "status": "current",
+        "file": "voice-consent.html",
+        "title": "语音口令无法唤醒，如何区分隐私门控与采集异常"
+      }
+    ],
+    "path": "麦克风与输入 HAL → 唤醒算法与词资源 → 助手隐私检查 → 唤醒回调 → 对话服务",
+    "boundary": "授权状态有直接证据，但没有准确发声时刻、与之匹配的唤醒回调、按键授权完成及授权后复测，尚不能确认单一根因。",
+    "action": "同一用户记录方向盘按键、弹窗、同意回写、应用录音权限和再次查询。"
+  },
+  "call-mic": {
+    "keywords": "通话 蓝牙 麦克风 CarPlay 双向无声 MIC HFP SCO mSBC AudioRecord AudioTrack 断链",
+    "reports": [
+      {
+        "status": "current",
+        "file": "call-mic.html",
+        "title": "蓝牙和 CarPlay 电话双向无声，媒体播放正常"
+      }
+    ],
+    "path": "车内 MIC → 采集与通话处理 → SCO 或 CarPlay 上行 → 手机 → 通话下行 → 播放路由与功放",
+    "boundary": "现场对照支持接线修复有效，具体错接线序、下行同步无声的内部机制和长通话回归仍未提供。",
+    "action": "核对原理图、接点和线束版本，分别记录麦克风输入、电话上行、下行及功放前电平。"
+  },
+  "slot-success": {
+    "keywords": "OTA 槽位 回退 升级 启动成功标记 update_verifier UFS PVBlk virtio-blk SwitchSlot",
+    "reports": [
+      {
+        "status": "current",
+        "file": "slot-success.html",
+        "title": "切换到目标槽后为何又回到原槽"
+      }
+    ],
+    "path": "安装器完成 → 保存目标槽 → 引导选择 → 宿主访问分区 → 启动验证与成功标记 → 后续冷启动保持目标",
+    "boundary": "故障日志未捕获首次访问的错误块设备、标记写入前后原值或精确失败分支。已有四项配套修复说明，尚无本案同版回归。",
+    "action": "同一目标槽启动中比对分区标签、实际设备、写前写后、重启读回及返回值。"
+  },
+  "zip-map": {
+    "keywords": "OTA 目录映射 验签 ZIP map0 initCEN IOException No such device mmap virtiofs 共享目录 −4",
+    "reports": [
+      {
+        "status": "current",
+        "file": "zip-map.html",
+        "title": "升级包校验通过，打开 ZIP 中央目录时映射失败"
+      }
+    ],
+    "path": "升级条件 → 本地校验 → 服务受理 → ZIP 中央目录映射 → 异常回调 → 上层消费并停止",
+    "boundary": "共享路径和内存映射兼容性是优先排查方向。尚缺进程实际挂载表、文件描述符、调用参数和底层返回值，无法锁定具体配置或认定包损坏。",
+    "action": "记录同一请求的实际挂载、文件对象、映射偏移和长度、系统调用结果及本地对照。"
+  },
+  "remount-data": {
+    "keywords": "U盘 升级 挂载 U盘升级 SoC回退 remount vold Keystore2 数据挂载 init_user0_failed VMCTL_RESTART",
+    "reports": [
+      {
+        "status": "current",
+        "file": "remount-data.html",
+        "title": "不受支持的工程源版本进入 U 盘升级后，SoC 单独回退"
+      }
+    ],
+    "path": "源版本准入 → 多组件安装 → 目标槽引导 → 密钥解封 → 用户数据挂载 → 启动保护与回退",
+    "boundary": "源版本准入偏差与目标槽的直接故障均有证据。新旧启动信任状态不同，底层拒绝原因仍缺对应实现和可信环境返回链。",
+    "action": "按允许与禁止的源版本组合验证入口、应用和安装端使用同一发布约束。"
+  },
+  "soc-candidate": {
+    "keywords": "ICC 预约 SoC 预约升级 MCU ZIP candidates requiredTypes MissingPackageException 缺包",
+    "reports": [
+      {
+        "status": "current",
+        "file": "soc-candidate.html",
+        "title": "预约升级已触发，为什么提示缺少 SoC 子包"
+      }
+    ],
+    "path": "预约到点 → 下载及签名校验 → 外层分段 → 服务接单 → ZIP 扫描 → 候选组件匹配 → 失败回调",
+    "boundary": "只确认本次规则未识别候选项。未取得实际 ZIP、内部条目、构建清单和匹配版本源码，无法判定物理缺包、类型要求错误或识别兼容性。",
+    "action": "取同一发布对象的受控副本，比对清单、逐条目录与目标组合。"
+  },
+  "image-empty": {
+    "keywords": "ICC 镜像 准备 立即升级 dataDetails updateImageInfos startUpdate prepare STOP 空列表",
+    "reports": [
+      {
+        "status": "current",
+        "file": "image-empty.html",
+        "title": "两轮立即升级通过校验，却未构造出本机镜像列表"
+      }
+    ],
+    "path": "目标策略 → 段描述 → 本机任务对象 → dataDetails → updateImageInfos → SDK 发起 → 安装及版本验收",
+    "boundary": "完整云响应、反序列化对象、转换实现和实际 SDK 入参未贯通。当前材料无法证明云端未下发、客户端丢失或底层已经安装。",
+    "action": "按同一事务记录完整接收对象的字段存在性、反序列化、工作单、镜像映射及过滤原因，和同版成功样本对照。"
+  },
+  "zip-index": {
+    "keywords": "ICC 索引 子包 ECU CBF ZIP 结束记录 回调 −4 HostUpgradeFileHelper",
+    "reports": [
+      {
+        "status": "current",
+        "file": "zip-index.html",
+        "title": "同一任务其他 ECU 报成功，座舱却在 ZIP 索引阶段终止"
+      }
+    ],
+    "path": "发布整包 → 分段描述 → 本机镜像适配 → 服务同步受理 → 选取文件 → ZIP 索引 → 异步结果",
+    "boundary": "能够确认服务选中的文件及解析异常。缺实际文件、配置内容和对应接口契约，尚不能在制包、适配、选包或解析器之间唯一归责。",
+    "action": "在隔离环境保留实际选中分段和同源外包，分别核验大小、结构、索引边界和约定文件层级。"
+  },
+  "cwc-block": {
+    "keywords": "预约 传输 CWC 预约升级 第40块 MCU 传输确认 UDS canservice Install_Failed 迟到回执",
+    "reports": [
+      {
+        "status": "current",
+        "file": "cwc-block.html",
+        "title": "预约升级在第 40 块中止，如何解释 MCU 的成功回复"
+      }
+    ],
+    "path": "TBox 到点检查 → 应用条件检查 → 诊断传输 → 本机分段提交 → 通信服务 → MCU 命令确认 → 目标响应与固件验收",
+    "boundary": "首查 SoC 分段提交、返回值传播及确认关联。缺各段返回分支和线侧对照，不能判为队列满、SDK 忙、MCU 拒绝或目标故障。",
+    "action": "固定目标与制品，对每次请求同步采集分段收发、逐级返回、总线和目标响应。"
+  },
+  "usb-result": {
+    "keywords": "U盘升级 整包失败 目标版本 MCU 结果汇总 os_version BootCtrl install success",
+    "reports": [
+      {
+        "status": "current",
+        "file": "usb-result.html",
+        "title": "U 盘升级提示失败，SoC 已运行目标版本"
+      }
+    ],
+    "path": "U 盘升级入口 → 宿主安装与切槽 → 新槽启动及版本读回 → 合并 MCU 支路结果 → 整包验收与界面提示",
+    "boundary": "缺整包清单、组件必检关系、故障界面时刻和错误码、完整 MCU 过程及任务汇总记录。不能宣告整包成功或认定 MCU 已失败。",
+    "action": "从界面失败码反查整包事务，展开每个必选组件、超时、持久化和跨轮恢复。"
+  },
+  "mount-recovery-flow": {
+    "keywords": "NVdata 挂载失败 两级恢复 fsck initramfs MCU 通信超时 掉电",
+    "reports": [
+      {
+        "status": "current",
+        "file": "mount-recovery-flow.html",
+        "title": "NVdata 挂载失败时的两级恢复和 MCU 超时约束"
+      }
+    ],
+    "path": "SoC 上电 → 早期挂载检查 → 保数据修复与复挂 → 受控兜底判定 → 重启复查 → 系统与数据验收",
+    "boundary": "这是方案讨论图，不能证明某次挂载失败根因、恢复逻辑已交付或具体车辆允许重建。未核实的破坏性操作与参数不公开。",
+    "action": "使用可还原测试介质分开验证正常、可修复、不可读和错误映射。"
+  },
+  "host-21s": {
+    "keywords": "开机 验收 启动 21秒 systemd multi-user.target Yocto SystemUI Launcher 首帧 关键路径",
+    "reports": [
+      {
+        "status": "current",
+        "file": "host-21s.html",
+        "title": "上电 21 秒内 Android 能否就绪？宿主启动图的证据边界"
+      }
+    ],
+    "path": "整机上电或 ACC → 引导与宿主内核 → 虚拟机创建 → Android 启动 → SystemUI 与 Launcher 两项完成 → 按较晚时间验收",
+    "boundary": "从离线报告内嵌的启动摘要、时间轴和服务表核对。未读取本轮业务首帧、可交互事件或配套 CPU、I/O、调度跟踪，不能承诺优化收益。",
+    "action": "同版多轮同步采集外部电源、VM 启动、系统界面和桌面终点，留出对时误差。"
+  },
+  "recovery-loop": {
+    "keywords": "初始化 恢复循环 Android 无法启动 init_user0_failed vold recovery VMCTL_RESTART KICK_WDT 客体重建",
+    "reports": [
+      {
+        "status": "current",
+        "file": "recovery-loop.html",
+        "title": "Android 无法进入桌面，恢复标记与四次客体重启"
+      }
+    ],
+    "path": "引导读取持久状态 → Android 客体 init → 用户存储初始化 → Recovery 决策 → 宿主停止并重建客体 → 下一轮重读",
+    "boundary": "单份串口没有首次用户初始化失败现场、持久化标记写清历史或完整恢复动作。无法证明每轮都出现相同错误、一定无人干预或最后已能进入桌面。",
+    "action": "按代次采集用户初始化子步骤返回值、密钥服务结果、卷映射和恢复标记读写。"
+  },
+  "reboot-backlight": {
+    "keywords": "背光 重启 电源 组合键 中控黑屏 亮度 bl_onoff ivi_bl_en SystemMode 仪表",
+    "reports": [
+      {
+        "status": "current",
+        "file": "reboot-backlight.html",
+        "title": "组合键重启后仪表恢复，中控亮度到了却没有下发"
+      }
+    ],
+    "path": "MCU 系统模式 → Yocto 车信号服务 → 中控背光使能与亮度 → 驱动发送与回读 → 实屏出光及画面",
+    "boundary": "组合键来自现场描述，未唯一绑定按键、复位原因和本轮模式报文。当前未证实是 MCU 未发、宿主未接收、状态被过滤还是另一策略关灯，亦缺实屏回归。",
+    "action": "同版本同电源状态关联两端报文、解析结果、模式迁移和使能写入，比较故障与正常轮。"
+  },
+  "hmi-link": {
+    "keywords": "车设 ON 回调 电源状态 建链慢 FDBus eth0 CanService EthernetService VHAL virtio_net",
+    "reports": [
+      {
+        "status": "current",
+        "file": "hmi-link.html",
+        "title": "车设电源状态迟到，等待主要发生在虚拟网口配址前"
+      }
+    ],
+    "path": "车端电源状态 → Yocto CanService 注册 → 虚拟链路具备地址与路由 → FDBus 在线 → VHAL → CarService → 车设页面",
+    "boundary": "缺少宿主早期服务注册与就绪记录，未证明宿主第 8 秒即可响应。首批收到的数据也未被确认为有效电源状态，界面端到端延迟仍需补测。",
+    "action": "对照原顺序和提前配址，双端记录同代接口、地址、路由、宿主注册与握手。"
+  },
+  "dim-drop": {
+    "keywords": "输入 InputDispatcher 触摸 TOUCHED Dim Layer BLOCK_UNTRUSTED Dropping untrusted touch publishMotionEvent Gesture Monitor pilferPointers",
+    "reports": [
+      {
+        "status": "current",
+        "file": "dim-drop.html",
+        "title": "车设被命中后，触摸为何仍被拒绝"
+      }
+    ],
+    "path": "触屏输入 → InputReader → InputDispatcher 选窗与遮挡判断 → 应用通道 → 页面回调",
+    "boundary": "直接断点有连续日志支持。弹窗是前序线索，仍需查证谁申请、复用或未释放该图层。现场描述的负一屏响应缺少同步录像。",
+    "action": "同坐标对照正常退出、超时退出和共享遮罩仍在三组轨迹"
+  },
+  "guest-heartbeat": {
+    "keywords": "心跳 启动 画面 AVB green init first stage VirtIO vmlog VM WDT Boot Video vsock panel_name lastbus timeout",
+    "reports": [
+      {
+        "status": "current",
+        "file": "guest-heartbeat.html",
+        "title": "串口看见客体心跳，启动画面为何仍待查"
+      }
+    ],
+    "path": "镜像校验 → 客体内核与 init → 虚拟设备与日志接管 → 系统服务 → 启动画面交接 → 实屏",
+    "boundary": "串口只覆盖约 68.104 秒，后段客体输出转入虚拟日志。完整开机、最终画面、报错因果及其后是否恢复尚未确认。",
+    "action": "比对两次服务启动的退出状态、连接双方和同轮心跳"
+  },
+  "model-entry": {
+    "keywords": "Kanzi SurfaceView surfaceCreated wm_new_intent TaskSnapshot SurfaceFlinger HWC BRIGHT",
+    "reports": [
+      {
+        "status": "current",
+        "file": "model-entry.html",
+        "title": "返回车设时背景暗闪与 3D 车模跳变"
+      }
+    ],
+    "path": "页面重入 → 场景切换请求 → 绘制面创建 → 3D 场景生效 → 任务快照退出与实时图层合成 → 中控",
+    "boundary": "先失败后写入的时序可确认。任务快照露出、背景遮挡与虚拟相机初始变换仍需分开验证。缺少动效基线、合成轨迹和同步实测，不能确认唯一根因。",
+    "action": "记录每次重入代次、就绪回调、请求返回和首帧变换，复查重复或晚到回调"
+  },
+  "line-dark": {
+    "keywords": "产线 黑屏 取证 dumpsys Activity Window Display SurfaceFlinger APLog kernel_log bsp_log ZZ_INTERNAL reboot-reason Vehicle HAL",
+    "reports": [
+      {
+        "status": "current",
+        "file": "line-dark.html",
+        "title": "产线中控黑屏的分层取证指南"
+      }
+    ],
+    "path": "现场屏号与时刻 → 显示快照 → 同轮连续日志 → 重启层级 → 车辆状态和背光联动",
+    "boundary": "原材料是日志目录说明，未提供可关联的现场时间、实际车型版本、启动标识和逐帧日志。以下为取证方法，不能据此认定故障或责任。",
+    "action": "提供版本、屏号、复现步骤、故障前后录像和导出时间"
+  },
+  "clean-freeze": {
+    "keywords": "清洁 遮罩 长按 DisplayClearWindows wm_stop_activity am_freeze InputDispatcher input_cancel Not sending touch WINDOW DIED countdown finished",
+    "reports": [
+      {
+        "status": "current",
+        "file": "clean-freeze.html",
+        "title": "屏幕清洁遮罩仍可见，长按为何无法退出"
+      }
+    ],
+    "path": "控制中心 → 车设清洁遮罩 → 主界面退后台 → 进程冻结 → 输入超时 → 重新打开与长按倒计时",
+    "boundary": "已核对冻结、输入超时和恢复的先后顺序。尚未凭源码或策略记录确定遮罩为何存留、冻结判断是否漏掉可见窗口。",
+    "action": "对照可见窗口、进程优先级和冻结决策，并跟踪清洁遮罩生命周期"
+  },
+  "mt8678-boot": {
+    "keywords": "MT8678 Yocto Weston systemd Kernel_init_done boot_progress PMS_READY AMS_READY Displayed BOOT_COMPLETED",
+    "reports": [
+      {
+        "status": "current",
+        "file": "mt8678-boot.html",
+        "title": "MT8678 开机里程碑与双域计时基准"
+      }
+    ],
+    "path": "宿主内核 → Yocto 服务与虚拟机并行启动 → Android 系统服务 → 桌面绘制与开机广播 → 实屏交互",
+    "boundary": "只复盘一次启动。缺少车辆上电、引导前段、实屏首帧和首次可交互的统一计时，没有给定合格门槛。启动原因中的看门狗字段不能独立证明故障。",
+    "action": "核对服务依赖图、实际等待对象和同版本多轮启动"
+  },
+  "cpu-budget": {
+    "keywords": "调度 共享核 CPU TOTAL USED KDMIPS vCPU IRQ lmkd PrevFramePending PrevHwcFrameMissed OverlayEngine atomic CMDQ",
+    "reports": [
+      {
+        "status": "current",
+        "file": "cpu-budget.html",
+        "title": "MT8668 双域算力与呈现等待的分窗复核"
+      }
+    ],
+    "path": "虚拟核归属 → 物理核负载与中断 → 线程调度 → 合成队列 → 客体提交与呈现栅栏",
+    "boundary": "现场动作与屏号未标定。算力、内存退出和呈现等待分属不同窗口，缺少把它们串成同一故障的证据。负载比例不能直接证明用户感到卡顿。",
+    "action": "固定并发场景，补采频率、逐线程开销、回收对象和用户操作"
+  },
+  "rss-window": {
+    "keywords": "RSS 内存 增长 AnrManager TOTAL am_pss PSS am_meminfo PSI avg10 Mali busy total",
+    "reports": [
+      {
+        "status": "current",
+        "file": "rss-window.html",
+        "title": "从诊断快照复核导航和媒体内存变化"
+      }
+    ],
+    "path": "事件日志 → 进程世代与窗口对齐 → CPU、内存和压力趋势 → 双域图形采样 → 同场景复验",
+    "boundary": "样本有重叠和缺测，两个运行域的记录日期不同。没有连续业务标签、同口径预算与退出后回落数据，无法据此确认泄漏、整机长期余量或 GPU 份额。",
+    "action": "固定导航和媒体操作，分进入、稳定、退出、回退重复采集 PSS、私有页、堆与回收"
+  },
+  "avm-bypass": {
+    "keywords": "AVM 前视 四摄 bypass LVDS CSI VC SOF RTSP YUV422 sizeimage ISP PQDIP",
+    "reports": [
+      {
+        "status": "current",
+        "file": "avm-bypass.html",
+        "title": "环视旁路与前视网络流的接口和带宽核算"
+      }
+    ],
+    "path": "四路环视 → 两条物理链路分别复用虚拟通道 → 座舱按端口与通道分流 → 图像处理与环视显示",
+    "boundary": "这是接口方案。实际收发器、编码效率、方向映射、像素格式和后级处理范围仍需联调核实，带宽推算不代替实测。",
+    "action": "确认格式和方向，分别测单路、双路和四路并发的帧号、SOF 间隔及丢帧"
+  },
+  "camera-ready": {
+    "keywords": "Camera HAL Provider ADCC ISP Link Lock Video CSI SOF RCV Result STREAM_READY",
+    "reports": [
+      {
+        "status": "current",
+        "file": "camera-ready.html",
+        "title": "相机首帧未到，何时才应触发恢复"
+      }
+    ],
+    "path": "业务触发 → 相机服务与上游供流 → 传输锁定 → CSI 有效数据与 SOF → HAL 结果 → 显示或录像",
+    "boundary": "约 250 毫秒来自评审中的候选计时规则。缺少同一次异常的全链路时序，不能当作现车固定参数或已证根因。",
+    "action": "在隔离台架延迟上游首帧，对照原有策略和仅调整启动等待的策略"
+  },
+  "view-init": {
+    "keywords": "页面 初始化 控件 崩溃 AndroidRuntime FATAL EXCEPTION main ViewStub InflateException InvocationTargetException lateinit am_proc_died WIN DEATH",
+    "reports": [
+      {
+        "status": "current",
+        "file": "view-init.html",
+        "title": "个人中心反复闪退，如何追到控件构造阶段"
+      }
+    ],
+    "path": "登录状态变化或页面重建 → 展开延迟布局 → 构造账号控件 → 读取未初始化属性 → 主线程异常 → 进程退出与重新拉起",
+    "boundary": "可确认直接退出机制，尚不能在赋值过晚、分支漏赋值、布局变体和构造期回调之间选定根因。当前材料缺少同版应用代码、布局和混淆映射。",
+    "action": "覆盖首次登录通知、状态回放、切换账号、冷启动与页面重建"
+  },
+  "log-pack": {
+    "keywords": "日志包 采集 boot_id uptime RestartVm Kernel FATAL ANR watchdog suspend InputDispatcher SurfaceFlinger IRQ AVM CCCI carrier USB SCP GNSS OTA TEE APLog AEE boot__normal Last source_map segments issue_index bootdmesg",
+    "reports": [
+      {
+        "status": "current",
+        "file": "log-pack.html",
+        "title": "MT8668 多域日志诊断手册，按现象查到验证点"
+      },
+      {
+        "status": "supplement",
+        "file": "log-export-design.html",
+        "title": "多域日志包如何归并并保留原始来源"
+      }
+    ],
+    "path": "现场现象 → 定位运行域与实例 → 统一时间基准 → 核对上下游接口 → 区分假设 → 恢复与回归",
+    "boundary": "这是导出方案。相同文件名可能来自不同启动轮次或不同转发路径。",
+    "action": "选一次原始事件，按窗口和实例重放上述检索步骤"
+  },
+  "mcu-decode": {
+    "keywords": "解码 日志 MCU log_id format 大端 相对时间 版本标记 全零载荷 A2B",
+    "reports": [
+      {
+        "status": "current",
+        "file": "mcu-decode.html",
+        "title": "MCU 离线日志字典能否重现旧解析结果"
+      }
+    ],
+    "path": "离线记录 → 识别目标行 → 按长度拆帧 → 读取相对时间与编号 → 查字典还原参数 → 顺序比对",
+    "boundary": "样例只覆盖 43 个编号。另有 2304 字节全零载荷被跳过，外层日期未成功提取。解码一致性无法证明所有字节有效或车上发生了特定故障。",
+    "action": "补充未覆盖编号、未知编号、长度截断、多帧和零载荷测试"
+  },
+  "modem-ee": {
+    "keywords": "EE 异常 判重 Modem External Exception CCCI early exception ASSERT SWINT AMMS DRDI reset",
+    "reports": [
+      {
+        "status": "current",
+        "file": "modem-ee.html",
+        "title": "19 份基带异常包如何区分重复与复发"
+      }
+    ],
+    "path": "宿主请求启动基带 → 早期握手 → 基带断言与启动失败 → CCCI 检测和采集 → 子系统复位 → 下一轮启动",
+    "boundary": "一次持续故障可能包含多轮失败。缺少同版断言条件、上游输入和用户侧业务记录，不能确认独立触发次数、断网时长或最终根因。",
+    "action": "比对首轮和复发轮的握手输入、实际断言条件及同版成功样本"
+  },
+  "can-wake-window": {
+    "keywords": "CAN FD ASC Rx NM DBC 周期 停发 唤醒 锁车",
+    "reports": [
+      {
+        "status": "current",
+        "file": "can-wake-window.html",
+        "title": "CAN 唤醒候选帧一直出现，能确定起发和停发吗"
+      }
+    ],
+    "path": "控制器发送 → CAN 总线 → 采集器接收 → 网络管理判断 → 电源状态核对",
+    "boundary": "仅核对一份总线记录。缺同版报文定义、过滤配置、网关映射、锁车动作和收端状态，不能认定发送节点、唤醒功能或实车异常。",
+    "action": "按同版矩阵查源节点、路由、请求定义，采集覆盖锁车前后和预计超时后的多个周期。"
+  },
+  "host-timer": {
+    "keywords": "内核 timer Oops run_timer_softirq delayed_work LIST_POISON2 DSI0 kernel_panic 显示串行器 定时器",
+    "reports": [
+      {
+        "status": "current",
+        "file": "host-timer.html",
+        "title": "MT8668 宿主反复内核异常，三轮指向到期定时器"
+      }
+    ],
+    "path": "显示监控与恢复 → 延时任务入队 → 定时器到期 → 链表摘除 → 内核异常与转储",
+    "boundary": "复位后引导信息归回上一轮。未取得匹配内核的对象布局和首个错误写入现场。两轮出现入队告警，另有同位点故障未见该告警。",
+    "action": "用匹配符号核查工作项布局，记录探测、恢复、入队、回调、取消和释放的对象代次与返回值。"
+  },
+  "watchdog": {
+    "keywords": "WDT watchdog 喂狗 HWT wdtk kick check suspend_flag CCCI DPMAIF dpmaif_wait_resume_done softirq",
+    "reports": [
+      {
+        "status": "current",
+        "file": "watchdog.html",
+        "title": "MT8668 看门狗复位，CPU0 的喂狗缺口从何而来"
+      }
+    ],
+    "path": "休眠切换 → 网络发送等待 → 调度与日志压力 → 分核喂狗检测 → 硬件看门狗复位",
+    "boundary": "保留缓冲区只覆盖末段，缺完整休眠前记录、匹配源码、调度跟踪及硬件现场解析。无法把打印与线程饥饿之间的因果关系视为已证实。",
+    "action": "对齐队列冻结、发送入口和恢复完成事件，分别比较发送门控与打印限频。"
+  },
+  "carplay-mml": {
+    "keywords": "MML CarPlay 内核 HEVC MediaCodec VIRTIO_VIDEO_EVENT_ERROR CMDQ mml_comp_qos_calc core_taskdone panic",
+    "reports": [
+      {
+        "status": "current",
+        "file": "carplay-mml.html",
+        "title": "无线 CarPlay 接入后，显示任务异常如何演变为客体重启"
+      }
+    ],
+    "path": "无线连接 → HEVC 解码 → MML 缩放 → CMDQ 等待 → 收尾回调 → 客体 panic → 宿主恢复决策",
+    "boundary": "解码异常和两次命令等待超时均早于首次读故障，尚不能证明解码异常造成回调损坏。缺匹配模块符号、任务全程标识和恢复后的业务验收。",
+    "action": "记录任务创建、超时、取消、回调和释放时的对象代次及并发关系。"
+  },
+  "journal-limit": {
+    "keywords": "日志风暴 轮转 System API Dump Userspace log much journald camerahalserver configure need session switch AEE",
+    "reports": [
+      {
+        "status": "current",
+        "file": "journal-limit.html",
+        "title": "System API Dump 的两组计数，怎样查到 Camera 日志超量"
+      }
+    ],
+    "path": "Camera 会话配置 → 服务打印 → journald 检测 → AEE 告警 → 现场快照",
+    "boundary": "只能确认本次超量与主要输出者。尚未确认谁触发连续配置、切换是否必要，亦无足够证据说明掉帧、黑屏或日志守护进程崩溃。",
+    "action": "记录配置前后的用户、流组合、会话以及切换来源。"
+  },
+  "login-mml": {
+    "keywords": "MML 登录 重启 VerifyCodeActivity Displayed CMDQ core_taskdone_check minidump WDT RestartVm last_kmsg AEE MM_MDP Oops 心跳",
+    "reports": [
+      {
+        "status": "current",
+        "file": "login-mml.html",
+        "title": "登录切页后，图像处理错误回调发生非法读取"
+      },
+      {
+        "status": "supplement",
+        "file": "login-mml-review.html",
+        "title": "个人中心退出现场的两轮内核对照与重建证据"
+      }
+    ],
+    "path": "验证码页显示 → 图层缩放 → CMDQ 等待超时 → MML 错误回调 → 客体内核异常 → 宿主重建虚拟机",
+    "boundary": "页面与任务时间相邻。初始硬件等待原因和特定页面触发关系仍待证。",
+    "action": "对照正常和故障切页，采集命令两端、等待事件、缓冲区映射及释放日志。"
+  },
+  "routine-result": {
+    "keywords": "DoIP 例程 结果 response pending 诊断例程 启动确认 业务结果 超时 日志对时",
+    "reports": [
+      {
+        "status": "current",
+        "file": "routine-result.html",
+        "title": "DoIP 诊断例程收到请求后，业务结果为何仍然失败"
+      }
+    ],
+    "path": "外部诊断请求 → 车端服务受理 → 内部转发 → 控制器处理 → 状态解释 → 结果交付",
+    "boundary": "现场材料仅支持从服务入口到内部失败解释这段路径。缺网络双端回执、控制器实际接收及相关业务端状态，不能仅据日志缺口指认某一方。公开版省略安全参数、原始报文和操作流程。",
+    "action": "在授权测试记录中对齐服务视角和外部可见结果，只保留匿名事务、状态类别和相对顺序。"
+  },
+  "service-watchdog": {
+    "keywords": "AbstractMethodError subscribe Stub onTransact IActivityController appCrashed Monkey Watchdog SYSTEM_RESTART",
+    "reports": [
+      {
+        "status": "current",
+        "file": "service-watchdog.html",
+        "title": "SOA 服务连续崩溃为何扩大到两次 Framework 重建"
+      }
+    ],
+    "path": "客户端订阅 → Binder 接口分发 → 服务异常退出 → Framework 同步崩溃回调 → 锁等待扩散 → Watchdog 终止系统进程",
+    "boundary": "未获取完整装车包和依赖清单，不能确定混版环节。目标进程缺线程栈和队列信息，不能断言其内部死锁。此次内核 uptime 连续，不将两次 Framework 重建计作两次虚拟机重启。",
+    "action": "比对安装包、接口库及运行时方法签名，覆盖订阅、重连和进程重建。"
+  },
+  "log-interop": {
+    "keywords": "logcat gzip manifest DropBox ANR HCI AEE GST MCU header_only 轮转 目录 映射",
+    "reports": [
+      {
+        "status": "current",
+        "file": "log-interop.html",
+        "title": "MT8668 与 MT8678 日志归档对照，哪些材料可以合并"
+      }
+    ],
+    "path": "按运行域清点 → 核对生产者与代次 → 对照解压内容 → 分类归档 → 验证还原和检索",
+    "boundary": "两包的负载、触发、版本、压缩方式及时间跨度不同。文件规模只能比较本次交付内容。目标目录是设计提议，未改变采集器或原始日志。公开版以分类计数和验收办法替代内部路径与源文件清单。",
+    "action": "对现有文件逐一登记原来源、大小、内容指纹、运行段、目标分类及缺失原因，按原工具还原抽查。"
+  },
+  "scp-integration": {
+    "keywords": "SCP IPI CMDQ GCE WAIT EVENT MML DMA-BUF UBSAN RCU stall WDT panic 合入",
+    "reports": [
+      {
+        "status": "current",
+        "file": "scp-integration.html",
+        "title": "四起客体内核异常的共同等待点与 SCP 合入复盘"
+      }
+    ],
+    "path": "版本和镜像核对 → 协处理器接口 → 图像任务提交 → 命令等待 → 分支首发异常 → 宿主恢复",
+    "boundary": "版本结论来自项目确认。日志可证明共同等待点、各自首发异常和部分恢复过程，尚未证明具体漏项如何影响事件产生端及对象生命周期。缺补齐版本的实测回归。",
+    "action": "对照缺项版和补齐版，核对驱动、固件、消息端点、配置和实际装载记录。"
+  },
+  "log-capacity": {
+    "keywords": "日志 留存 uptime RTC VMID boot APLog 时钟跳变 生命周期 运行时长 Debug Info compress_logfile 日志留存 轮转 压缩比 采集覆盖",
+    "reports": [
+      {
+        "status": "current",
+        "file": "log-capacity.html",
+        "title": "日志运行时长复核，如何把宿主覆盖与 Android 客体分开"
+      },
+      {
+        "status": "supplement",
+        "file": "log-capacity-first.html",
+        "title": "3 GiB 日志预算能保存多久，按七个采集段复算"
+      }
+    ],
+    "path": "来源状态复核 → 识别宿主运行段 → 校时前后分别锚定 → 客体生命周期配对 → 核对留存估算",
+    "boundary": "数值受该样本增长率、有效段和压缩条件影响。跨校时跳变直接相减会扭曲速率。",
+    "action": "锁定同批文件，逐来源核对两版解析计数、滤除原因以及时间窗。"
+  },
+  "rtc-correction": {
+    "keywords": "RTC 校时 main_log kernel_log vm_alps_klog vm_tbox_klog bootprof curf gzip settimeofday 日志目录 mb_timesync callback_systime Timestamp Current system time updateTimeFromString display_mb_send_timestamp",
+    "reports": [
+      {
+        "status": "current",
+        "file": "rtc-correction.html",
+        "title": "从 25 类日志建立可追溯的分域时间轴"
+      },
+      {
+        "status": "supplement",
+        "file": "rtc-correction-index.html",
+        "title": "两次设时成功，哪一次真正改变了日期"
+      }
+    ],
+    "path": "递归登记 → 判断载荷 → 解压去重 → 识别运行域 → 按启动和校时分段 → 在目标窗口复核",
+    "boundary": "设置成功只说明调用结果。跨域排序需要同一事件锚点、时区与本轮单调时钟。",
+    "action": "抽查同名明文、压缩版、当前段、开机段及无正文通道。"
   }
 }
